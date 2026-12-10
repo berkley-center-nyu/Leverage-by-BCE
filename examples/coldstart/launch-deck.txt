@@ -1,0 +1,96 @@
+ColdStart: pitch deck text, 2026-11-30
+Ten slides, after Guy Kawasaki, The Art of the Start 2.0, via Khoa Ma's guide. Paste each slide into the Google Slides guide.
+Brackets say where a fact comes from: keep them in your notes, or check the fact before you drop them.
+
+Slide 1. Title
+ColdStart: a one-person cold-brew maker, ready overnight, with nothing to strain
+ColdStart
+Maya Test, Founder
+test@example.com
+- For grad and MBA students in shared apartments who buy iced coffee most class days. [your words]
+Speaker notes: Say the name, the one line, and who it's for. Then move on: the problem slide does the work.
+
+Slide 2. Problem or opportunity
+Grad students buy iced coffee on class days, because cold brew at home is slow and messy
+- 6 of 10 students interviewed bought iced coffee from a coffee shop every week. [from your interviews]
+- 2 of 10 spent about $30 a week on iced coffee. [from your interviews]
+- 3 of 10 who made cold brew at home found straining it messy. [from your interviews]
+Speaker notes: Lead with the student, not the product. Be straight about the rest: 4 of 10 did not buy iced coffee out every week, so this is a group within students, not all of them.
+
+Slide 3. Value proposition
+Each iced coffee made at home instead of bought keeps $5 to $6 in a student's pocket
+- A bought iced coffee costs $5 to $6 a cup; a home cup costs probably under a dollar. [your words]
+- Making 3 a week at home saves about $12 to $15 a week. [AI's guess, to test]
+- 5 of 10 students interviewed had already tried to spend less on iced coffee. [from your interviews]
+Speaker notes: The value is money they already spend. At $12 to $15 saved a week, a maker at the top of the range pays for itself in about 4 to 5 weeks. That is an estimate to test with real students.
+
+Slide 4. Underlying magic
+Brewed overnight with the filter built in, and a cost check that shows when it pays for itself
+- It's ready overnight, about 8 hours, and the filter is built in, so there's nothing to strain and no mess. It fits on a dorm desk or a small counter. [your words]
+- A coffee cost check that shows what your iced coffee costs you, and how soon the maker would pay for itself, then lets you join the waitlist. [your words]
+Picture: build-work/shots/step-3-1280.png (the product working; add it to the slide).
+Still to build: The maker itself isn't built yet: add a photo of a prototype when there is one.
+Speaker notes: Show, don't tell: walk through the receipt on screen. Type a week of iced coffees and their price, and let the receipt print.
+
+Slide 5. Business model
+A one-time purchase by the person who drinks the coffee, first tested at $59
+- First price to test: $59. [your words]
+- Price range: $39 to $59 per maker, one time. [AI's guess, to test]
+- One person uses it, buys it and pays for it. [your words]
+The business model on one slide: A one-time cold-brew maker that pays for itself by replacing bought iced coffee.
+- Who uses it: The student who drinks the iced coffee. [your words]
+- How it's sold: Direct, from the ColdStart waitlist page, then online orders. [AI's guess, to test]
+- Who buys it: The same student. [your words]
+- Pricing: One-off, per unit: $39 to $59 per maker, one time, an estimate to test. Your pick to test first: I'd test $59 first. [AI's guess, to test]
+- Who pays: The same student. [your words]
+- Fits how they buy: Students already buy coffee gear and small kitchen things online, once. [AI's guess, to test]
+Still to build: The cost to make one is not known yet: get a quote for a first small batch to set the floor.
+Speaker notes: One-off, per unit: a physical product bought once. The margin after making, shipping and payment fees is still to find.
+
+Slide 6. Go-to-market plan
+Start in New York City, with NYU students and Brooklyn, through channels that cost nothing
+- My MBA section's WhatsApp group, about 60 classmates, and the coffee shop lines near Washington Square. [your words]
+- 8 places to reach students this week are listed, including Stern's Office of Student Engagement and the Tandon Graduate Student Council. [from your Launch work]
+- A LinkedIn and Instagram kit with three posts each is drafted and ready to post. [from your Launch work]
+Still to build: Nothing is posted or sent yet: track which channel each waitlist signup came from.
+Speaker notes: Free channels first: my own section, campus offices, and the student paper's tips page. Paid ads only after a channel shows signups.
+
+Slide 7. Competitive analysis
+The real rival is the cup bought on the way; home jar makers like Takeya cost $24.99
+- Keep buying iced coffee on the way: $5 to $6 a cup, about $30 a week, and buying on the way is just easier. [your words]
+- 3 of 10 students interviewed had not paid for a cold-brew maker. [from your interviews]
+- ColdStart's difference today: one person, a 1-litre jar, ready in about 8 hours, fits a dorm desk. [your words]
+Who else they could pick (price as the page stated it; the page; the date seen):
+- Takeya 1qt Cold Brew Coffee Maker: $24.99 (https://takeyausa.com/products/takeya-cold-brew-coffee-maker?variant=15387389788269, seen 2026-11-30).
+- Hario Mizudashi Cold Brew Coffee Maker: $25.50 USD (https://hario-usa.com/products/mizudashi-cold-brew-coffee-pot, seen 2026-11-30).
+- OXO Compact Cold Brew Coffee Maker: $39.99 (https://www.oxo.com/compact-cold-brew.html, seen 2026-11-30).
+- Toddy Home Cold Brew System: $49.00 (https://toddycafe.com/product/toddy-cold-brew-system, seen 2026-11-30).
+- County Line Kitchen Cold Brew Coffee Maker, 1 Quart: $19.95 (https://www.refinery29.com/en-us/shop/product/cold-brew-coffee-maker-with-flip-cap-lid-1-quart-156500, seen 2026-11-30).
+- Ninja Hot and Cold Brewed System (CP307): $229.99 (https://www.sharkninja.com/ninja-hot-and-cold-brewed-system-with-thermal-carafe/CP307.html, seen 2026-11-30).
+- Chameleon Black Cold-Brew Concentrate, 32 oz: $10.99 (https://chameleoncoffee.com/collections/all, seen 2026-11-30).
+- Gregorys Coffee Cold Brew (880 3rd Ave, NYC): $6.00+ (https://order.online/store/-531379/, seen 2026-11-30).
+- Doing nothing: Keep buying iced coffee at $5 to $6 a cup on class days. Cost: About $30 a week. [your words]
+Speaker notes: Never say there's no competition. Inertia is the biggest rival. Jar makers are cheaper, so the case rests on the one-person size and the overnight brew.
+
+Slide 8. Management team
+A solo founder who has stood behind the counter for the morning iced-coffee rush
+- Maya Test, Founder: a first-year full-time MBA student at NYU Stern. [your words]
+- 2 years as a shift supervisor at a busy Manhattan coffee chain, where more than half the morning line ordered iced coffee. [your words]
+- Can reach an MBA section and former coworkers from the coffee chain. [your words]
+Still to build: No co-founder or advisors yet: a product-design or manufacturing advisor would cover the biggest open question, making the maker.
+Speaker notes: Own being solo. Say which role you'd add first and why: someone who has brought a small kitchen product to manufacture.
+
+Slide 9. Financial projections and key metrics
+Start with about 70 students a month at $59; the share who buy is the number to find first
+- About 70 people reached a month to start, at $59 a maker. [your words]
+- Key metric: 10 of 70 people join the waitlist with their email, by 2026-12-14. [your words]
+- The share who buy: I don't know yet. [your words]
+Still to build: The forecast needs the share who buy. Ask waitlist signups to pre-order at $59, then the line is: 70 reached a month x that share x $59.
+Speaker notes: No top-down market size. The forecast is one line, and the missing number comes from the pre-order test.
+
+Slide 10. Status, timeline and use of funds
+The cost check and waitlist are built; the waitlist mark is due 2026-12-14
+- 8 of 8 criteria passed in the last check [your words]
+- The page is copied and ready to publish, with the LinkedIn and Instagram kit drafted. [from your Launch work]
+Still to build: How much you'd raise and what it pays for: only if you give it. The maker itself is not built yet.
+Speaker notes: Close on what's done and the next date. Ask for a second meeting after the waitlist and pre-order results.

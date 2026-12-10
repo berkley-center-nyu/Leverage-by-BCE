@@ -1,0 +1,7 @@
+# The eyes again: a new builder, eyes that stopped or work again, or a port move
+
+Read only once the eyes check is recorded, in `/build-setup` or `/build-make`, for the cases above (eyes that work again had failed both ways). Nothing else in the setup skill is needed. Recorded eyes change only this way (Y8), never by editing `setup.eyes` or a silent switch to a student report.
+
+1. **One save,** with the new `setup.tool` if the builder changed (or `setup.port` for a port move) and `--eyes-recheck` on the render line. Make and Check pause where they are until the eyes are recorded again. It prints what to do again and how to finish: do it in that order, with `python3 <plugin root>/shared/render_page.py build.json --kit eyes` for the eyes' own lines and `eyes-tools.md` to set a tool up or for a fallback. Leave `setup.actions` as they are: the page script keeps them in the kit's order. A commit line it prints for Build's files runs as its own command.
+2. **The look,** once `--address` says your product answers: open the page it named (`build-eyes.html`, or the `build-eyes` screen) with the eyes and read its big heading, word for word, into `setup.eyes.heading`, with `state` "passed" and `used` the eyes' name as `--kit` printed it. "Loading the hello screen" shows until the page has loaded: read again in a moment.
+3. **Finish** in one save: `setup.eyes`, `steps.setup` `"done"`, `waiting_on_student` `""` and a log line. Then carry on where Make or Check was.

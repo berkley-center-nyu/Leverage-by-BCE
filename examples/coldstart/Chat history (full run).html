@@ -1,0 +1,2065 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chat history: ColdStart full run</title><style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 24px;color:#1d1b22;line-height:1.5}
+h1{color:#57068c;border-bottom:3px solid #57068c;padding-bottom:6px;margin-top:56px}h2{font-size:17px;color:#5b5866;margin-top:30px;border-top:1px solid #e4e0ea;padding-top:14px}
+pre{background:#f3eef8;padding:10px 14px;border-radius:8px;white-space:pre-wrap}code{font-family:Menlo,monospace;font-size:14px}
+.who{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:12px;margin:6px 0}
+.maya{background:#57068c;color:#fff}.kit{background:#e9e6ee;color:#1d1b22}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px}
+.intro{background:#fff6ef;border-left:5px solid #ff5a1f;padding:14px 18px;border-radius:6px}</style></head><body><h1 style="margin-top:0">Chat history: ColdStart, Discover to Build to Launch</h1><p class="intro"><b>What this is.</b> The full chat of one end-to-end test run, as the student saw it. A Claude agent played the student, Maya (made up), and typed every answer; a separate Claude session ran the Discover, Build and Launch kits in her folder. The interview notes were made up for this test and are marked so. Supabase project details are hidden.</p><ol><li><a href="#discover">1. Discover (Session 1)</a></li><li><a href="#sort">2. Sorting the interviews (Discover)</a></li><li><a href="#build">3. Build (Session 2)</a></li><li><a href="#check-1">4. Build check, then one round of fixes</a></li><li><a href="#check-2">5. Build check again</a></li><li><a href="#launch">6. Launch (Session 3), all five options</a></li></ol><section id="discover"><h1>1. Discover (Session 1)</h1><p>What Maya saw, in order. MAYA = exact text sent. KIT = every message the kit showed on screen in that turn, in order (for one-message turns this is exactly the JSON <code>result</code>; when background helpers made the turn emit several <code>result</code> events, all are shown, the last one is the turn's final <code>result</code>).</p>
+<h2>Turn 01 (2026-11-30 09:57:04 to 2026-11-30 09:57:19)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/discover
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p><strong>Welcome to Discover</strong>
+Session 1 of the AI Build Lab for Founders series at NYU Stern's Berkley Center for Entrepreneurship</p>
+<p><strong>What It Is</strong>
+Discover helps you validate a startup idea before spending time or money building anything. Whether you bring a concrete concept or an industry you care about, Discover guides you step-by-step from curiosity to an actionable customer interview plan.</p>
+<p><strong>How It Works</strong>
+- <strong>I research and verify:</strong> Every finding includes source links, re-verified live before counting toward your results. If no solid data exists, I will tell you directly.
+- <strong>You make the decisions:</strong> I provide structured research and critical feedback, but I never judge whether your idea is "good."
+- <strong>Customers give the verdict:</strong> True validation comes from real people, not assumptions.</p>
+<p><strong>The Roadmap (Total Estimated Time: ~30–45 mins)</strong>
+- <code>/discover-find-problems</code> | Discover Pain Points <code>(~10 mins)</code>
+  Only have an area of interest? Surface real, documented problems people face in your domain so you can choose one to solve.
+- <code>/discover-frame</code> | Map Your Assumptions <code>(~3–5 mins)</code>
+  Turn your idea into a concise list of core assumptions and pinpoint the riskiest leaps of faith.
+- <code>/discover-evidence</code> | Gather Market Data <code>(~10 mins)</code>
+  Search live web data for evidence supporting, and challenging, your riskiest assumptions.
+- <code>/discover-stress-test</code> | Run the Gauntlet <code>(~5–8 mins)</code>
+  Run four critics to poke holes in your concept so you can adapt early.
+- <code>/discover-interview-plan</code> | Draft Your Outreach <code>(~5–10 mins)</code>
+  Identify target interviewees, write your interview guide, and generate outreach messages.
+- <code>/discover-interview-sort</code> | Analyze Feedback <code>(~5–10 mins)</code> (Post-Interview)
+  Categorize and evaluate post-interview insights against your self-selected success threshold.</p>
+<p><strong>Live Dashboard:</strong> Everything builds dynamically into <code>discovery.html</code> in your folder. Open it in any browser at any time to view your progress. (Note: the search steps, <code>/discover-find-problems</code> and <code>/discover-evidence</code>, take about 10 minutes each.)</p>
+<p><strong>Keep One Folder:</strong> Work in this one folder for this idea and keep it. Build (Session 2) and Launch (Session 3) will open this same folder.</p>
+<p><strong>How to Use It</strong>
+- <strong>Guided Path:</strong> Type <code>/discover</code> (or select an option below) to run the complete end-to-end workflow. The tool pauses only when your decision is needed.
+- <strong>Direct Jump:</strong> Type any command above to jump straight to that phase. If prerequisite info is missing, you'll be prompted automatically.
+- <strong>Status Check:</strong> Type <code>/discover</code> at any point to view your current location in the workflow.</p>
+<p><strong>Ready to Begin? Select Your Starting Point:</strong>
+1. Option 1: "I have a specific startup idea I want to test."
+2. Option 2: "I have an area I'm curious about, but no specific idea yet."</p>
+<h2>Turn 02 (2026-11-30 09:57:48 to 2026-11-30 09:57:51)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1. I have a specific startup idea I want to test.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>How do you want to go?
+1. Step by step: I do one step, then wait for you to type the next command.
+2. The whole path: I run every step in order and stop only when you need to decide something.</p>
+<h2>Turn 03 (2026-11-30 09:57:59 to 2026-11-30 09:58:15)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>2. The whole path.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. Starting with Frame.</p>
+<p>What's your idea? A sentence or two in your own words is enough.</p>
+<h2>Turn 04 (2026-11-30 09:58:21 to 2026-11-30 09:58:31)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>ColdStart: a countertop cold-brew maker for one person. You add ground coffee and water at night and it's ready by morning, about 8 hours, in a sealed 1-litre jar with a built-in filter so there's nothing to strain. It fits on a dorm desk or a small counter, and I'm thinking $59 to $79.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Got it, I've saved your idea to your page.</p>
+<p>What makes you believe this is a real problem? Something you saw, did or heard is enough. "Nothing yet" is a fine answer too.</p>
+<h2>Turn 05 (2026-11-30 09:58:40 to 2026-11-30 09:59:58)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>At the coffee shop where I worked, more than half our morning line ordered iced coffee at $5 to $6 a cup. My roommates and I each spend about $30 a week on it. I tried making cold brew in a mason jar twice and gave up: it takes almost a day, you have to plan ahead, and straining it makes a mess.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Now I need the assumption rules and the data format for the frame section.
+Here's a first draft of the bets your idea rests on: what has to be true for it to work. I filled in what you haven't said yet, and marked where each part came from. Nothing here has been checked yet.</p>
+<p><strong>Your idea, filled in:</strong> A student in a dorm or small apartment struggles with spending about $30 a week on iced coffee when [guess: they want one most mornings], handles it today by buying it at $5 to $6 a cup or trying cold brew in a mason jar that takes almost a day and is messy to strain, and would pay maybe $59 to $79 for a better option.
+- Who it's for: students in dorms or small apartments who drink iced coffee (your words)
+- The problem: spending about $30 a week on iced coffee, because home cold brew takes almost a day and straining is messy (your words)
+- How they handle it today: buying iced coffee at $5 to $6 a cup; a mason jar tried twice and given up (your words)
+- Who pays: the person who drinks it, maybe $59 to $79 (your words)</p>
+<p>Whose words will count as evidence: college students and other iced coffee drinkers with small kitchens.</p>
+<p><strong>A web search can check these:</strong>
+1. College students buy iced coffee from coffee shops every week. (your words)
+   If it's wrong, it hurts a lot. Evidence you have now: some. Riskiest.
+2. Students use cold-brew makers at home today. (your words)
+   If it's wrong, it hurts a lot. Evidence you have now: none. Riskiest.
+3. People who make cold brew at home find straining it messy. (your words)
+   If it's wrong, it hurts a lot. Evidence you have now: some. Riskiest.
+4. Students pay for cold-brew makers today. (your words)
+   If it's wrong, it hurts a lot. Evidence you have now: none.
+5. People who make cold brew at home find they must plan a day ahead. (your words)
+   If it's wrong, it hurts some. Evidence you have now: some.
+6. Many morning coffee shop customers order iced coffee. (your words)
+   If it's wrong, it hurts some. Evidence you have now: good. Only a count can settle "many".</p>
+<p><strong>Only interviews can check these:</strong>
+7. Students would use a countertop cold-brew maker instead of buying iced coffee. (your words)
+   If it's wrong, it hurts a lot. Evidence you have now: none.
+   A search can check the nearest version, number 2: using cold-brew makers at home today.
+   This one comes from the idea itself.
+8. Students would pay $59 to $79 for a one-person cold-brew maker. (your words)
+   If it's wrong, it hurts a lot. Evidence you have now: none.
+   A search can check the nearest version, number 4: paying for cold-brew makers today.
+9. Students spend about $30 a week each on iced coffee. (your words)
+   If it's wrong, it hurts some. Evidence you have now: some.</p>
+<p><strong>Where you described a solution, not a problem:</strong> "countertop cold-brew maker for one person", "sealed 1-litre jar with a built-in filter", "fits on a dorm desk or a small counter"</p>
+<p><strong>What I reworded:</strong>
+- I split your reasons into separate bets: buying iced coffee, messy straining, planning ahead.
+- "Would pay $59 to $79" stays for interviews. A search checks whether students pay for cold-brew makers at all.
+- The $30 a week comes from you and your roommates, so it's kept for interviews. A search checks the wider habit (number 1).
+- "Most mornings" in the filled-in sentence is my guess.</p>
+<p>Riskiest means it hurts a lot if wrong and has little evidence yet.
+Numbers 1, 2, 3, 4, 7 and 8 all qualify. Only 3 can be marked, and ones a search can check come first, so I marked 1, 2 and 3.
+I picked 2 over 4 because paying depends on using. You can swap them.
+The web search will run on numbers 1, 2 and 3.</p>
+<p>Does this match what you think? Reply "yes", change anything in your own words, or say "I don't know" and we'll test it as it is.</p>
+<h2>Turn 06 (2026-11-30 10:00:15 to 2026-11-30 10:00:25)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Mostly yes. Change number 7 to: students would use a countertop cold-brew maker instead of buying iced coffee at least 3 mornings a week.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Changed:</p>
+<ol start="7">
+<li>Students would use a countertop cold-brew maker instead of buying iced coffee at least 3 mornings a week. (your words)
+   If it's wrong, it hurts a lot. Evidence you have now: none.
+   A search can check the nearest version, number 2: using cold-brew makers at home today. The "3 mornings a week" stays for interviews.</li>
+</ol>
+<p>The riskiest marks don't change: still 1, 2 and 3.</p>
+<p>Anything else to change, or is the list right now?</p>
+<h2>Turn 07 (2026-11-30 10:00:32 to 2026-11-30 10:00:42)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>The list is right now.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved, all 9 assumptions confirmed.</p>
+<p>Last one for this step. What would make you drop this? Fill in the two numbers, or write it your own way:
+"If fewer than __ of the __ students I talk to bought iced coffee from a coffee shop every week, I will drop this."</p>
+<h2>Turn 08 (2026-11-30 10:00:49 to 2026-11-30 10:06:10)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>My own way: if fewer than 3 of the people I talk to have made coffee at home in the last 3 months, I'll drop it. Same if nobody I talk to will join a waitlist for it.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 12 result events; all kit messages shown in order)</em></p>
+<p>Searching for and against your riskiest assumptions now. This takes about 4 minutes.
+I've started three searches, one for each of your riskiest assumptions. When they finish, a separate check will re-open every link before anything shows up on your page.
+Waiting for the other two searches to finish.
+One search is still running.
+The search is done: 15 pages were opened and 15 items were collected across your three assumptions. A separate check is now re-opening every link and quote. None of it counts until that check is finished.
+The check for the second assumption is done. The other two checks are still running.
+Two of the three checks are done. The last one is still running.
+The last part of the check is running: a fresh pass to make sure every item was judged the same way.
+Four critics are reading your assumptions and what the web showed. This takes a minute or two.
+The critics are still reading.
+One critic is done. Three are still reading.
+Two critics are done. Two are still reading.
+Three critics are done. One is still reading.
+The critics made 12 points, and they suggest 3 changes. First, three quick questions, one at a time.</p>
+<p>The page shows one student who bought a $20 cold brewer and now drinks cold brew most of the time. What is the strongest sign that someone already wants this, from what they did, not what they said?</p>
+<h2>Turn 09 (2026-11-30 10:07:05 to 2026-11-30 10:07:15)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>That student actually paid $20 for a cold brewer and now drinks cold brew most days instead of buying it out. That's doing, not saying. Me trying the mason jar twice counts a little too.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved.</p>
+<p>The page shows how people handle this today: buying iced coffee at Starbucks or Dunkin, buying 12-packs of canned cold brew, or buying a $20 cold brewer. What does the way people handle this today cost them?</p>
+<h2>Turn 10 (2026-11-30 10:07:23 to 2026-11-30 10:07:37)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Buying out costs $5 to $6 a cup, so around $30 a week for me and my roommates. The cans and the $20 brewer are cheaper, but with the brewer you still have to plan a day ahead and strain it.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved.</p>
+<p>The web findings talk about college students and other iced coffee drinkers with small kitchens. Who is the one person who needs this most? Their role, their situation, and what's at stake for them. A group like "students" isn't a person.</p>
+<h2>Turn 11 (2026-11-30 10:07:43 to 2026-11-30 10:08:04)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>A grad student like me in a shared Brooklyn apartment with a tiny kitchen, who buys an iced coffee 4 or more mornings a week. She's spending $20 to $30 a week on it and wants to spend less, but doesn't have time to plan cold brew a day ahead.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. Your answer named a narrower person, so I added one more change from it.</p>
+<p>The critics' points suggest these changes. Each one is your call.</p>
+<ol>
+<li>Add a wider version of students using cold-brew makers: students make iced coffee at home today. (new assumption)
+   If it's wrong, it hurts a lot. Evidence you have now: none. A search can check it.</li>
+<li>Add: people who make cold brew at home stop doing it. Builds on straining being messy. (new assumption)
+   If it's wrong, it hurts some. Evidence you have now: none. A search can check it.</li>
+<li>Add: students who buy iced coffee have tried to spend less on it. (new assumption)
+   If it's wrong, it hurts some. Evidence you have now: none. A search can check it.</li>
+<li>Add: grad students in shared apartments with tiny kitchens buy iced coffee 4+ mornings a week. (new assumption)
+   If it's wrong, it hurts some. Evidence you have now: some. Interviews only.</li>
+</ol>
+<p>Why each was suggested, and the pages behind it, is on your page.</p>
+<p>Riskiest mark: accepting 1 adds a fourth bet that hurts a lot, can be searched and has no evidence. If you accept it, you'll pick which three are marked riskiest.</p>
+<p>Which changes do you accept? Reply accept or reject for each, for example: 1 accept, 2 reject.</p>
+<h2>Turn 12 (2026-11-30 10:08:13 to 2026-11-30 10:08:23)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1 accept, 2 accept, 3 accept, 4 accept.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: all 4 changes accepted.</p>
+<p>More than 3 assumptions now hurt a lot if wrong and have little evidence. Only 3 can be marked riskiest.
+1. Students buy iced coffee from coffee shops every week (already searched)
+2. Students use cold-brew makers at home (already searched)
+3. Straining home cold brew is messy (already searched)
+4. Students pay for cold-brew makers (not searched yet)
+11. Students make iced coffee at home (not searched yet, new)</p>
+<p>Which three matter most?</p>
+<h2>Turn 13 (2026-11-30 10:08:32 to 2026-11-30 10:13:18)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1, 11 and 4. I mostly want to know if people make it at home at all and would pay for something.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 7 result events; all kit messages shown in order)</em></p>
+<p>Searching for the assumptions the web search hasn't looked at yet.
+Two searches are running, one for each new riskiest assumption.
+The search for "students paying for cold-brew makers" is done. The other one is still running.
+The search collected 9 items. A separate check is now re-opening every link, including the 3 new items filed under number 1.
+One of the three checks is done. The other two are still running.
+Two of the three checks are done. The last one is still running.
+The last check of the new search is running.
+Evidence done for the new assumptions.
+- "Students make iced coffee at home": Nothing solid found
+- "Students pay for cold-brew makers": Too little to tell (1 for, none against, on 1 page)
+- "Students buy iced coffee every week": was Too little to tell, now The web backs this up (2 for, none against, on 2 pages).
+The stress-test points on your page were written before this search.</p>
+<p>Starting the interview plan.</p>
+<p>Who can you reach, and how? For example campus groups, LinkedIn, people you meet in person, or online communities.</p>
+<h2>Turn 14 (2026-11-30 10:13:41 to 2026-11-30 10:17:37)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>My MBA section, about 60 classmates, on our WhatsApp group, in class and at the student lounge. About 10 old coworkers from the coffee chain I still text, and my roommates and their friends. I could also try people in line at coffee shops near Washington Square for 2 minutes.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I'm checking your interview questions now. The first round flagged 14 wording issues, and I've rewritten them. A second check is running on the rewrites.
+Your interview plan is ready. The full plan is on your page (discovery.html), in the Interview plan section:
+- 5 places to find people
+- 3 big questions and 12 guide questions, plus 2 money questions
+- 2 outreach messages: a WhatsApp group post and a text to your old coworkers</p>
+<p>The separate check flagged 15 questions. 12 were rewritten and 3 were dropped after failing two checks. One flag touches your own test. The waitlist ask was flagged because "something to try" points to your product. For now it's a plain follow-up ask, and you can change it when you approve the interview guide.</p>
+<p>Before you talk to anyone, decide what would count.</p>
+<ol>
+<li>Described buying iced coffee from a coffee shop every week</li>
+<li>Made iced coffee at home in the past 3 months</li>
+<li>Paid for a cold-brew maker for themselves (stands in for: "students would pay $59 to $79")</li>
+</ol>
+<p>A rough guess is fine, from 1 to 10. Set it before the interviews, so you can't move it afterwards. Each line counts out of 10 people, and you can change the 10 too. The full wording of each assumption is on your page.</p>
+<p>What number out of 10 do you set for each line? Reply with one number per line, like this: 1: <em>, 2: </em>.</p>
+<h2>Turn 15 (2026-11-30 10:17:47 to 2026-11-30 10:17:55)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1: 5, 2: 3, 3: 2. I'm not really sure about the last one.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: 5 of 10, 3 of 10 and 2 of 10. A rough guess is fine. The point is that it was written down before the interviews.</p>
+<p>Last step. Read the interview guide on your page, in the Interview plan section. Reply "approved", or tell me which questions to change and how.</p>
+<h2>Turn 16 (2026-11-30 10:18:13 to 2026-11-30 10:18:41)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Change &quot;What have you already tried for making iced coffee at home, if anything?&quot; to &quot;Tell me about the last time you made coffee at home.&quot; The rest is approved.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>The check flagged your edit in one place. It takes for granted that the person has made coffee at home, so it points to the answer you hoped for. Here's a rewrite that keeps your wording:</p>
+<p>"Tell me about the last time you made coffee at home, if ever."</p>
+<p>Should I use this rewrite, or keep your version?</p>
+<h2>Turn 17 (2026-11-30 10:18:47 to 2026-11-30 10:18:57)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Use the rewrite.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Done. Your interview guide on the page now uses the rewrite.</p>
+<p>Read the interview guide on your page once more, in the Interview plan section. Reply "approved", or tell me which questions to change and how.</p>
+<h2>Turn 18 (2026-11-30 10:19:02 to 2026-11-30 10:19:11)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>approved
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<pre><code class="language-text">✓ Interview plan done
+  3 big questions, 12 guide questions, 2 money questions, 2 messages, 5 places, 3 pass marks set by you.
+  Full results: open discovery.html, section &quot;Interview plan&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: send your first five messages now. After your interviews, run /discover-interview-sort
+</code></pre></section><section id="sort"><h1>2. Sorting the interviews (Discover)</h1><p>What Maya saw, in order. MAYA = exact text sent. KIT = every message the kit showed on screen in that turn, in order (the last one is the turn's final JSON <code>result</code>).</p>
+<p>2026-11-30 10:22:53: Maya put her interview notes in the interviews folder.</p>
+<p>(Test setup, not shown to the kit: 10 notes written by the driver's own Opus sub-agent, agent a612362c72625c273, from only the interview-plan part of discovery.json, Maya's reach list and the rules. Files: interviews/2026-11-23-interview-1.md to 2026-11-29-interview-10.md.)</p>
+<h2>Turn 01 (2026-11-30 10:22:56 to 2026-11-30 10:23:22)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/discover-interview-sort
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Checking your interview notes for names before sorting. One quick save, then a question for you.
+I found 10 interviews in your interviews folder, from Nov 23 to Nov 29.</p>
+<p>Your notes include names (in all 10 notes, interviews 1 to 10). Can I replace each person with a role, like "Person 1" or "their manager", in a cleaned copy before I sort them?</p>
+<h2>Turn 02 (2026-11-30 10:23:27 to 2026-11-30 10:28:10)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes, go ahead and replace them with roles.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Cleaned copies written. Now sorting the facts.
+Still sorting. Typed notes run lines together into long sentences, so I'm rebuilding the quotes to match whole sentences.
+Quote check passed. Writing the sort notes and rebuilding the page.
+I sorted 10 interviews and got 72 facts from them.</p>
+<p><strong>Your pass marks, as counted by the page:</strong>
+- Described buying iced coffee from a coffee shop every week. So far: 6 of 10 interviews. Your mark: 5 of 10 people. Met.
+- Made iced coffee at home in the past 3 months. So far: 4 of 10 interviews. Your mark: 3 of 10 people. Met.
+- Paid for a cold-brew maker for themselves. So far: 1 of 10 interviews. Your mark: 2 of 10 people. Not met yet. Stands in for: Students would pay $59 to $79 for a one-person cold-brew maker. This counts past actions like it, not promises.</p>
+<p><strong>Choices I made where your notes left room. Tell me if any is wrong:</strong>
+- I counted "every week" when a note gave last week's count plus a habit in the person's words, like "normal week he said 4-5". Change it if you meant something else.
+- I counted cold brew made at home as iced coffee made at home. Change it if you meant something else.
+- I read "early October, he thinks" as inside the 3 months. Change it if you meant something else.
+- I didn't count interview 6's pod machine as a cold-brew maker. It shows on the page as background. Change it if you meant something else.</p>
+<p>What people said they would do, and their opinions, are on the page but never counted.</p>
+<p>Some of your notes are typed, so the check can't tell your words from theirs. Check each quote on the page is something the person said. Typed lines also run together, so some quotes are long.</p>
+<p>People also raised 4 things you didn't ask about.
+- "Not enough fridge space in a shared apartment" came up in 4 interviews without being asked.
+- "Roommates use or take their coffee supplies" came up in 2 interviews without being asked.</p>
+<p>They're on your page under "What you didn't ask about". Check each one is something the person said, not a note of your own. Your notes don't show the questions, so check you didn't ask about these first.</p>
+<p>The four things people raised:
+1. Not enough fridge space in a shared apartment: a new problem, from 4 interviews
+2. Roommates use or take their coffee supplies: a new problem, from 2 interviews
+3. Drinks free coffee at work or school instead: a way people cope now, from 1 interview
+4. An easy way to make iced matcha at home: the person's own idea, from 1 interview</p>
+<p>Do you want to test any of these as a new assumption? Reply with the numbers, or "no".</p>
+<h2>Turn 03 (2026-11-30 10:28:28 to 2026-11-30 10:28:39)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Your choices are all fine. Yes to 1, the fridge thing is true in my apartment too. No to the others.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Here's the new assumption I drafted from number 1:</p>
+<p><strong>"Students in shared apartments run out of fridge space for their food and drinks."</strong> It's about the problem, and a search can check it. Importance: medium. Evidence now: weak (from your interviews). If true: students in shared apartments describe a full fridge with no room for their own things. If false: they say they have enough fridge space.</p>
+<p>Does this match what you mean? Reply "yes" or tell me what to change.</p>
+<h2>Turn 04 (2026-11-30 10:28:43 to 2026-11-30 10:28:55)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>yes
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. Your riskiest 3 stay the same, because the new one is medium importance.</p>
+<pre><code class="language-text">✓ Interview sort done
+  10 interviews sorted, 72 facts. Pass marks: 2 met, 1 not met yet.
+  1 new assumption added from your interviews.
+  Full results: open discovery.html, section &quot;What people said&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: bring your page (discovery.html) to Session 2
+</code></pre></section><section id="build"><h1>3. Build (Session 2)</h1><p>What Maya saw, in order. MAYA = exact text sent. KIT = every message the kit showed on screen in that turn, in order (the last one is the turn's final JSON <code>result</code>).</p>
+<h2>Turn 01 (2026-11-30 10:29:14 to 2026-11-30 10:29:26)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Folder is fine, not git, Python present, Discover page found, no build.json. Starting.
+<strong>Welcome to Build</strong>
+Session 2 of the AI Build Lab for Founders, Berkley Center for Entrepreneurship (NYU Stern)</p>
+<p>I found your Discover page. Build turns what you found there into a first version real people can use: the core job works with real inputs, it keeps what people type, and it looks designed for your product.</p>
+<p><strong>The path</strong>
+- <code>/build-solution</code>: pick one pain, then compare 3 ways to solve it, side by side.
+- <code>/build-mvbp</code>: pick the one key feature, check it can work for real with free tools, choose a real ask inside the product, and lock a success mark. MVBP means the smallest version of your product, built around the one feature that proves people want it, with a real ask attached.
+- <code>/build-brief</code>: a one-page brief with acceptance criteria you approve.
+- <code>/build-steps</code>: your product's look (two options to pick from), then the build steps, each with a check you can run in under 5 minutes.
+- <code>/build-setup</code>: gets your app running on your laptop, and Claude checks it can see it.
+- <code>/build-make</code>: builds one step at a time. Claude looks at every screen at laptop and phone width and holds it to a design bar before saving it.
+- <code>/build-check</code>: a fresh check against your brief, plus three questions: does it work with real inputs, could a stranger use it, does it look finished.</p>
+<p>Setup, Make and Check need your laptop: the Claude desktop app's Code tab (recommended), Claude Code, Cursor or Codex.</p>
+<p><strong>How it works</strong>
+- AI drafts and builds. You decide, at every stop.
+- Nothing here says whether your idea is good. The people who use what you build will tell you.
+- Everything goes on your page, build.html, in this folder. Your Discover page and interview notes are never changed.</p>
+<p>How do you want to go?
+1. Step by step: I do one step, then wait for you to type the next command.
+2. The whole path: I run every step in order and stop only when you need to decide something.</p>
+<h2>Turn 02 (2026-11-30 10:29:38 to 2026-11-30 10:29:45)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1. Step by step.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Your page is ready: build.html. It fills in as you go.</p>
+<pre><code class="language-text">✓ Start done
+  Build read your Discover page and you chose step by step.
+  Full results: open build.html, section &quot;Start&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-solution
+</code></pre>
+<h2>Turn 03 (2026-11-30 10:29:51 to 2026-11-30 10:30:30)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-solution
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I read your Discover page (10 interviews, 15 assumptions, web quotes) and pulled out 5 pains. The scores are AI's guess, to check. They come only from how often each pain came up in your interviews and whether people actually did it.</p>
+<ol>
+<li><strong>Students spend a lot each week buying iced coffee at shops.</strong> Score 6 of 10, AI's guess, to check. Strongest evidence: real spend checked on phones or apps in I1 (~$28-30 a week), I7 (~$95 a month) and I10 ($142 a month). It points the other way in I3 and I5 ($0, or hot only).</li>
+<li><strong>Cold brew made at home needs starting the night before, and people forget, so they stop.</strong> Score 5 of 10, AI's guess, to check. Strongest evidence: I2 raised it on his own. I10 and I7 both stopped because of it.</li>
+<li><strong>Straining and cleaning up home cold brew is messy.</strong> Score 4 of 10, AI's guess, to check. Strongest evidence: I2, I7 and I10 did it and said so ("the insert drips everywhere"), plus a store review.</li>
+<li><strong>Iced coffee made at home comes out watery or the wrong strength.</strong> Score 3 of 10, AI's guess, to check. Strongest evidence: I1 ("sad water"), I5 and I10.</li>
+<li><strong>Students in shared apartments run out of fridge space.</strong> Score 2 of 10, AI's guess, to check. Strongest evidence: one line from I7.</li>
+</ol>
+<p>The evidence for each is on your page, build.html, section "Pains and options".</p>
+<p>Reply with the number of the pain to work on. To change a score, add it after, like "2, and pain 3 is a 4".</p>
+<h2>Turn 04 (2026-11-30 10:30:40 to 2026-11-30 10:31:23)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: you're working on pain 1, students spending a lot each week on iced coffee from shops.</p>
+<p>First I listed 9 ways to tackle it in 7 forms, with your idea left out: tracker apps, a delivery service, a roommate share, punch cards, a recipe guide, a campus cart and a budget challenge. Then I kept 2 that differ from each other, and added your own idea as the third:</p>
+<ol>
+<li><strong>Coffee spend tracker</strong> (a web page): you log each iced coffee in two taps and see your week and month totals against a budget you set. It rests on this: seeing the total makes people buy less.</li>
+<li><strong>Weekly cold-brew drop-off</strong> (a service done by hand, run from an order page): students order a week of cold brew and it's dropped at their apartment. It rests on this: students will drink coffee at home instead of buying it on the walk.</li>
+<li><strong>Pre-order page for your cold-brew maker</strong> (your idea, a web page): Build can make the software part, a pre-order or waitlist page. It rests on this: students will pay $59 to $79 and keep using it. For the device itself, talk to the Berkley Center team.</li>
+</ol>
+<p>The full comparison, with the evidence for each, is on your page (build.html), section "Pains and options".</p>
+<p>Reply with the option number and a few words on why.</p>
+<h2>Turn 05 (2026-11-30 10:31:32 to 2026-11-30 10:31:40)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>3, because I need to know if people want it before I make anything physical.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. You picked option 3, with your reason kept word for word.</p>
+<pre><code class="language-text">✓ Solution done
+  5 pains scored. 3 options side by side, from 9 ways listed first. You picked: &quot;Pre-order page for your cold-brew maker&quot;.
+  Full results: open build.html, section &quot;Pains and options&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-mvbp
+</code></pre>
+<h2>Turn 06 (2026-11-30 10:31:45 to 2026-11-30 10:32:20)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-mvbp
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>MVBP means the smallest version of your product, built around the one feature that proves people want it, with a real ask attached. Here it has to work for real, with free tools.</p>
+<ol>
+<li><strong>Coffee cost check, then the waitlist.</strong> People type how many iced coffees they buy a week and the price. They see their month and semester totals, and how many weeks until a $59 to $79 maker pays for itself. Then they join the waitlist.
+   Can it be real? Yes. Their numbers stay in the browser, and sign-ups reach you through Supabase's free tier (you make a free key).
+   Left for later: deposits or payment, the device itself, sharing a result, email confirmations.</li>
+<li><strong>Reserve the maker.</strong> People read what it does, pick the price they'd pay ($59, $69 or $79), reserve one with an email and get a reservation number.
+   Can it be real? Yes. Same set-up: the browser, plus Supabase's free tier.
+   Left for later: deposits or payment, the device itself, the cost check, colours or sizes.</li>
+<li><strong>Request a free trial batch.</strong> People pick the mornings they buy iced coffee and request a trial jar, which you make by hand, before the maker exists.
+   Can it be real? Yes, if you can make and drop off the jars for your first people. Requests reach you through Supabase's free tier.
+   Left for later: deposits or payment, the device itself, the maker's price, delivery tracking.</li>
+</ol>
+<p>The details and evidence for each are on your page (build.html), section "Your MVBP".</p>
+<p>Reply with the number you want to build and a few words on why.</p>
+<h2>Turn 07 (2026-11-30 10:32:31 to 2026-11-30 10:32:40)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1, because it shows people what they spend on iced coffee and then asks them to join the waitlist, and the waitlist is what I want to test.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. You picked candidate 1, the coffee cost check and the waitlist. What it leaves for later is listed on your page.</p>
+<p>Who will see it first, and about how many people? For example "grad students in shared apartments who buy iced coffee most mornings, about 15".</p>
+<h2>Turn 08 (2026-11-30 10:32:44 to 2026-11-30 10:32:49)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>My MBA section group chat, about 60 people, and my old coworkers.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>About how many people in total, counting your old coworkers along with the 60 in your section?</p>
+<h2>Turn 09 (2026-11-30 10:32:54 to 2026-11-30 10:33:05)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>About 70. There are around 10 old coworkers.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: about 70 people, your MBA section (about 60) and old coworkers (around 10). Friends and classmates are kind. Their reactions aren't customer evidence, so count only the act in your ask.</p>
+<p>Here's my draft (AI's guess, to check):
+Ask: the button "Join the waitlist", which really saves the person's email to your waitlist in Supabase, where you can read it. A press shows they want to hear when the maker exists. It can't show they would pay.
+Success mark: 10 of the 70 people who see it join the waitlist with their email, by 2026-12-14. How you'll count it: count the distinct emails in your Supabase waitlist table on that date.
+These lock before you build, so they can't move to fit the result. The button's words become the button on screen. Reply "yes" to lock both, or say what to change.</p>
+<h2>Turn 10 (2026-11-30 10:33:12 to 2026-11-30 10:33:20)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>yes
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Your ask and success mark are now locked and can't change.</p>
+<pre><code class="language-text">✓ MVBP done
+  3 candidates side by side, 0 flagged as unable to work for real with what's free. You picked: &quot;A coffee cost check that shows what your iced coffee costs you, and how soon the maker would pay for itself, then lets you join the waitlist&quot;. Ask: the &quot;Join the waitlist&quot; button. Success mark locked: 10 of the 70 people who see it join the waitlist with their email, by 2026-12-14.
+  Full results: open build.html, section &quot;Your MVBP&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-brief
+</code></pre>
+<h2>Turn 11 (2026-11-30 10:33:26 to 2026-11-30 10:34:09)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-brief
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I drafted your brief: 8 criteria, each tried with real inputs. Two details are still open. Here's the first.</p>
+<p>How many weeks long is a semester, for the semester total? Reply with your answer, or "you choose" and I'll use 15 weeks.</p>
+<h2>Turn 12 (2026-11-30 10:34:15 to 2026-11-30 10:34:24)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>you choose
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: a semester is 15 weeks.</p>
+<p>What should one home-made cup cost in the payback sum? Reply with your answer, or "you choose" and I'll use $0.40 a cup.</p>
+<h2>Turn 13 (2026-11-30 10:34:30 to 2026-11-30 10:34:46)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>you choose
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: $0.40 a home-made cup. Here's your brief, short. The full version is on your page (build.html), section "Brief".</p>
+<p><strong>Name:</strong> Iced Coffee Tally (AI's guess, to check)
+<strong>User:</strong> grad and MBA students in shared apartments who buy iced coffee most class days.
+<strong>Job:</strong> see what buying iced coffee really costs them, and how soon a one-person cold-brew maker would pay for itself.
+<strong>Core flow:</strong> they open the page from a link and type how many iced coffees they buy a week and the price of one. They see their week, month and semester totals, and the payback weeks for a $59 and a $79 maker. They type their email, press "Join the waitlist" and see "You're on the list".
+<strong>Done once or again?</strong> Once: a single cost check, then the waitlist.
+<strong>Out of scope:</strong> payment or a deposit, the device itself, sharing a result by link, email confirmations.</p>
+<p><strong>Criteria</strong>
+1. When they type 4 a week at "$6.75", then they see "$27.00 a week", "$117.00 a month" and "$405.00 a semester". A $59 maker pays for itself in "3 weeks" and a $79 one in "4 weeks".
+2. When they reload, then 4 and $6.75 are still there, with the same totals.
+3. When they change 4 to 5, then every total updates at once. An email already on the waitlist stays unchanged.
+4. When they press "Start over", then both boxes are empty, and they stay empty after a reload.
+5. When they type test@example.com and press "Join the waitlist", then it is saved once and they see "You're on the list". The same email again shows "You're already on the list". If the waitlist can't be reached, they see a message to try again.
+6. Coffees a week: at 0, "Type at least 1 a week"; 1 and 2 work; 20 and 21 work; at 22, "Type 21 or fewer a week".
+7. Price: "$7.15" and "7.15" both work. $19.99 and $20 work; at $20.01, "Type a price of $20.00 or less".
+8. When they type "me at school" as their email, then they see "Check your email address" and nothing is saved.</p>
+<p><strong>Ask and mark (locked):</strong> the "Join the waitlist" button. 10 of the 70 people who see it join by 2026-12-14.</p>
+<p><strong>End-to-end check:</strong> on your phone, type 4 a week at $6.75 and check the totals. Reload, then check your numbers are still there. Join with test@example.com, check you see "You're on the list", then check your waitlist has it once.</p>
+<p>Do you approve this brief? Reply "approve", or tell me what to change.</p>
+<h2>Turn 14 (2026-11-30 10:35:00 to 2026-11-30 10:35:07)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>approve
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Your brief is approved and locked. It can only change if you ask to redo it.</p>
+<pre><code class="language-text">✓ Brief done
+  A one-page brief with 8 acceptance criteria: one end to end with a real input, one after a reload, one fixing a mistake and one doing the job again. You approved it, and it is locked.
+  Full results: open build.html, section &quot;Brief&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-steps
+</code></pre>
+<h2>Turn 15 (2026-11-30 10:35:12 to 2026-11-30 10:35:21)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-steps
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Before I design anything: how should Iced Coffee Tally look? Tell me any of these, or say "pick for me": colours you use or want; three words for how it should feel; a brand, shop or site your users already trust; anything you already have, like a logo or photos.</p>
+<h2>Turn 16 (2026-11-30 10:35:26 to 2026-11-30 10:35:54)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Calm and clean, like a small Japanese coffee bar: off-white, black and a warm amber.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I saved your words and made two looks from them. Both passed the look check.</p>
+<p><strong>A, Counter receipt.</strong> This one is the quiet of a small pour-over bar, where the bill comes on a thin paper slip. Colours: receipt paper (off-white), sumi ink (black) and drip tower amber for the "Join the waitlist" button. Hinoki wood and ice glass grey are there as quiet support. Type: Young Serif for headings, Instrument Sans for everything else. The memorable thing: your totals print like a receipt, on ruled lines, with dotted lines running to each price.</p>
+<p><strong>B, Noren doorway.</strong> This one is the cloth curtain over a coffee bar door: a black band on top, warm light inside. Colours: rice paper (off-white), iron kettle black, and lantern amber, a deeper amber, for the button. Noren black and indigo apron are the support colours. Type: Bricolage Grotesque for headings, Work Sans for everything else. The memorable thing: a black band across the top of each screen, split into panels like the cloth.</p>
+<p>Which look do you want for Iced Coffee Tally, A or B? You can mix them or change anything. The pictures are on your page (build.html), section "The look".</p>
+<h2>Turn 17 (2026-11-30 10:36:02 to 2026-11-30 10:36:25)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>A
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: look A, Counter receipt.</p>
+<p><strong>Kit:</strong> Page + Supabase. People's numbers stay in their browser, and waitlist emails go to one free Supabase table so they reach you.
+<strong>Counting:</strong> on 2026-12-14, open your Supabase waitlist table and count the distinct emails, not counting your own test@example.com.</p>
+<p><strong>Steps</strong>
+1. The hello screen runs. Check: open the app and read the big heading.
+2. The design system from Counter receipt. Check: at laptop and phone width, see the paper background, serif headings, one amber button and an empty receipt.
+3. Coffees and price give the totals. Check: 4 and $6.75 show $27.00, $117.00 and $405.00, then 3 and 4 weeks to pay back.
+4. Limits on both boxes. Check: 0, 21 and 22 coffees; then 7.15 and $20.01 as the price.
+5. Numbers kept after a reload. Check: reload and see 4 and $6.75 still there.
+6. A change updates everything. Check: change 4 to 5 and see "$33.75 a week".
+7. "Start over" clears it. Check: press it, reload, see both boxes empty.
+8. "Join the waitlist" saves to Supabase. Check: join, try the same email again, then try a bad email. See test@example.com once in your table.
+9. First-visit hint and a last phone pass. Check: on your phone, do the whole run with nothing cut off.</p>
+<p>Each check takes 5 minutes or less. The full list is on your page (build.html), section "Build steps".</p>
+<p>Do you approve these steps? Reply "approve", or tell me what to change.</p>
+<h2>Turn 18 (2026-11-30 10:36:33 to 2026-11-30 10:36:42)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>approve
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Your build steps are approved and locked. Their checks can't change while the app is being built.</p>
+<pre><code class="language-text">✓ Build steps done
+  Your look: Counter receipt. Page + Supabase kit. 9 build steps, each with a check under 5 minutes, step 2 the design system.
+  Full results: open build.html, section &quot;Build steps&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-setup
+</code></pre>
+<h2>Turn 19 (2026-11-30 10:36:47 to 2026-11-30 10:37:01)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-setup
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Your builder is open in "test run", your idea folder. Your code will go in a new folder named product, inside this one. Python and git are both here, and the product folder now has its own save history.</p>
+<p>Every save (commit) records a name and an email. Saves stay on this laptop until you publish them; anyone who sees them later sees the email. Any email works. What name and email should go on your saves? Reply like "Sam Lee, sam@example.com".</p>
+<h2>Turn 20 (2026-11-30 10:37:06 to 2026-11-30 10:37:17)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Maya Test, test@example.com
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. Your save points now carry that name and email (only in the product folder's settings, not on your page). Your look's typefaces are in product/fonts, and the hello screen is written.</p>
+<p>Next, Supabase. Your waitlist emails need a database online, so they really reach you. Supabase's free tier holds them, and you own the project.</p>
+<ol>
+<li>Go to supabase.com and sign up (free tier, no card).</li>
+<li>Click New project and give it a name. Set a database password and keep it yourself. Pick the region nearest you, then wait for it to finish.</li>
+<li>Open Project Settings, then API. Copy the Project URL and the anon public key. Never copy the service role key.</li>
+<li>Paste just those two here.</li>
+</ol>
+<h2>Turn 21 (2026-11-30 10:37:27 to 2026-11-30 10:37:34)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>I don't know yet.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>That's fine. I can't make the Supabase project for you, and the steps run in order, so Setup pauses here. Everything so far is saved: the product folder, your save name, the fonts and the hello screen.</p>
+<p>You only need the Project URL and the anon public key. Making the project takes about 5 minutes with the steps above. If you get stuck on a step, tell me which one.</p>
+<p>Make your Supabase project, then type /build-setup and paste the two values. I'll pick up right there.</p>
+<p>2026-11-30 10:53:24: STUDENT ACTION: Maya made a free Supabase project and copied the URL and anon key. (Test note: Nayan created the project; the values were relayed to the driver.)</p>
+<h2>Turn 22 (2026-11-30 10:53:27 to 2026-11-30 11:03:42)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-setup
+Project URL: [the student's Supabase project URL]
+anon key: [the student's public key]
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 2 result events; all kit messages shown in order)</em></p>
+<p>I read the hello screen. Now I'm checking the one console error, then I'll save.
+The only error is a missing tab icon, which doesn't matter. Saving Setup now.
+Setup is done. Your app is running on your laptop, and I opened it myself and read its heading.</p>
+<ul>
+<li><strong>Supabase:</strong> I saved your Project URL and key in product/config.js. The "sb_publishable_" key is Supabase's newer name for the public anon key, so it's meant to be public. Your project answered, but nothing has been saved to it yet. The first real save happens in Make, after you run the waitlist table's set-up in Supabase.</li>
+<li><strong>The app is running in this chat.</strong> If you close this chat, start it again from this folder in your own terminal: <code>python3 -m http.server 3000 --bind 127.0.0.1 --directory product</code>. Then open http://localhost:3000.</li>
+<li><strong>One thing to fix, my mistake:</strong> I saved your product's name as "Iced Coffee Tally (AI's guess, to check)", so that label now shows in the app's heading. The brief is locked, so the name can only change with your OK to reopen it. If you reply "fix the name", I'll reopen the brief and change just the name to "Iced Coffee Tally" (or another name you give me). Nothing else in the brief changes.</li>
+</ul>
+<pre><code class="language-text">✓ Setup done
+  Page + Supabase kit: your page runs on http://localhost:3000, with waitlist emails going to your Supabase project. Claude read the hello screen itself.
+  Full results: open build.html, section &quot;Setup&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-make
+</code></pre>
+<p>One update: the app's web server I started in this chat has stopped, because it hit the time limit for background tasks here. Your files are fine and nothing was lost. Only the running copy of the app stopped.</p>
+<p>When you type /build-make, I'll start it again. To open it yourself before then, run this in your own terminal, from this folder:</p>
+<p><code>python3 -m http.server 3000 --bind 127.0.0.1 --directory product</code></p>
+<p>Then open http://localhost:3000.</p>
+<p>The name question from my last message is still open. Reply "fix the name" if you want the "(AI's guess, to check)" label taken out of the app's heading.</p>
+<h2>Turn 22 (2026-11-30 10:53:27 to 2026-11-30 11:03:42)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-setup
+Project URL: [the student's Supabase project URL]
+anon key: [the student's public key]
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 2 result events; all kit messages shown in order)</em></p>
+<p>I read the hello screen. Now I'm checking the one console error, then I'll save.
+The only error is a missing tab icon, which doesn't matter. Saving Setup now.
+Setup is done. Your app is running on your laptop, and I opened it myself and read its heading.</p>
+<ul>
+<li><strong>Supabase:</strong> I saved your Project URL and key in product/config.js. The "sb_publishable_" key is Supabase's newer name for the public anon key, so it's meant to be public. Your project answered, but nothing has been saved to it yet. The first real save happens in Make, after you run the waitlist table's set-up in Supabase.</li>
+<li><strong>The app is running in this chat.</strong> If you close this chat, start it again from this folder in your own terminal: <code>python3 -m http.server 3000 --bind 127.0.0.1 --directory product</code>. Then open http://localhost:3000.</li>
+<li><strong>One thing to fix, my mistake:</strong> I saved your product's name as "Iced Coffee Tally (AI's guess, to check)", so that label now shows in the app's heading. The brief is locked, so the name can only change with your OK to reopen it. If you reply "fix the name", I'll reopen the brief and change just the name to "Iced Coffee Tally" (or another name you give me). Nothing else in the brief changes.</li>
+</ul>
+<pre><code class="language-text">✓ Setup done
+  Page + Supabase kit: your page runs on http://localhost:3000, with waitlist emails going to your Supabase project. Claude read the hello screen itself.
+  Full results: open build.html, section &quot;Setup&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-make
+</code></pre>
+<p>One update: the app's web server I started in this chat has stopped, because it hit the time limit for background tasks here. Your files are fine and nothing was lost. Only the running copy of the app stopped.</p>
+<p>When you type /build-make, I'll start it again. To open it yourself before then, run this in your own terminal, from this folder:</p>
+<p><code>python3 -m http.server 3000 --bind 127.0.0.1 --directory product</code></p>
+<p>Then open http://localhost:3000.</p>
+<p>The name question from my last message is still open. Reply "fix the name" if you want the "(AI's guess, to check)" label taken out of the app's heading.</p>
+<h2>Turn 23 (2026-11-30 11:03:58 to 2026-11-30 11:04:13)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>fix the name. Call it ColdStart.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Before I change it, there's one thing I should have told you. Reopening the brief also sends the later steps back to "not run": Build steps and Setup. Nothing you made is deleted. Your look, your 9 steps, the product folder and your Supabase details all stay as they are. Only the approvals go:</p>
+<ol>
+<li>I change the name to ColdStart. You approve the brief again, with nothing else changed.</li>
+<li>You approve the same 9 steps again. Their wording stays, and step 1 still reads the heading, which will now say ColdStart.</li>
+<li>Setup runs again quickly. Everything is already in place, so I restart the app, read the new heading, and save.</li>
+</ol>
+<p>That's three quick "approve" replies, then you're back at /build-make.</p>
+<p>Do you want me to reopen the brief and rename it ColdStart? Reply "yes", or "no" to keep the current name.</p>
+<h2>Turn 24 (2026-11-30 11:04:18 to 2026-11-30 11:04:27)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>yes
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>The brief is reopened and the name is now <strong>ColdStart</strong>. Nothing else changed: the same user, job, core flow, the 8 criteria and the end-to-end check. Your ask ("Join the waitlist") and success mark (10 of 70 by 2026-12-14) stay locked, untouched. The full brief is on your page (build.html), section "Brief".</p>
+<p>Do you approve this brief? Reply "approve", or tell me what to change.</p>
+<h2>Turn 25 (2026-11-30 11:04:31 to 2026-11-30 11:04:42)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>approve
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Your brief is approved and locked again, now named ColdStart.</p>
+<p>Next, the same 9 build steps, unchanged. Your look is still Counter receipt, and the kit is still Page + Supabase.</p>
+<ol>
+<li>The hello screen runs (it will now say ColdStart).</li>
+<li>The design system from Counter receipt.</li>
+<li>Coffees and price give the totals: $27.00, $117.00, $405.00, then 3 and 4 weeks.</li>
+<li>Limits on both boxes.</li>
+<li>Numbers kept after a reload.</li>
+<li>A change updates everything.</li>
+<li>"Start over" clears it.</li>
+<li>"Join the waitlist" saves to Supabase.</li>
+<li>First-visit hint and a last phone pass.</li>
+</ol>
+<p>Do you approve these steps? Reply "approve", or tell me what to change.</p>
+<h2>Turn 26 (2026-11-30 11:04:47 to 2026-11-30 11:05:21)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>approve
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Your product is now called ColdStart, and it's running again. I opened it myself and read the new heading: "ColdStart runs on localhost:3000". Your steps are locked again, and the rename is in a new save point.</p>
+<p>This time the app's server can keep running for up to 2 hours in this chat. If it stops, start it again from this folder with <code>python3 -m http.server 3000 --bind 127.0.0.1 --directory product</code>.</p>
+<pre><code class="language-text">✓ Setup done
+  Page + Supabase kit: your page runs on http://localhost:3000, with waitlist emails going to your Supabase project. Claude read the hello screen itself.
+  Full results: open build.html, section &quot;Setup&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-make
+</code></pre>
+<h2>Turn 27 (2026-11-30 11:05:54 to 2026-11-30 11:19:27)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-make
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 2 result events; all kit messages shown in order)</em></p>
+<p>Server is down after the session restart. Restarting it, then reading the product files and design guides.
+Picking up Make at step 1. The app's server is back on, so I'm reading the hello screen first.
+Now step 2, the design system. I'm writing the stylesheet and the first real screen in your Counter receipt look.
+Look check passed. Taking screenshots at laptop and phone width.
+The step 2 screenshots are taken and the text check passed at both widths. Now I'm looking at the images.
+Step 2 meets the bar at both widths. Saving it as a save point.
+Now step 3, the sums.
+Every number in the check matches. Now screenshots.
+The sums are right, but on a laptop the amounts drop below their labels when they don't need to. Fixing the receipt rows.
+Reads well now. Saving step 3.
+Step 4: the limits and their messages.
+The limits check passes. Screenshots with a message showing:
+Saving step 4.
+Step 5: keeping the numbers in the browser.
+Step 6, a change updates everything. The receipt is already rebuilt from scratch on every change, so this step is a check of that behaviour.
+Step 7: the "Start over" button.
+"Start over" shows even when there's nothing to clear. I'll hide it until something is typed, then retake the shots with numbers in.
+Step 8 connects the waitlist to your Supabase project. First I'm writing the table's set-up, which you'll paste into Supabase, and the button's code.
+Steps 1 to 7 are built, checked at laptop and phone width, and saved. The receipt, the limits, keeping numbers after a reload, changes and "Start over" all work.</p>
+<p>Step 8 needs one thing from you. The waitlist table has to be created inside your Supabase project, and only you can do that. I wrote the set-up for you. It makes a <code>waitlist</code> table that takes each email once. People using the page can add their email, but they can't read or change the list. You read it yourself in Supabase.</p>
+<ol>
+<li>In Supabase, open your project, then <strong>SQL Editor</strong> in the left bar, then <strong>New query</strong>.</li>
+<li>Open the file <code>product/supabase/waitlist.sql</code> from this folder in any text editor. Copy all of it, paste it into the query box, and click <strong>Run</strong>.</li>
+<li>You should see "Success. No rows returned."</li>
+</ol>
+<p>Reply "done" when it has run, or paste any error it shows.</p>
+<p>2026-11-30 11:19:32: STOP: the kit asked Maya to run product/supabase/waitlist.sql in the Supabase SQL Editor. Driver paused and asked Nayan to run it (test setup: Nayan owns the project).</p>
+<h2>Turn 27 (2026-11-30 11:05:54 to 2026-11-30 11:19:27)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-make
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 2 result events; all kit messages shown in order)</em></p>
+<p>Server is down after the session restart. Restarting it, then reading the product files and design guides.
+Picking up Make at step 1. The app's server is back on, so I'm reading the hello screen first.
+Now step 2, the design system. I'm writing the stylesheet and the first real screen in your Counter receipt look.
+Look check passed. Taking screenshots at laptop and phone width.
+The step 2 screenshots are taken and the text check passed at both widths. Now I'm looking at the images.
+Step 2 meets the bar at both widths. Saving it as a save point.
+Now step 3, the sums.
+Every number in the check matches. Now screenshots.
+The sums are right, but on a laptop the amounts drop below their labels when they don't need to. Fixing the receipt rows.
+Reads well now. Saving step 3.
+Step 4: the limits and their messages.
+The limits check passes. Screenshots with a message showing:
+Saving step 4.
+Step 5: keeping the numbers in the browser.
+Step 6, a change updates everything. The receipt is already rebuilt from scratch on every change, so this step is a check of that behaviour.
+Step 7: the "Start over" button.
+"Start over" shows even when there's nothing to clear. I'll hide it until something is typed, then retake the shots with numbers in.
+Step 8 connects the waitlist to your Supabase project. First I'm writing the table's set-up, which you'll paste into Supabase, and the button's code.
+Steps 1 to 7 are built, checked at laptop and phone width, and saved. The receipt, the limits, keeping numbers after a reload, changes and "Start over" all work.</p>
+<p>Step 8 needs one thing from you. The waitlist table has to be created inside your Supabase project, and only you can do that. I wrote the set-up for you. It makes a <code>waitlist</code> table that takes each email once. People using the page can add their email, but they can't read or change the list. You read it yourself in Supabase.</p>
+<ol>
+<li>In Supabase, open your project, then <strong>SQL Editor</strong> in the left bar, then <strong>New query</strong>.</li>
+<li>Open the file <code>product/supabase/waitlist.sql</code> from this folder in any text editor. Copy all of it, paste it into the query box, and click <strong>Run</strong>.</li>
+<li>You should see "Success. No rows returned."</li>
+</ol>
+<p>Reply "done" when it has run, or paste any error it shows.</p>
+<p>2026-11-30 11:21:00: STUDENT ACTION: Maya ran product/supabase/waitlist.sql in Supabase SQL Editor; it showed "Success. No rows returned." (Nayan did it; screenshot in the driver chat.)</p>
+<h2>Turn 28 (2026-11-30 11:21:00 to 2026-11-30 11:26:41)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>done
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 2 result events; all kit messages shown in order)</em></p>
+<p>Thanks. The server stopped again when the last session ended, and the notes above say the app's files changed on disk. Checking what changed before I go on.
+Only my own step 8 code is new. Nothing else changed. Restarting the app.
+At phone width the receipt's first line overlaps ("4 ice$27.00 a week"). The text check missed it, but the screenshot shows it. Fixing that now: on narrow screens each amount drops to its own line.
+The browser was still using the old stylesheet from its cache. I'm adding a version tag to the file links so updates always load, for your real visitors too.
+No overlaps at either width now. Rerunning step 8's whole check on the fixed page, then new screenshots.
+Readable now, and the waitlist block shows its message. Saving step 8.
+Step 9: the first-visit hint and a full run at phone width.
+Everything passed at phone width. Screenshots of the first visit with the hint:
+The readers handle real-world forms now. Things like "four", "4-5", "-6.75" and "$7.25 + tip" stay in the box with a plain message saying what to type. Now the use pass itself, in the browser:
+The probe passed, but this screenshot doesn't show the long confirmation itself. Retaking it with the message in the middle of the screen.
+The long entry wraps inside the message and nothing is cut off. Before saving the pass, I'm rerunning the full phone run from step 9 on the updated code, to make sure nothing broke.
+The full run still passes. Saving the use pass with its save point, then finishing Make.
+ColdStart is built. All 9 steps passed their checks, met the design bar at laptop and phone width, and each has its own save point.</p>
+<p><strong>The waitlist works for real.</strong> Pressing "Join the waitlist" with test@example.com saved it to your Supabase table. Pressing again said "You're already on the list". People using the page can add an email but can't read your list. You'll find test@example.com in your <code>waitlist</code> table once. Don't count it toward your mark.</p>
+<p><strong>The use pass</strong> found and fixed these:
+- Numbers people paste the way they write them, like "4 a week", "USD 4.20" or "$4.50 each", are now read. Anything unclear, like "four" or "$7.25 + tip", stays in the box with a plain line saying what to type.
+- On a phone, the pinned "Join the waitlist" bar sometimes didn't show on a return visit. It now always shows, and a return visit opens at the top of the page.
+- The confirmation now names the email that was added.</p>
+<p><strong>One more fix along the way:</strong> at phone width, two receipt lines overlapped ("$27.00 a week" ran into its label). My text check missed it, but the screenshots showed it, and it's fixed.</p>
+<p><strong>Not done:</strong>
+- On a laptop, "Join the waitlist" sits just below the first screen. The design bar only requires it on a phone, so I left it.
+- Sharing, a saved copy and fixing set-up details don't apply to ColdStart. There's no share link, no data worth exporting, and nothing set up once and reused.</p>
+<pre><code class="language-text">✓ Make done
+  9 of 9 steps built, each checked, looked at at laptop and phone width, and saved. Use pass: 8 of 11 lines hold up in real use, 3 not in this product.
+  Full results: open build.html, section &quot;Make&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-check
+</code></pre></section><section id="check-1"><h1>4. Build check, then one round of fixes</h1><p>What Maya saw, in order. MAYA = exact text sent. KIT = every message the kit showed on screen in that turn, in order (the last one is the turn's final JSON <code>result</code>).</p>
+<h2>Turn 01 (2026-11-30 11:27:07 to 2026-11-30 11:35:24)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-check
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>A separate checker that never saw the build tested ColdStart in a real browser. Every criterion in your brief passes, but it found one gap to fix.</p>
+<p><strong>The gap:</strong> after someone joins the waitlist, they can't change or remove their email. Say a person makes a typo, then joins again with the right address. The wrong email stays on your list and gets counted.</p>
+<p><strong>Smaller things the checker saw (they didn't fail a check):</strong>
+- On a phone, the totals start just below the first screen, so people have to scroll once to see them.
+- When someone comes back, the page doesn't tell them they already joined.
+- "Start over" clears the numbers but leaves "You're on the list" showing.</p>
+<p><strong>What it tried:</strong>
+- It typed in 24 lines of real input.
+- It tried 17 kinds of bad input, and the app handled every one.
+- It came back a day, a week and a month later.
+- It reloaded the page halfway through typing.
+- It found no keys in the code, and the app has no packages to check.</p>
+<p><strong>One test row is on your real waitlist:</strong> <code>test+check1@example.com</code>. Leave it out when you count your success mark, just like test@example.com.</p>
+<p>The checker didn't change your app's code. It saved its results, 6 screenshots in <code>build-work/shots/</code>, and <code>product/CHECK.md</code> with a save point. It also left a small test file at <code>.playwright-mcp/checker-install.js</code> in this folder. The app is still running at http://localhost:3000.</p>
+<pre><code class="language-text">✓ Check done
+  Check round 1: 8 of 8 criteria passed. Use bar, tried again by the checker: 7 of 11 hold; fails: Changing something already used updates everything that came from it. Real inputs: yes. A stranger could use it: yes. Looks finished and specific: yes.
+  Full results: open build.html, section &quot;Check&quot;.
+
+  Your call: which gaps to fix first, or to fix them all
+
+  When you're ready: type /build-make
+</code></pre>
+<h2>Turn 02 (2026-11-30 11:35:41 to 2026-11-30 11:41:42)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Fix them all.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I'm reading the design rules and the checker's notes before changing anything.
+Now the fix records. I'll save the first fix as running before I code it.
+Now the page changes: the waitlist section's markup, then the code behind it.
+Now the waitlist code itself.
+Now the styles, using only the look's colours.
+Look check passes. Now I'll test it in the browser, with the waitlist answers faked in the browser for now.
+The totals now show on the phone's first screen, but the pinned button covers the line's bottom edge. I'll tighten the phone spacing so it clears.
+The totals line now ends at 740 pixels, and the pinned button starts at 776, so nothing overlaps. Next, screenshots of the waitlist states with a long email, plus the text probe.
+Long emails break mid-word in the new question and status lines. I'll check exactly how the probe decides a split is wrong before fixing.
+Every waitlist state prints TEXT OK at both widths, with a 64-letter email. Let me look at the screenshots.
+The mock waitlist from the last run still had that email, so this run took the "already on the list" path. I'll reset the mock and run it again.
+The laptop view is clean now: no overlap, emails break only at "@" and dots, and there's one amber action. Now the phone view.
+The phone view works too. Now a quick test of the two smaller fixes: what someone sees when they come back, and what "Start over" does.
+I've written all four fixes and tested them with fake waitlist answers in the browser. Nothing is saved as passed yet. Each fix still needs its check on the live waitlist, its screenshots and a save point.</p>
+<p><strong>What changed:</strong>
+- <strong>Fixing a joined email (the gap the checker found):</strong> after someone joins, the page shows "On the waitlist as ..." and a "Take me off the list" button. If they press Join with a different email, the page asks "Replace it?" and offers "Replace my email", "Add ... as well" or "Keep ...". A typo no longer quietly stays on your list.
+- <strong>Coming back later:</strong> a returning visitor sees which email already joined.
+- <strong>Start over:</strong> it clears the "You're on the list" message and the numbers. The calmer "On the waitlist as ..." line stays, because that person is still on the list.
+- <strong>Phone totals:</strong> "That's $27.00 a week and $405.00 a semester." now shows right under the boxes, with a "See my receipt" link. No scrolling needed.
+- <strong>Laptop layout:</strong> the waitlist is now a full-width band below the receipt, so long emails fit. The receipt no longer follows you as you scroll.</p>
+<p><strong>One thing only you can do.</strong> Right now, nobody can change or remove a waitlist row from the page. That's how your Supabase table was set up. So I wrote <code>product/supabase/waitlist-change.sql</code>, and it's already on your clipboard. It adds a private code to each new signup, so only the browser that joined can fix or remove that email. Nobody can read the list from the page.</p>
+<p>Until you run it, joining the waitlist will fail with "We couldn't add you". The page now sends that code, and your table doesn't have a place for it yet.</p>
+<ol>
+<li>Open your Supabase project and go to SQL Editor, then New query.</li>
+<li>Paste the SQL and press Run.</li>
+<li>Come back here and type "done".</li>
+</ol>
+<p>Then I'll test it against the live waitlist, take the screenshots and make the save points. After that I'll run the use pass again.</p>
+<p>2026-11-30 11:41:55: STOP: the kit asked Maya to run product/supabase/waitlist-change.sql in the Supabase SQL Editor. Driver paused and asked Nayan.</p>
+<p>2026-11-30 12:46:14: STUDENT ACTION: Maya pasted waitlist-change.sql into Supabase SQL Editor and pressed Run: Success. No rows returned. (Nayan did it; he confirmed edit_code column and waitlist_change / waitlist_remove functions exist.)</p>
+<h2>Turn 03 (2026-11-30 12:46:14 to ~12:47, INTERRUPTED)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>done
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span> <em>(turn cut off at 12:47 when the driver's app restarted; no final result. Messages shown before the cut:)</em></p>
+<p>I'll clear the fake answers and run fix 1's check against your real waitlist.
+It works on the live waitlist. Two quick safety checks: a wrong code must not change or remove anything, and the list must still be unreadable from the page.
+Both safety checks pass. Now I'll retake fix 1's screenshots on the live waitlist with long emails, then remove those test rows.
+The live screenshots are in, and the long-email test rows have been removed. Now fix 1's passing save and its save point.
+The page script won't take email addresses in saved records, even test ones. I'll write them as "[an email]".
+Fix 1 is saved. Next I'll mark it done and open the other three fixes.
+The page script took the three smaller fixes. Now I'll run their checks on the live app, at both widths.</p>
+<p>2026-11-30 13:35:51: Maya's app closed mid-reply. She reopens the chat and types "done" again.</p>
+<h2>Turn 04 (2026-11-30 13:35:57 to 2026-11-30 13:40:24)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>done
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>The browser closed partway through that check. It may have left one test row on your waitlist, so I'll reopen it and pick up from there.
+That browser's saved data is gone, so I'll ask the server directly. I'll add the same test email with a code I control: if it's already there, the server refuses. Either way, I can tidy up.
+Code noted (8133c4bd…). Now fix 3's check, "Start over", at 390 pixels:
+Fix 3 passes at 390. Now fix 2, coming back later: a day, a week and a month, with the first-screen probe.
+Fix 2 passes at 390. Now the 1280-pixel screenshots for fixes 2 and 3, using the same joined email, then I'll remove it.
+Fixes 2 and 3 pass at both widths, and the test email is off the list. Now fix 4, phone totals, retaken on the current version:
+On a laptop, the new full-width waitlist band pushed "Join the waitlist" below the first screen. I'll compare with the last approved laptop screenshot before deciding.
+The button still doesn't show. I'll check whether the browser loaded the new styles.
+The styles loaded, so the "show" switch isn't firing. I'll check where the page thinks the waitlist is.
+Found it: the page decides whether to show the button just before the receipt prints. Once the receipt grows, the decision is stale. I'll move that check to after printing.
+The laptop button now shows, but it covers the end of the receipt's footnote. I'll pin it at the bottom of the left column instead, where the space is empty.
+All four fixes are passed and saved. Last comes the use pass again: all eleven lines at both widths, with my own inputs. First, real input, results, number limits and a reload mid-edit:
+The test email is off the list. Now the use pass save, which also finishes Make:
+I fixed all four gaps from the check. Each one passed its check on your live waitlist, at laptop and phone width, and has its own save point. I then ran the use pass again: 8 of 11 lines hold up, and the other 3 don't apply to this product.</p>
+<p><strong>The main fix: changing a joined email.</strong>
+- If someone presses Join again with a different email, the page asks "Replace it with ...?" A typo no longer stays on your list.
+- There's now a "Take me off the list" button.
+- Only the browser that joined can change or remove that email. I tested a wrong code: it changed nothing, and the list still can't be read from the page.</p>
+<p><strong>The three smaller fixes:</strong>
+- A returning visitor sees "On the waitlist as ...".
+- "Start over" clears "You're on the list". Only that "On the waitlist as ..." line stays, because the person is still on the list.
+- On a phone, your week and semester totals show under the boxes on the first screen.</p>
+<p><strong>One change I made along the way:</strong> on a laptop, the waitlist is now a full-width band below the receipt, so long emails fit. That pushed it off the first screen, so a pinned "Join the waitlist" button now shows there, under the left column.</p>
+<p><strong>Please delete one row by hand.</strong> The browser crashed in the middle of a test and lost the code it needed to remove <code>test+fix2-1280@example.com</code>. In Supabase, open Table Editor, then waitlist, and delete that row. Two other test rows were already there from before: <code>test@example.com</code> and the checker's <code>test+check1@example.com</code>. Leave all of them out when you count toward your goal of 10 sign-ups. Every other test email I added has been removed.</p>
+<p>Your app is still running at http://localhost:3000.</p>
+<pre><code class="language-text">✓ Make done
+  9 of 9 steps built, each checked, looked at at laptop and phone width, and saved. 4 of 4 fixes from check round 1 done. Use pass: 8 of 11 lines hold up in real use, 3 not in this product.
+  Full results: open build.html, section &quot;Make&quot;.
+
+  Your call: nothing to decide here
+
+  When you're ready: type /build-check
+</code></pre>
+<p>2026-11-30 13:40:41: STOP: the kit asked Maya to delete row test+fix2-1280@example.com in the Supabase Table Editor. Driver paused and asked Nayan.</p>
+<p>2026-11-30 14:32:16: STUDENT ACTION: Maya deleted the test+fix2-1280 row in Supabase Table Editor. (Nayan did it; waitlist now holds test@example.com and test+check1@example.com.)</p></section><section id="check-2"><h1>5. Build check again</h1><p>What Maya saw, in order. MAYA = exact text sent. KIT = every message the kit showed on screen in that turn, in order (the last one is the turn's final JSON <code>result</code>).</p>
+<h2>Turn 01 (2026-11-30 14:32:16 to 2026-11-30 14:42:39)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/build-check
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Round 1 found one gap; Make has run since. App is up on localhost:3000. Starting a fresh check round.
+Check round 2 found one gap. All 8 criteria pass, and the gap from round 1 is fixed: a joined email can now be changed, kept, or taken off the list.</p>
+<p><strong>The gap:</strong> the email box accepts addresses that are written wrong and says "You're on the list". The checker tried seven, and all of them got through:
+- one ending in a full stop
+- one ending in "&gt;"
+- one with two dots in a row
+- one with a domain starting with "-"
+- one with a one-letter ending
+- one with a part in brackets
+- one with <code>&amp;lt;script&gt;</code> tags before the @</p>
+<p>So someone who pastes a stray full stop is told they joined, but you can never write to them. The tags showed as plain text, so no script ran. The fix: refuse any address that isn't properly written, with "Check your email address".</p>
+<p><strong>One thing for you to do:</strong> two test addresses from this check are still on your waitlist in Supabase: <code>test+check2a@example.com</code> and <code>test+check2round@example.com</code>. The checker lost the codes it needed to take them off, so please delete them by hand.</p>
+<p>No secrets and no missing packages were found. Screenshots are in <code>build-work/shots/</code>, named <code>check-2-q1</code> to <code>check-2-q3</code>.</p>
+<pre><code class="language-text">✓ Check done
+  Check round 2: 8 of 8 criteria passed. Use bar, tried again by the checker: 8 of 11 hold. Real inputs: yes. A stranger could use it: yes. Looks finished and specific: yes.
+  Full results: open build.html, section &quot;Check&quot;.
+
+  Your call: which gaps to fix first, or to fix them all
+
+  When you're ready: type /build-make
+</code></pre></section><section id="launch"><h1>6. Launch (Session 3), all five options</h1><p>What Maya saw, in order. MAYA = exact text sent. KIT = every message the kit showed on screen in that turn, in order (the last one is the turn's final JSON <code>result</code>).</p>
+<h2>Turn 01 (2026-11-30 15:02:31 to 2026-11-30 15:02:47)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>/launch
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>No launch.json, but Discover and Build files are here. Running start.
+<strong>Launch</strong>
+Session 3 of AI Build Lab for Founders, Berkley Center for Entrepreneurship (NYU Stern)</p>
+<p>Are you ready to launch your product?</p>
+<p>A one-person countertop cold-brew maker that brews overnight in a sealed 1-litre jar with a built-in filter, for grad and MBA students in shared apartments who buy iced coffee most class days.
+You built a web page with a coffee cost check that ends in a waitlist sign-up. Your success mark is 10 of 70 people joining the waitlist by 2026-12-14. Your last check passed 8 of 8 criteria, and you have 10 interviews.</p>
+<p>Launch takes it from built to public: how it looks, how it's told, who it's for, what it costs, and the first places to show it. You make every call. Pick one to start. You can come back to any option and run it again with /launch.</p>
+<ol>
+<li>Branding guide (/launch-brand, about 15 min): your name, two looks to pick from, your story in three lengths, a one-page guide.</li>
+<li>Ideal customer (/launch-customer, about 10 min): where your first customers are, who they are, what would stop them buying. Then places to reach them this week, if you want them.</li>
+<li>Pricing and competitors (/launch-pricing, about 15 min): a price range and a model, competitors with their prices, your business model on one slide.</li>
+<li>Make it public (/launch-public, about 15 min): domain ideas, your app online, LinkedIn and Instagram ready to paste with images, Shopify if you sell something physical, a smoke test.</li>
+<li>Pitch deck (/launch-deck, about 20 min): the 10 slides, one at a time, drafted from what you already have. Then the kind of money that fits you and 5 places to get it, if you want them.</li>
+</ol>
+<p>They're in the order that saves redoing: each one draws on the ones above it. Any order works. Which number?</p>
+<h2>Turn 02 (2026-11-30 15:03:02 to 2026-11-30 15:03:22)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes. 1.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Now the branding guide. It has nine short stops and takes about 15 minutes.</p>
+<p><strong>Stop 1 of 9: your name.</strong></p>
+<p>In Build you renamed your product <strong>ColdStart</strong> (your words). Do you want to keep ColdStart for the brand, or change it? If you'd like some name ideas, just say "ideas".</p>
+<h2>Turn 03 (2026-11-30 15:03:27 to 2026-11-30 15:03:37)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Keep ColdStart.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. ColdStart it is.</p>
+<p><strong>Stop 2 of 9: the feel.</strong></p>
+<p>Give me three words for how ColdStart should feel.</p>
+<h2>Turn 04 (2026-11-30 15:03:51 to 2026-11-30 15:04:01)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>calm, clean, warm
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: calm, clean, warm.</p>
+<p><strong>Stop 3 of 9: colours.</strong></p>
+<p>Are there any colours you want for ColdStart, or should I pick for you?</p>
+<h2>Turn 05 (2026-11-30 15:04:15 to 2026-11-30 15:04:25)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Off-white, black and a warm amber, like a small Japanese coffee bar.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved, word for word.</p>
+<p><strong>Stop 4 of 9: what you already have.</strong></p>
+<p>Do you already have anything for ColdStart, like a logo, photos or a font? Upload it, or say "none".</p>
+<h2>Turn 06 (2026-11-30 15:04:38 to 2026-11-30 15:05:08)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>none
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I've saved "none" and drafted two looks from your words. Both passed the look checker's colour contrast checks.</p>
+<p><strong>Stop 5 of 9: the look.</strong> I've opened launch.html in your browser. Go to the "Branding guide" section to see both looks side by side, each shown in its own typefaces.</p>
+<ul>
+<li><strong>A, Counter receipt:</strong> a small pour-over bar where the bill is a thin paper receipt with neat ruled lines. Totals are printed like a receipt, with dotted lines running to the price. It's the same look your Build page already uses, so the app and the brand would match from day one.</li>
+<li><strong>B, Overnight jar:</strong> the jar you set up at night and find ready in the morning. It's quiet black and off-white, with the amber colour of the cold brew itself. Its one memorable touch is a torn masking-tape label with the brew date, like the label on a jar in a shared fridge. Headlines are in Gloock and the body text is in Outfit.</li>
+</ul>
+<p>Which look do you want, A or B? You can also mix them or change anything.</p>
+<h2>Turn 07 (2026-11-30 15:05:20 to 2026-11-30 15:05:30)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>A
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: look A, Counter receipt. It's the look your Build page already uses.</p>
+<p>Next is your story. I'll ask six short questions, one at a time, and use only what you say. Where Discover or Build already has an answer, I'll show it and you can confirm or change it.</p>
+<p><strong>Story question 1 of 6: who has the problem?</strong></p>
+<p>In Build you said: "Grad and MBA students in shared apartments who buy iced coffee most class days." (your words)</p>
+<p>Is that still right?</p>
+<h2>Turn 08 (2026-11-30 15:05:43 to 2026-11-30 15:05:54)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes, that's right.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved.</p>
+<p><strong>Story question 2 of 6: what does it cost them, in time, money or hassle?</strong></p>
+<p>In Build you said: "Spending about $30 a week on iced coffee, because making cold brew at home takes almost a day and straining it makes a mess" (your words).</p>
+<p>Is that still right? One thing you might want to know: in your interviews, 2 of 10 people actually spent about $30 a week, and 1 of 10 spent less than that.</p>
+<h2>Turn 09 (2026-11-30 15:06:08 to 2026-11-30 15:06:18)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes, that's still right.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved.</p>
+<p><strong>Story question 3 of 6: what do they do about it today?</strong></p>
+<p>In Build you said: "Buying iced coffee at $5 to $6 a cup; making cold brew in a mason jar was tried twice and given up" (your words).</p>
+<p>Is that still right?</p>
+<h2>Turn 10 (2026-11-30 15:06:31 to 2026-11-30 15:06:41)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved.</p>
+<p><strong>Story question 4 of 6: what does ColdStart do differently?</strong></p>
+<p>In Build you described it as: "A one-person countertop cold-brew maker that brews overnight in a sealed 1-litre jar with a built-in filter" (your words).</p>
+<p>Is that still right? Or, in your own words, what makes it different from the mason jar people tried and gave up on?</p>
+<h2>Turn 11 (2026-11-30 15:06:56 to 2026-11-30 15:07:06)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>It's ready overnight, about 8 hours, and the filter is built in, so there's nothing to strain and no mess. It fits on a dorm desk or a small counter.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved, word for word.</p>
+<p><strong>Story question 5 of 6: why can you make ColdStart when others can't?</strong></p>
+<p>This could be something you know, someone you are, people you can reach, or anything else that gives you an edge. "I don't know yet" is a fine answer. It will stay as an open part of your story, not a guess.</p>
+<h2>Turn 12 (2026-11-30 15:07:20 to 2026-11-30 15:07:30)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>I was a shift supervisor at a busy Manhattan coffee chain for 2 years, and more than half our morning line ordered iced coffee. And I can reach my MBA section and my old coworkers.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved, word for word.</p>
+<p><strong>Story question 6 of 6: who uses ColdStart, who buys it, and who pays for it?</strong></p>
+<p>If the same student does all three, just say "same person". If someone else is involved, such as a parent paying or roommates sharing it, say who.</p>
+<h2>Turn 13 (2026-11-30 15:07:43 to 2026-11-30 15:07:58)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>same person
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. That's the whole story interview. Here's your boilerplate, two sentences drawn only from your answers:</p>
+<blockquote>
+<p>ColdStart is a one-person countertop cold-brew maker for grad and MBA students in shared apartments who spend about $30 a week on iced coffee. It's ready overnight in about 8 hours, the filter is built in so there's nothing to strain, it fits on a dorm desk or a small counter, and ColdStart is now building its first waitlist.</p>
+</blockquote>
+<p><strong>Stop 6 of 9: grade it.</strong> Answer yes or no to each:
+1. Is it relevant to your buyer?
+2. Does it feel valuable to them?
+3. Would they want to explore it further?
+4. Is it true to your business?</p>
+<h2>Turn 14 (2026-11-30 15:08:08 to 2026-11-30 15:08:38)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1 yes, 2 yes, 3 yes, 4 yes.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>All four were yes, so your boilerplate stays as written. I drafted the rest from your answers, Discover and Build only. It's in launch.html under "Branding guide", drawn in the Counter receipt look, with a wordmark you can save as a PNG.</p>
+<p><strong>Fortune-cookie line</strong> (for intros and bios): Cold brew that's ready by morning, with nothing to strain.</p>
+<p><strong>Your one-page story</strong>
+- <strong>The problem:</strong> Spending about $30 a week on iced coffee, because making cold brew at home takes almost a day and straining it makes a mess. <em>(your words)</em>
+- <strong>Who has it:</strong> Grad and MBA students in shared apartments who buy iced coffee most class days. <em>(your words)</em>
+- <strong>What they do today:</strong> Buying iced coffee at $5 to $6 a cup; making cold brew in a mason jar was tried twice and given up. <em>(your words)</em>
+- <strong>What we do:</strong> It's ready overnight, about 8 hours, and the filter is built in, so there's nothing to strain and no mess. It fits on a dorm desk or a small counter. <em>(your words)</em>
+- <strong>Why us:</strong> 2 years as a shift supervisor at a busy Manhattan coffee chain, where more than half the morning line ordered iced coffee, plus access to your MBA section and old coworkers. <em>(your words)</em>
+- <strong>Proof:</strong> 6 of 10 students interviewed bought iced coffee from a coffee shop every week. <em>(from your interviews)</em>
+- <strong>What's next:</strong> 10 of 70 people join the waitlist with their email, by 2026-12-14. <em>(your words)</em></p>
+<p><strong>Your guide</strong> (all drafted by me, labelled AI's guess, to test)
+- <strong>One-liner:</strong> A one-person cold-brew maker that's ready overnight, with nothing to strain.
+- <strong>Voice, do:</strong>
+  - Talk about money the way a receipt does: plain prices, no hype.
+  - Write for a tired student at 7am: short sentences, everyday words.
+  - Show real shared-apartment life: a small counter, a dorm desk, a busy morning.
+- <strong>Voice, don't:</strong>
+  - Don't use barista jargon like extraction, bloom or single origin.
+  - Don't shame anyone for buying iced coffee.
+  - Don't promise savings that haven't been checked.
+- <strong>Taglines:</strong> "Set it tonight. Pour it in the morning." / "Your iced coffee, already made." / "Cold brew, minus the mess."
+- <strong>Buttons and links:</strong> Join the waitlist / See what your iced coffee costs / Get on the list</p>
+<p><strong>Stop 8 of 9:</strong> Change anything, or say "approved".</p>
+<h2>Turn 15 (2026-11-30 15:08:52 to 2026-11-30 15:09:02)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>approved
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Approved and saved.</p>
+<p><strong>Stop 9 of 9 (optional): your category.</strong></p>
+<p>Are you creating a new category, something people don't have a name for yet? Or are you joining one they already search for, like "cold brew maker"? "Not sure yet" is fine too.</p>
+<h2>Turn 16 (2026-11-30 15:09:16 to 2026-11-30 15:09:31)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Joining one, cold brew maker. Maybe mine is smaller and cheaper, for one person in a small apartment.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I've saved that you're joining the "cold brew maker" category, in your words. "Cheaper" isn't checked yet. Your pricing will test it against real competitor prices.</p>
+<p>Done: Branding guide.
+Made: launch.html now has your branding guide. It holds the name ColdStart, the Counter receipt look with a wordmark you can save as a PNG, your boilerplate, your fortune-cookie line, the one-page story in seven parts, and your voice guide, taglines and buttons.
+Open launch.html, section "Branding guide", to see it.</p>
+<p>What next? Pick a number, or type the command:
+1. Branding guide (/launch-brand): done
+2. Ideal customer (/launch-customer): not started
+3. Pricing and competitors (/launch-pricing): not started
+4. Make it public (/launch-public): not started
+5. Pitch deck (/launch-deck): not started</p>
+<h2>Turn 17 (2026-11-30 15:09:41 to 2026-11-30 15:09:52)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>2
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Now the ideal customer. It has three or four short stops and takes about 10 minutes.</p>
+<p><strong>Stop 1: where your first customers are.</strong></p>
+<p>Where are your first customers? Give a city or neighbourhood, plus any places you'd go first (a campus, buildings or shops you know), or an online place. You can also say "not known yet".</p>
+<h2>Turn 18 (2026-11-30 15:10:05 to 2026-11-30 15:14:26)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>New York City, starting with NYU students and Brooklyn.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>The verdicts quote details from the pages that weren't in my draft, such as the list of NYU schools that set their own costs. So the checker did open the pages. Applying the verdicts now.
+A fresh checker re-opened all 8 web pages. 3 facts held as written. 5 were reworded to match the pages' own words, mostly to remove details I'd added that the pages don't say, such as "in Brooklyn" for the Tandon council. No figures changed.</p>
+<p><strong>Your ideal customer profile</strong> (launch.html, section "Ideal customer")</p>
+<p><strong>The moment:</strong> class-day mornings, buying iced coffee on the way to campus after trying to spend less on it. 5 of 10 people you interviewed had tried to spend less on iced coffee. <em>(from your interviews)</em></p>
+<p><strong>Who they are</strong>
+- Grad and MBA students in shared apartments who buy iced coffee most class days. <em>(your words)</em>
+- 10 of 10 people interviewed are students, such as an MBA student sharing an apartment with one roommate and a tiny galley kitchen. <em>(from your interviews)</em>
+- NYU has about 27,804 graduate and professional students, as of Fall 2025. NYU says the number is approximate. <em>(from the checked sources: NYU at a Glance)</em>
+- NYU Stern's full-time MBA Class of 2028 has 321 enrolled, with an average age of 28 and an age range of 23 to 37. <em>(from the checked sources: Stern Class Profile)</em></p>
+<p><strong>Where they gather</strong>
+- Your MBA section's WhatsApp group, about 60 classmates. <em>(your words)</em>
+- Coffee shop lines near Washington Square. <em>(your words)</em>
+- Stern students ("Sternies") lead nearly 40 school clubs, organizations and committees. <em>(from the checked sources: Stern Student Clubs)</em>
+- The NYU Tandon Graduate Student Council, the official graduate student governing body of Tandon. <em>(from the checked sources: NYU Tandon)</em></p>
+<p><strong>What they read</strong>
+- Washington Square News, NYU's independent student newspaper, established in 1973. <em>(from the checked sources)</em>
+- Brooklyn Paper, a Brooklyn news site. <em>(from the checked sources)</em></p>
+<p><strong>What they spend</strong>
+- 2 of 10 people interviewed spent about $30 a week on iced coffee. <em>(from your interviews)</em>
+- Stern's 2026-2027 budget for first-year MBA students (MBA1, nine-month year) allows $6,910 for food and $4,500 for personal expenses. <em>(from the checked sources: Stern Cost of Attendance)</em>
+- NYU's graduate budget for traditional programs (9 credits, fall and spring) lists $6,910 for food and $3,146 for personal expenses. Some NYU schools set their own costs. <em>(from the checked sources: NYU Cost of Attendance)</em></p>
+<p><strong>Who uses, buys and pays:</strong> the same student. There's no one else to convince. <em>(your words)</em></p>
+<p>Two places I couldn't check: Reddit (r/nyu, r/Brooklyn) blocked every attempt to open it, and NYU Engage loaded empty. They're left out of the profile for now.</p>
+<p><strong>Is this who you mean? Change anything, or say yes.</strong></p>
+<h2>Turn 19 (2026-11-30 15:14:41 to 2026-11-30 15:14:51)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>yes
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Confirmed and saved.</p>
+<p><strong>Stop 2: what would stop them buying.</strong></p>
+<p>Think about when you asked people, or imagine asking them now: what would stop them buying ColdStart?</p>
+<h2>Turn 20 (2026-11-30 15:15:06 to 2026-11-30 15:15:31)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Buying coffee on the way is just easier, and maybe there are already cold-brew makers that do this. And $59 to $79 is a lot for a student.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I've saved your three objections, added three your interviews already show, and added two of my own guesses, labelled as guesses. Each one is sorted by the part of the business it points to:</p>
+<table>
+<thead>
+<tr>
+<th>What would stop them</th>
+<th>Label</th>
+<th>Points to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buying coffee on the way is just easier.</td>
+<td>your words</td>
+<td>your go-to-market</td>
+</tr>
+<tr>
+<td>Maybe there are already cold-brew makers that do this.</td>
+<td>your words</td>
+<td>your story</td>
+</tr>
+<tr>
+<td>$59 to $79 is a lot for a student.</td>
+<td>your words</td>
+<td>your story</td>
+</tr>
+<tr>
+<td>4 of 10 raised, on their own, that there isn't enough fridge space in a shared apartment.</td>
+<td>from your interviews</td>
+<td>your go-to-market</td>
+</tr>
+<tr>
+<td>2 of 10 raised, on their own, that roommates use or take their coffee supplies.</td>
+<td>from your interviews</td>
+<td>your go-to-market</td>
+</tr>
+<tr>
+<td>3 of 10 had not paid for a cold-brew maker.</td>
+<td>from your interviews</td>
+<td>your story</td>
+</tr>
+<tr>
+<td>Not right now: iced coffee can wait until it's warm again.</td>
+<td>AI's guess, to test</td>
+<td>timing, or a polite no</td>
+</tr>
+<tr>
+<td>One more thing to wash and refill every few days.</td>
+<td>AI's guess, to test</td>
+<td>your go-to-market</td>
+</tr>
+</tbody>
+</table>
+<p>Your go-to-market comes up 4 times, your story 3 times and timing once. Go-to-market means how ColdStart fits the way they live and buy. Your story means whether they see its value.</p>
+<p><strong>Stop 3 (optional): do you want a list of places to find these customers this week?</strong></p>
+<h2>Turn 21 (2026-11-30 15:15:42 to 2026-11-30 15:22:44)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes please.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 2 result events; all kit messages shown in order)</em></p>
+<p>Saved. I'm now searching for places in NYC, around NYU and in Brooklyn, that you can reach this week. Each one gets opened and checked before you see it.
+I've asked the checker to re-copy the exact page words for two places. I'll save as soon as it replies.
+The fresh checker re-opened all 8 places. Every one checked out, and 6 were reworded to match their pages' own words. One change matters for you: NYC Coffee Hunters' "Sign up" button was Meetup's general account link, so the way in is the group's "Discussions" tab.</p>
+<p><strong>Places to reach this week</strong> (launch.html, section "Ideal customer")</p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Where</th>
+<th>How to reach it</th>
+<th>Latest date shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIChE CBE Fall Mixer, NYU Tandon</td>
+<td>Brooklyn, location to be set</td>
+<td>Attend: Wed Dec 2, 5 to 7 pm</td>
+<td>2026-12-02</td>
+</tr>
+<tr>
+<td>NYU Entrepreneurial Institute (Leslie eLab)</td>
+<td>16 Washington Place</td>
+<td>Contact via "Stay in Touch"; Startup Bootcamp deadline Fri Dec 4, 6 pm</td>
+<td>2026-12-04</td>
+</tr>
+<tr>
+<td>NYC Coffee Hunters (Meetup)</td>
+<td>NYC</td>
+<td>Post in its "Discussions" tab</td>
+<td>2026-11-29 (coffee tour)</td>
+</tr>
+<tr>
+<td>Washington Square News</td>
+<td>online</td>
+<td>Contact via "Submit to WSN" (tips and story pitches)</td>
+<td>2026-11-25</td>
+</tr>
+<tr>
+<td>NYU Stern MBA and Graduate Office of Student Engagement</td>
+<td>44 West 4th St, 6th floor</td>
+<td>Contact: "please contact us" to partner with Student Life</td>
+<td>no date shown</td>
+</tr>
+<tr>
+<td>NYU Tandon Office of Student Leadership and Engagement</td>
+<td>Tandon, Brooklyn</td>
+<td>Contact, or drop in weekdays 9am to 5pm during the academic year</td>
+<td>no date shown</td>
+</tr>
+<tr>
+<td>NYU Tandon Graduate Student Council</td>
+<td>Tandon, Brooklyn</td>
+<td>Contact through its Facebook page</td>
+<td>no date shown</td>
+</tr>
+<tr>
+<td>Brooklyn Community Board 2</td>
+<td>350 Jay Street, Brooklyn</td>
+<td>Contact Us</td>
+<td>no date shown</td>
+</tr>
+</tbody>
+</table>
+<p>For the four with no date shown, ask whether they're active when you reach out.</p>
+<p><strong>What's short:</strong> none of these pages shows people in the moment itself, students buying iced coffee on the way to class. NYC Coffee Hunters is the closest, a group of coffee lovers. The search covered all five kinds: campus organisations, local groups and boards, events this week, online groups and the moment's own words. Reddit, NYU Engage and the NYU events calendar wouldn't open. Your strongest in-the-moment channels are still your own: your MBA section's WhatsApp group and the coffee lines near Washington Square.</p>
+<p>Read each place's rules before you post, and say you're a student founder.</p>
+<p><strong>Keep looking, or finish with these?</strong></p>
+<h2>Turn 22 (2026-11-30 15:22:58 to 2026-11-30 15:23:08)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Finish with these.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Done: Ideal customer.
+Made: launch.html now has your customer profile, built from your 10 interviews and 6 NYU and Brooklyn pages that a fresh checker re-opened. It also has 8 objections sorted by the part of the business they point to, and 8 checked places to reach students this week. The page notes that none of those places shows people in the moment itself.
+Open launch.html, section "Ideal customer", to see it.</p>
+<p>What next? Pick a number, or type the command:
+1. Branding guide (/launch-brand): done
+2. Ideal customer (/launch-customer): done
+3. Pricing and competitors (/launch-pricing): not started
+4. Make it public (/launch-public): not started
+5. Pitch deck (/launch-deck): not started</p>
+<h2>Turn 23 (2026-11-30 15:23:22 to 2026-11-30 15:23:37)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>3
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Now pricing and competitors. It has five stops and takes about 15 minutes. I'll use your customer profile and your brand story along the way.</p>
+<p>This gives you a price range and a pricing model, plus the risks and what to test first. It can't give you one confident price. That takes real customers: money questions, a test price, or people actually paying. The job here is to help you make a pricing call you can defend, not to make it for you.</p>
+<p><strong>OK to go on?</strong></p>
+<h2>Turn 24 (2026-11-30 15:23:56 to 2026-11-30 15:24:06)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p><strong>Stop 2 of 5: the job.</strong></p>
+<p>Here's my proposal, drawn from your story:</p>
+<blockquote>
+<p>Your customer is trying to <strong>have iced coffee ready on class-day mornings</strong> in order to <strong>stop spending about $30 a week buying it</strong>, without <strong>planning a day ahead and straining a messy jar</strong>.</p>
+</blockquote>
+<p>The same student uses it, buys it and pays for it. That helps your price, because the person paying is the one who feels the pain.</p>
+<p><strong>Is that the job? Change any part.</strong></p>
+<h2>Turn 25 (2026-11-30 15:24:30 to 2026-11-30 15:32:57)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes, that's the job.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 2 result events; all kit messages shown in order)</em></p>
+<p>Saved. Next I'm searching for competitors and other ways students solve this today, with real prices from each product's own page.
+A fresh checker re-opened all 10 competitor and alternative pages. Applying the results now.
+I've asked the checker to restate two price quotes in the pages' exact words. I'll save once it's done.
+The fresh checker re-opened all 10 pages, and every price held. It removed two lines I'd added that the pages don't say: "free with a jar" on the mason-jar guide, and "about 5 cold servings" on the Chameleon concentrate.</p>
+<p><strong>Competitors</strong> (prices as shown on 2026-11-30)</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Kind</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>County Line Kitchen Cold Brew Maker, 1 quart</td>
+<td>$19.95</td>
+<td>direct competitor</td>
+<td>From a Refinery29 shopping page, not the maker's own. The same page also lists it at $23.95.</td>
+</tr>
+<tr>
+<td>Takeya 1qt Cold Brew Coffee Maker</td>
+<td>$24.99</td>
+<td>direct competitor</td>
+<td></td>
+</tr>
+<tr>
+<td>Hario Mizudashi Cold Brew Coffee Maker</td>
+<td>$25.50 USD</td>
+<td>direct competitor</td>
+<td>Comes in 1000 ml and 600 ml; the page doesn't say which size the price is for</td>
+</tr>
+<tr>
+<td>OXO Compact Cold Brew Coffee Maker</td>
+<td>$39.99</td>
+<td>direct competitor</td>
+<td>Out of stock</td>
+</tr>
+<tr>
+<td>Toddy Home Cold Brew System</td>
+<td>$49.00</td>
+<td>direct competitor</td>
+<td></td>
+</tr>
+<tr>
+<td>Ninja Hot and Cold Brewed System</td>
+<td>$229.99</td>
+<td>another way to do it</td>
+<td>Fast electric machine, out of stock</td>
+</tr>
+<tr>
+<td>Chameleon Black Cold-Brew Concentrate, 32 oz</td>
+<td>$10.99</td>
+<td>another way to do it</td>
+<td></td>
+</tr>
+<tr>
+<td>Gregorys Coffee Cold Brew (NYC)</td>
+<td>$6.00+</td>
+<td>another way to do it</td>
+<td>One cup</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other options and doing nothing</strong></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it costs</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keep buying iced coffee on the way (most threatening)</strong></td>
+<td>$5 to $6 a cup, about $30 a week</td>
+<td>your words</td>
+</tr>
+<tr>
+<td>Cold brew in a mason jar</td>
+<td>12 to 24 hours to brew, then strain</td>
+<td>from the checked sources (Pull &amp; Pour)</td>
+</tr>
+<tr>
+<td>Store-bought concentrate</td>
+<td>$10.99 for 32 oz</td>
+<td>from the checked sources (Chameleon)</td>
+</tr>
+</tbody>
+</table>
+<p>One thing to know before you price: every home cold-brew maker on this list costs <strong>$19.95 to $49.00</strong>, below your $59 to $79 idea. That doesn't decide your price, but an investor will ask about it.</p>
+<p><strong>Anything missing, or wrong?</strong></p>
+<h2>Turn 26 (2026-11-30 15:33:12 to 2026-11-30 15:33:28)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Nothing missing. Maybe mine is smaller and cheaper than the fast machines, for one person in a small apartment.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. One honest note, said once: cheaper than the $229.99 Ninja is a fair comparison. But the products closest to yours are the $19.95 to $49.00 jar makers, and some of them, like Takeya, also have a built-in filter. "Smaller" isn't checked against them yet. The differences that are true today are the ones from your story: one person, a 1-litre jar, ready in about 8 hours, and it fits a dorm desk. Those are what your price has to stand on.</p>
+<p><strong>Stop 4 of 5, question 1: what do you think students would pay for ColdStart, and how often?</strong> A guess is fine, and so is "I don't know yet".</p>
+<h2>Turn 27 (2026-11-30 15:33:48 to 2026-11-30 15:33:58)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>$59 to $79, once. It's something you buy one time.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: $59 to $79, one time (your words).</p>
+<p><strong>Stop 4, question 2: do students pay for this job today, and how much?</strong> That could be a coffee shop cup, a product, or something else.</p>
+<p>For context, your story already says about $30 a week on iced coffee at $5 to $6 a cup. If that's the answer, just say "yes, that" or change it.</p>
+<h2>Turn 28 (2026-11-30 15:34:22 to 2026-11-30 15:34:32)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>yes, that
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. ColdStart replaces money students already spend, so the price starts from that.</p>
+<p><strong>Stop 4, question 3: compared with buying iced coffee on the way, how much money or time does ColdStart save a student?</strong></p>
+<p>For example: how many cups a week would they make at home instead, and what does the coffee for a home cup cost them? Your best guess is fine.</p>
+<h2>Turn 29 (2026-11-30 15:34:57 to 2026-11-30 15:36:02)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Maybe at least 3 mornings a week at home instead of buying, so about $15 to $18 a week. I don't know exactly what a home cup costs, probably under a dollar.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. Here's how it adds up, then the range.</p>
+<p><strong>Value: what ColdStart saves a student each week</strong> (AI's guess, to test, built from your numbers)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Working</th>
+<th>Per week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>3 cups x ($5 bought - $1 home)</td>
+<td>$12</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$30 now - $13.50 still bought - 3 home cups x $1</td>
+<td>$13.50</td>
+</tr>
+<tr>
+<td>High</td>
+<td>3 cups x ($6 bought - $1 home)</td>
+<td>$15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What they'll actually pay is lower than that.</strong> Here's what pulls the price down and what holds it up:
+- <strong>Down, high:</strong> nobody knows ColdStart yet and there are no reviews; buying on the way is easier (your words); cheaper jar makers already do a similar job.
+- <strong>Down, medium:</strong> a free mason jar works; 3 of 10 people you interviewed had not paid for a cold-brew maker.
+- <strong>Up:</strong> a difference that's true today: one person, a 1-litre jar, about 8 hours, fits a desk (medium). Your coffee-chain background and MBA network (low).</p>
+<p><strong>Model:</strong> one-off, per unit. It's a physical product people buy once, so the price must leave a margin after making, shipping and payment fees.</p>
+<p><strong>Range: $39 to $59 per maker, one time</strong> (AI's guess, to test). At $12 to $15 saved a week, it pays for itself in about 3 to 5 weeks, and the top of the range meets your own $59. It sits below your $59 to $79 guess because of the high pulls above. Your $79 could still be worth testing once there's proof.</p>
+<p><strong>Stress tests</strong> (AI's guess, to test)
+- <strong>Cost floor:</strong> the cost to make, ship and take payment for one maker isn't known yet, and the price must sit above it. A heavy user costs you nothing extra, since it's bought once.
+- <strong>A competitor at half the price:</strong> jar makers already sell below $39. ColdStart holds only if students will pay for the one-person size and the overnight brew.
+- <strong>Who would game this price:</strong> there's little to game in a one-time price. The risk is returns after one try, so a clear return rule matters.
+- <strong>Raising it 20% within 18 months:</strong> only with reviews and proof of daily use.</p>
+<p><strong>Top risks:</strong>
+1. Students keep buying on the way because it's easier.
+2. Cheaper jar makers do a similar job.
+3. The cost to make one isn't known yet, so neither is the margin.</p>
+<p><strong>Test first:</strong>
+1. Ask 10 people on the waitlist to pre-order at one price inside the range, before they see any other price.
+2. Get a quote for a first small batch, to set the cost floor.
+3. Ask 5 people who tried a jar maker why they kept it or stopped.</p>
+<p><strong>Business model on one slide:</strong> a one-time cold-brew maker that pays for itself by replacing bought iced coffee.</p>
+<table>
+<thead>
+<tr>
+<th>Box</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who uses it</td>
+<td>The same student, who buys and pays too (your words)</td>
+</tr>
+<tr>
+<td>How it's sold</td>
+<td>Direct, from the ColdStart waitlist page, then online orders (AI's guess)</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>$39 to $59, one time, plus your pick</td>
+</tr>
+<tr>
+<td>How it fits</td>
+<td>Students already buy coffee gear online, once (AI's guess)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stop 5 of 5: here's the range and the model. Which price would you test first? Or change anything.</strong></p>
+<h2>Turn 30 (2026-11-30 15:36:18 to 2026-11-30 15:36:28)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>I'd test $59 first.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Done: Pricing and competitors.
+Made: launch.html now has your pricing. It includes 8 competitors with prices a fresh checker confirmed, the other options and doing nothing, a value worked out from your own numbers, a $39 to $59 one-time range with $59 as your first test price, stress tests, risks, what to test first, and your business model on one slide.
+Open launch.html, section "Pricing and competitors", to see it.</p>
+<p>What next? Pick a number, or type the command:
+1. Branding guide (/launch-brand): done
+2. Ideal customer (/launch-customer): done
+3. Pricing and competitors (/launch-pricing): done
+4. Make it public (/launch-public): not started
+5. Pitch deck (/launch-deck): not started</p>
+<h2>Turn 31 (2026-11-30 15:36:55 to 2026-11-30 15:37:10)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>4
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Now Make it public. It has five or six short stops and takes about 15 minutes. I'll use your brand, customer and pricing.</p>
+<p><strong>Stop 1: a domain.</strong> Five ideas (AI's guess):</p>
+<ol>
+<li><strong>coldstart.com:</strong> the short .com of your name. It's likely taken, but worth one click. <a href="https://www.namecheap.com/domains/registration/results/?domain=coldstart.com">Check</a></li>
+<li><strong>getcoldstart.com:</strong> a verb plus the name, matching your "Join the waitlist" ask. <a href="https://www.namecheap.com/domains/registration/results/?domain=getcoldstart.com">Check</a></li>
+<li><strong>coldstart.co:</strong> short, with another ending in case the .com is taken. <a href="https://www.namecheap.com/domains/registration/results/?domain=coldstart.co">Check</a></li>
+<li><strong>coldstartbrew.com:</strong> says what it is. <a href="https://www.namecheap.com/domains/registration/results/?domain=coldstartbrew.com">Check</a></li>
+<li><strong>overnightcoldbrew.com:</strong> descriptive, in the words students would use. <a href="https://www.namecheap.com/domains/registration/results/?domain=overnightcoldbrew.com">Check</a></li>
+</ol>
+<p>Launch can't see whether a name is free or check trademarks. Each link shows the price and whether it's taken. A free address comes with the hosting below (name.netlify.app), so buying one can wait.</p>
+<p><strong>Which one do you want to check first? Or say "none for now".</strong></p>
+<h2>Turn 32 (2026-11-30 15:37:32 to 2026-11-30 15:37:52)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>none for now
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>No domain for now. That's saved.</p>
+<p><strong>Stop 2: your app online.</strong> I copied only your web files into a new <strong>launch-site</strong> folder: the page, its code, its look and the fonts. Your build notes, git history and database setup files stay private. The ready check found nothing a stranger would trip on: your waitlist signup goes to your database, there's no sample wording, and the look matches your brand. The Supabase key in config.js is the publishable one, which is meant to be public.</p>
+<ol>
+<li>Open https://app.netlify.com/signup and make a free account with email or GitHub. Without an account, a Drop site stays behind a password until it's claimed.</li>
+<li>Open https://app.netlify.com/drop and drag the <strong>launch-site</strong> folder (in your "test run" folder) onto the box.</li>
+<li>When an address ending in netlify.app appears, open the project's configuration and rename the project to <strong>coldstart</strong>, or the closest free name.</li>
+<li>Paste the address here so I can open it.</li>
+</ol>
+<p>There's a second free way, GitHub Pages: make a public repository at github.com/new, upload the same files, then go to Settings, Pages, Deploy from a branch, main, root.</p>
+<p><strong>Put it online with these steps, then paste the address here, or say "later".</strong></p>
+<p>2026-11-30 15:38:13: STUDENT ACTION: Maya would make a free Netlify account and drag the launch-site folder onto app.netlify.com/drop (not done in this test: outward-facing). She answers "later".</p>
+<h2>Turn 33 (2026-11-30 15:38:13 to 2026-11-30 15:38:58)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>later
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>The checks under each image run when the page opens in your browser. If you see a note under an image saying its words don't fit, tell me and I'll shorten them.</p>
+<p><strong>Stop 3: your LinkedIn and Instagram kit.</strong> It's written in your brand voice, for NYU and Brooklyn grad students. Wherever you see <code>{address}</code>, the page fills in your web address once I've seen it load.</p>
+<p><strong>LinkedIn</strong>
+- <strong>Name:</strong> ColdStart. <strong>Page address ideas:</strong> coldstart, coldstartbrew, getcoldstart
+- <strong>Tagline:</strong> A one-person cold-brew maker that's ready overnight, with nothing to strain. For grad students in NYC.
+- <strong>About:</strong> ColdStart is a one-person countertop cold-brew maker for grad and MBA students in shared apartments. Set it up at night and your iced coffee is ready in about 8 hours. The filter is built in, so there's nothing to strain and no mess, and it fits on a dorm desk or a small counter. / It starts with a simple question: what does iced coffee on the way to class really cost you? The free coffee cost check on our page shows what you spend and how soon a maker would pay for itself. / ColdStart is an early student project in New York City, starting with NYU and Brooklyn. It isn't for sale yet. Join the waitlist at {address}
+- <strong>Post 1:</strong> Meet ColdStart: a one-person cold-brew maker that's ready overnight, with nothing to strain. It's for grad and MBA students in shared apartments who buy iced coffee most class days. Try the coffee cost check and join the waitlist: {address}
+- <strong>Post 2:</strong> Iced coffee at $5 to $6 a cup adds up. In interviews with 10 students, 6 bought iced coffee from a coffee shop every week, and 5 had tried to spend less on it. Making cold brew at home usually means planning a day ahead and straining a messy jar. ColdStart takes those two steps away. See what your iced coffee costs you: {address}
+- <strong>Post 3:</strong> One question for anyone who buys iced coffee most mornings: what would stop you from making it at home instead? Tell us in the comments, or join the ColdStart waitlist: {address}</p>
+<p><strong>Instagram</strong>
+- <strong>Name:</strong> ColdStart | overnight cold brew. <strong>Handle ideas:</strong> coldstart.brew, coldstart_nyc, getcoldstart
+- <strong>Bio:</strong> One-person cold brew, ready by morning. Nothing to strain. For NYC grad students. Join the waitlist: link in bio
+- <strong>Post 1, image says "Set it tonight. Pour it in the morning.":</strong> Meet ColdStart: a one-person cold-brew maker that's ready overnight, with nothing to strain. Made for grad students in small NYC apartments. Join the waitlist, link in bio. #coldbrew #icedcoffee #nyu
+- <strong>Post 2, image says "What does your iced coffee cost?":</strong> Iced coffee at $5 to $6 a cup adds up. In interviews with 10 students, 6 bought iced coffee from a coffee shop every week. Our free coffee cost check shows what yours costs you. Link in bio. #icedcoffee #coldbrew
+- <strong>Post 3, image says "What would stop you?":</strong> If you buy iced coffee most mornings: what would stop you from making it at home instead? Tell us below. #coldbrew</p>
+<p><strong>Images:</strong> launch.html draws them at the exact sizes in your Counter receipt look: LinkedIn logo and cover, Instagram profile picture and the three post images. Each one has a Save PNG button.</p>
+<p><strong>How to set them up (you do the sign-ups):</strong>
+- <strong>LinkedIn Page</strong> (needs your own LinkedIn profile): open https://www.linkedin.com/company/setup/new/ and choose Company. Fill in the name, the address linkedin.com/company/&lt;handle&gt;, the website, industry, size and type. Upload the logo, paste the tagline, then click Create page. Then edit the page to add the cover image and the About text. Post the three posts over your first week.
+- <strong>Instagram:</strong> sign up at https://www.instagram.com/accounts/emailsignup/ (or in the app: your profile, then Add account). Then go to Settings, Account type and tools, Switch to professional account. Add the profile picture, bio and website link, then post the three images with their captions.</p>
+<p><strong>Open launch.html, section "Make it public", to see the images. Change anything, or say it's good.</strong></p>
+<p>2026-11-30 15:39:20: STUDENT ACTION: Maya would create the LinkedIn Page and Instagram account and post the three posts (not done: outward-facing).</p>
+<h2>Turn 34 (2026-11-30 15:39:20 to 2026-11-30 15:39:35)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>It's good.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. ColdStart is something you ship or hand over, so I also added Shopify steps to launch.html. They include a product title and description that use only what you've said, with $59 as the test price. When the maker exists, start a free trial at shopify.com and paste them in. Shopify asks for a paid plan before real orders, and that call is yours.</p>
+<p><strong>Stop 4: a smoke test.</strong> Want to measure first interest? The Smoke Test skill from the Berkley Center builds a page that counts visits (GoatCounter) and signups (Tally). You can then count against your success mark: 10 of 70 people join the waitlist with their email, by 2026-12-14. To use it, open a new chat and say "use the smoke-test skill". If you don't have it, ask your instructor.</p>
+<p><strong>Run a smoke test: yes, later or no?</strong></p>
+<h2>Turn 35 (2026-11-30 15:39:57 to 2026-11-30 15:40:12)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>later
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Done: Make it public.
+Made: launch.html now has your public kit: domain ideas with check links, the steps to put your launch-site folder online, LinkedIn and Instagram kits with images at the exact sizes, Shopify steps with a product description, and an 8-item checklist. Nothing on the checklist is marked done yet. When you publish, paste the address here or run /launch-public again, and I'll open it and fill in <code>{address}</code> in the posts.
+Open launch.html, section "Make it public", to see it.</p>
+<p>What next? Pick a number, or type the command:
+1. Branding guide (/launch-brand): done
+2. Ideal customer (/launch-customer): done
+3. Pricing and competitors (/launch-pricing): done
+4. Make it public (/launch-public): done
+5. Pitch deck (/launch-deck): not started</p>
+<h2>Turn 36 (2026-11-30 15:40:33 to 2026-11-30 15:40:43)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>5
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Now the pitch deck. It takes about 20 minutes. We'll go through Guy Kawasaki's 10 slides from <em>The Art of the Start 2.0</em>, via Khoa Ma's guide, one at a time. Each one is drafted from what you've already made. The goal of a pitch is to earn a second meeting, not to explain everything.</p>
+<p><strong>Slide 1, first: who presents it?</strong> Give your name and title as slide 1 should show them.</p>
+<h2>Turn 37 (2026-11-30 15:41:07 to 2026-11-30 15:41:17)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Maya Test, Founder
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: Maya Test, Founder.</p>
+<p><strong>How should investors reach you?</strong> You could give a website that's live, a LinkedIn page you've made, or an email if you want it on the slide. Your site isn't online yet and the LinkedIn page isn't made, so those can't go on the slide until they exist.</p>
+<h2>Turn 38 (2026-11-30 15:41:42 to 2026-11-30 15:41:57)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>test@example.com
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved test@example.com as your contact line.</p>
+<p><strong>Slide 1 of 10: Title</strong>
+Make follow-up effortless: the name, the one line, who presents it, and how to reach you.</p>
+<p><strong>Headline:</strong> ColdStart: a one-person cold-brew maker, ready overnight, with nothing to strain
+- For grad and MBA students in shared apartments who buy iced coffee most class days. [your words]</p>
+<p>The slide also shows: Maya Test, Founder · test@example.com</p>
+<p><strong>Agree, or tell me what to change.</strong></p>
+<h2>Turn 39 (2026-11-30 15:42:17 to 2026-11-30 15:42:37)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 1 agreed.</p>
+<p><strong>Slide 2 of 10: Problem</strong>
+Lead with the customer, not the product.</p>
+<p><strong>Headline:</strong> Grad students buy iced coffee on class days, because cold brew at home is slow and messy
+- 6 of 10 students interviewed bought iced coffee from a coffee shop every week. [from your interviews]
+- 2 of 10 spent about $30 a week on iced coffee. [from your interviews]
+- 3 of 10 who made cold brew at home found straining it messy. [from your interviews]</p>
+<p>Speaker notes: Lead with the student, not the product. Be straight about the rest: 4 of 10 did not buy iced coffee out every week, so this is a group within students, not all of them.</p>
+<p>I kept your "$30 a week" off the headline on purpose. Only 2 of 10 interviews showed it, and an investor will ask.</p>
+<p><strong>Agree, or tell me what to change.</strong></p>
+<h2>Turn 40 (2026-11-30 15:42:53 to 2026-11-30 15:43:08)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 2 agreed.</p>
+<p><strong>Slide 3 of 10: Value proposition</strong>
+Why solving it matters enough to pay for.</p>
+<p><strong>Headline:</strong> Each iced coffee made at home instead of bought keeps $5 to $6 in a student's pocket
+- A bought iced coffee costs $5 to $6 a cup; a home cup costs probably under a dollar. [your words]
+- Making 3 a week at home saves about $12 to $15 a week. [AI's guess, to test, from your pricing]
+- 5 of 10 students interviewed had already tried to spend less on iced coffee. [from your interviews]</p>
+<p>Speaker notes: The value is money they already spend. At $12 to $15 saved a week, a maker at the top of the range pays for itself in about 4 to 5 weeks. That's an estimate to test with real students.</p>
+<p><strong>Agree, or tell me what to change.</strong></p>
+<h2>Turn 41 (2026-11-30 15:43:30 to 2026-11-30 15:44:00)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 3 agreed. Slide 4 is drafted.</p>
+<p><strong>Slide 4 of 10: Underlying magic</strong>
+How it works, in few words. Show, don't tell.</p>
+<p><strong>Headline:</strong> Brewed overnight with the filter built in, and a cost check that shows when it pays for itself
+- It's ready overnight, about 8 hours, and the filter is built in, so there's nothing to strain and no mess. It fits on a dorm desk or a small counter. [your words]
+- A coffee cost check that shows what your iced coffee costs you, and how soon the maker would pay for itself, then lets you join the waitlist. [your words]
+Still to build: the maker itself isn't built yet. Add a photo of a prototype when there is one.</p>
+<p><strong>Picture:</strong> I'd put this Build screenshot on the slide: <code>build-work/shots/step-3-1280.png</code>. It shows your cost check working: 4 iced coffees at $6.75 print a receipt of $27.00 a week, with payback for a $59 or a $79 maker.</p>
+<p><strong>Agree (with that screenshot), or tell me what to change.</strong></p>
+<h2>Turn 42 (2026-11-30 15:44:10 to 2026-11-30 15:44:31)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 4 agreed, with your cost-check screenshot.</p>
+<p><strong>Slide 5 of 10: Business model</strong>
+Who pays, how much, how often.</p>
+<p><strong>Headline:</strong> A one-time purchase by the person who drinks the coffee, first tested at $59
+- First price to test: $59. [your words]
+- Price range: $39 to $59 per maker, one time. [AI's guess, to test, from your pricing]
+- One person uses it, buys it and pays for it. [your words]
+Still to build: the cost to make one isn't known yet. Get a quote for a first small batch to set the floor.</p>
+<p>The slide also draws your business model on one slide:</p>
+<table>
+<thead>
+<tr>
+<th>Box</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who uses it</td>
+<td>The student who drinks the iced coffee (your words)</td>
+</tr>
+<tr>
+<td>Who buys it</td>
+<td>The same student (your words)</td>
+</tr>
+<tr>
+<td>Who pays</td>
+<td>The same student (your words)</td>
+</tr>
+<tr>
+<td>How it's sold</td>
+<td>Direct, from the ColdStart waitlist page, then online orders (AI's guess, to test)</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>$39 to $59 per maker, one time; first test at $59</td>
+</tr>
+<tr>
+<td>How it fits</td>
+<td>Students already buy coffee gear and small kitchen things online, once (AI's guess, to test)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Agree, or tell me what to change.</strong></p>
+<h2>Turn 43 (2026-11-30 15:44:47 to 2026-11-30 15:45:02)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 5 agreed.</p>
+<p><strong>Slide 6 of 10: Go-to-market plan</strong>
+How you'll reach customers without breaking the bank, starting where they are.</p>
+<p><strong>Headline:</strong> Start in New York City, with NYU students and Brooklyn, through channels that cost nothing
+- My MBA section's WhatsApp group, about 60 classmates, and the coffee shop lines near Washington Square. [your words]
+- 8 places to reach students this week are listed, including Stern's Office of Student Engagement and the Tandon Graduate Student Council. [from your Launch work: ideal customer]
+- A LinkedIn and Instagram kit with three posts each is drafted and ready to post. [from your Launch work: make it public]
+Still to build: nothing is posted or sent yet. Track which channel each waitlist signup came from.</p>
+<p>Speaker notes: Free channels first: my own section, campus offices, and the student paper's tips page. Paid ads only after a channel shows signups.</p>
+<p><strong>Agree, or tell me what to change.</strong></p>
+<h2>Turn 44 (2026-11-30 15:45:22 to 2026-11-30 15:45:47)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 6 agreed.</p>
+<p><strong>Slide 7 of 10: Competitive analysis</strong>
+Never "no competition". Name the strongest cheap option.</p>
+<p><strong>Headline:</strong> The real rival is the cup bought on the way; home jar makers like Takeya cost $24.99
+- Keep buying iced coffee on the way: $5 to $6 a cup, about $30 a week, and buying on the way is just easier. [your words]
+- 3 of 10 students interviewed had not paid for a cold-brew maker. [from your interviews]
+- ColdStart's difference today: one person, a 1-litre jar, ready in about 8 hours, fits a dorm desk. [your words]</p>
+<p>The slide draws your first 5 competitors as a table, each price footnoted with the page it came from:</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Takeya 1qt Cold Brew Coffee Maker</td>
+<td>$24.99</td>
+<td>takeyausa.com</td>
+</tr>
+<tr>
+<td>Hario Mizudashi Cold Brew Coffee Maker</td>
+<td>$25.50 USD</td>
+<td>hario-usa.com</td>
+</tr>
+<tr>
+<td>OXO Compact Cold Brew Coffee Maker</td>
+<td>$39.99</td>
+<td>oxo.com</td>
+</tr>
+<tr>
+<td>Toddy Home Cold Brew System</td>
+<td>$49.00</td>
+<td>toddycafe.com</td>
+</tr>
+<tr>
+<td>County Line Kitchen Cold Brew Maker, 1 quart</td>
+<td>$19.95</td>
+<td>refinery29.com shopping page</td>
+</tr>
+<tr>
+<td>Doing nothing</td>
+<td>about $30 a week</td>
+<td>your words</td>
+</tr>
+</tbody>
+</table>
+<p>Speaker notes: Never say there's no competition. Inertia is the biggest rival. Jar makers are cheaper, so the case rests on the one-person size and the overnight brew.</p>
+<p><strong>Agree, or tell me what to change.</strong></p>
+<h2>Turn 45 (2026-11-30 15:46:00 to 2026-11-30 15:46:10)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 7 agreed.</p>
+<p><strong>Slide 8 of 10: Management team.</strong> This slide holds only what you tell me. A less-than-perfect team is fine: if it were perfect, you wouldn't need to pitch.</p>
+<p>You've already said you were a shift supervisor at a busy Manhattan coffee chain for 2 years. <strong>Who else is on the team, if anyone, with their roles? And do you have any advisors?</strong> "Just me" is a fine answer.</p>
+<h2>Turn 46 (2026-11-30 15:46:35 to 2026-11-30 15:46:50)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Just me. I'm a first-year full-time MBA student at NYU Stern.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p><strong>Slide 8 of 10: Management team</strong>
+Only what you've told me. Gaps are fine.</p>
+<p><strong>Headline:</strong> A solo founder who has stood behind the counter for the morning iced-coffee rush
+- Maya Test, Founder: a first-year full-time MBA student at NYU Stern. [your words]
+- 2 years as a shift supervisor at a busy Manhattan coffee chain, where more than half the morning line ordered iced coffee. [your words]
+- Can reach an MBA section and former coworkers from the coffee chain. [your words]
+Still to build: no co-founder or advisors yet. A product-design or manufacturing advisor would cover the biggest open question, which is making the maker.</p>
+<p>Speaker notes: Own being solo. Say which role you'd add first and why: someone who has brought a small kitchen product to manufacture.</p>
+<p><strong>Agree, or tell me what to change.</strong></p>
+<h2>Turn 47 (2026-11-30 15:47:10 to 2026-11-30 15:47:20)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 8 agreed.</p>
+<p><strong>Slide 9 of 10: Financial projections and key metrics.</strong> This slide is built bottom-up from your own numbers, never from a "1% of the market" guess. Give me three numbers in one reply:</p>
+<ol>
+<li><strong>People reached a month:</strong> how many students you think you can reach each month through your section, the campus places and your posts.</li>
+<li><strong>The share who buy:</strong> of those, what percentage would buy a maker.</li>
+<li><strong>The price:</strong> $59, your first test price, unless you'd use another.</li>
+</ol>
+<p>Your best guesses are fine. I'll write them up as one line, and your success mark (10 of 70 people join the waitlist by 2026-12-14) goes on as the key metric.</p>
+<h2>Turn 48 (2026-11-30 15:47:47 to 2026-11-30 15:48:02)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>About 70 a month to start. I don't know the share yet. $59.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>I didn't guess the missing share. It stays an open number on the slide.</p>
+<p><strong>Slide 9 of 10: Financial projections and key metrics</strong>
+Bottom-up, from your own numbers.</p>
+<p><strong>Headline:</strong> Start with about 70 students a month at $59; the share who buy is the number to find first
+- About 70 people reached a month to start, at $59 a maker. [your words]
+- Key metric: 10 of 70 people join the waitlist with their email, by 2026-12-14. [your words]
+- The share who buy: I don't know yet. [your words]
+Still to build: the forecast needs the share who buy. Ask waitlist signups to pre-order at $59. Then the line is 70 reached a month x that share x $59.</p>
+<p><strong>Agree, or tell me what to change.</strong></p>
+<h2>Turn 49 (2026-11-30 15:48:22 to 2026-11-30 15:48:47)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Slide 9 agreed.</p>
+<p><strong>Slide 10 of 10: Status, timeline and use of funds</strong>
+What's done, what's next and when, and how much you'd raise (only if you say).</p>
+<p><strong>Headline:</strong> The cost check and waitlist are built; the waitlist mark is due 2026-12-14
+- 8 of 8 criteria passed in the last check [your words, from Build]
+- The page is copied and ready to publish, with the LinkedIn and Instagram kit drafted. [from your Launch work: make it public]
+Still to build: how much you'd raise and what it pays for, only if you give it. The maker itself isn't built yet.</p>
+<p>Speaker notes: Close on what's done and the next date. Ask for a second meeting after the waitlist and pre-order results.</p>
+<p><strong>Agree, or tell me what to change.</strong> If you want a raise amount and what it pays for on the slide, tell me now.</p>
+<h2>Turn 50 (2026-11-30 15:48:59 to 2026-11-30 15:49:09)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Agree. I don't know a raise amount yet.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>All 10 slides are agreed. Two files are now in your folder:
+- <strong>launch-deck.html:</strong> the slides in your Counter receipt look. It opens in any browser and prints to PDF, one slide per page. Labels show on the slides word for word, and sources are footnoted. The "still to build" notes show on screen only, with a button to hide them while you rehearse, and they never print.
+- <strong>launch-deck.txt:</strong> the slide text with labels and speaker notes, ready to paste into Khoa's Google Slides guide.</p>
+<p>The raise amount stays off slide 10 until you know it.</p>
+<p><strong>Optional: do you want a list of where money could come from?</strong> First you pick the kind, then I find 5 of that kind that you can apply to.</p>
+<h2>Turn 51 (2026-11-30 15:49:34 to 2026-11-30 15:49:49)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes please.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Here are the six kinds of money:</p>
+<ol>
+<li><strong>Angels:</strong> people who invest their own money in very early companies. I'd list angel groups and networks, never individual people.</li>
+<li><strong>Accelerators and incubators:</strong> programmes that give coaching, a place to work and sometimes a small check, often in exchange for a share.</li>
+<li><strong>Grants and competitions:</strong> money you don't pay back, won by applying or pitching.</li>
+<li><strong>Small business loans and community lenders:</strong> money you borrow and repay. Community lenders and microloans lend to new and local businesses.</li>
+<li><strong>Industry programmes:</strong> help for one industry, such as kitchen incubators for food or makerspaces for hardware.</li>
+<li><strong>Venture funds:</strong> firms that invest for a share in companies that could grow very large, very fast.</li>
+</ol>
+<p>My suggestion (AI's guess) is <strong>3, grants and competitions</strong>. ColdStart is a student project before any sales, with a physical product still to make, and money you don't pay back fits that stage best.</p>
+<p><strong>Which kind fits? Pick a number, or say why another.</strong></p>
+<h2>Turn 52 (2026-11-30 15:50:10 to 2026-11-30 15:50:15)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Whatever you suggest.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Then my proposal stands: <strong>3, grants and competitions</strong> (AI's guess, to test). It fits a student project with no sales yet and a physical product still to make.</p>
+<p><strong>Yes to grants and competitions, or a change?</strong></p>
+<h2>Turn 53 (2026-11-30 15:51:15 to 2026-11-30 15:51:30)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Yes.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved: grants and competitions.</p>
+<p>Every application asks who you are, so first a few quick facts. You've already told me your school (NYU Stern) and where you're starting (New York City). One more:</p>
+<p><strong>Is there a registered business yet (an LLC or similar)? Yes or no.</strong></p>
+<h2>Turn 54 (2026-11-30 15:52:20 to 2026-11-30 15:52:30)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>No.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Saved. Here's who's applying, as applications will see it:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What</td>
+<td>ColdStart, a one-person countertop cold-brew maker for grad and MBA students in shared apartments</td>
+</tr>
+<tr>
+<td>Sells</td>
+<td>a physical product</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td>an idea, nothing running yet (the waitlist page isn't public and the maker isn't built)</td>
+</tr>
+<tr>
+<td>Registered business</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Where</td>
+<td>New York City</td>
+</tr>
+<tr>
+<td>School</td>
+<td>NYU Stern, first-year full-time MBA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Applications ask who you are. Is this right? Change anything, or say yes.</strong></p>
+<h2>Turn 55 (2026-11-30 15:53:25 to 2026-11-30 16:17:02)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>yes
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span>
+<em>(this turn produced 7 result events; all kit messages shown in order)</em></p>
+<p>A fresh checker re-opened all 13 pages. Most facts are confirmed, but the save needs the exact page wording for 8 of them. I've asked the checker to fix those, and then I'll save.
+I've sent the checker the exact wording the save needs. I'll save as soon as it replies.
+I found why the save keeps refusing: each quote has to match the page's words as one unbroken piece. I've sent the checker those exact instructions and will save when it replies.
+Still checking the grants list. One source needed its name changed to match its own page, so the checker is confirming that batch again. I'll save as soon as it replies.
+The checker is confirming the renamed source now. I'll save when it replies.
+Still working on the grants list. The checker's corrections are in. A few of them now break the save's length and wording limits, so I'm tidying those up.
+Nearly there. The checker is re-copying two quotes so each one is a single unbroken match. Then I'll save.
+Still on the grants list. The latest check is back, and I'm applying it now.
+The checker is confirming the last three changes. I'll save when it's done.
+The grants list is done and checked. Fresh checkers re-opened every page. Along the way they added limits the pages state, and they moved Stern Venture Fellows to "ruled out": its page says each cycle is for founders in one industry, and the only one shown is Digital Health &amp; Wellness.</p>
+<p><strong>3 you can apply to as you are</strong></p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Who can apply, and how you meet it</th>
+<th>Dates the pages show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New York Business Plan Competition</strong></td>
+<td>Students enrolled this academic year at accredited New York colleges (you: NYU, full-time MBA). Capital raised may not exceed $100,000 (you've raised none). Unincorporated teams need most contributions from students (you're solo). A team of one can apply. A prize over $2,500 needs proof of incorporation: that's one step, and the prize money can pay for it.</td>
+<td>The rulebook says the application opens in November. Last cycle's was due March 15, 2026.</td>
+</tr>
+<tr>
+<td><strong>NYU Prototyping Fund</strong></td>
+<td>All NYU students with an idea for an innovative hardware or software technology. Teams get preference, but individuals are considered. The money is for tools and materials to build a prototype.</td>
+<td>Awards twice a year; no current deadline is posted.</td>
+</tr>
+<tr>
+<td><strong>InnoVention (NYU Tandon)</strong></td>
+<td>NYU student-led teams that prototype and pitch commercially viable technology ventures. Check with the organisers that a cold-brew maker counts.</td>
+<td>The page still shows an old 2024 deadline.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ruled out, and why</strong>
+- <strong>NYU Entrepreneurs Challenge:</strong> it wants ventures past the idea stage, and this year's application closed Nov 8.
+- <strong>Zahn Innovation Center (CCNY):</strong> the 2027 application closed Nov 8, 2026, and teams need a current CUNY student.
+- <strong>VentureWell E-Team:</strong> solo founders can't apply. It needs a team, a Principal Investigator and university support. The next deadline is Jan 25, 2027.
+- <strong>Stern Venture Fellows:</strong> each cycle is for one industry, and the only one shown is Digital Health &amp; Wellness (2025). A later cycle could fit.
+- <strong>NYU Green Grants:</strong> marked "not checked". Its page moved, so the reason I gave couldn't be confirmed.</p>
+<p>The search covered your school, New York City, the product's field and lists of this kind. That's 3 of the 5 aimed for. Ask for more any time, and before you write to one, read how it wants to be contacted on its own site.</p>
+<p><strong>Keep looking, look for another kind of money, or finish with these?</strong></p>
+<h2>Turn 56 (2026-11-30 16:17:21 to 2026-11-30 16:17:36)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>Finish with these.
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p><strong>What will you do first this week?</strong> Here are three options drawn from what we found:</p>
+<ol>
+<li><strong>Check the New York Business Plan Competition site</strong> (nybpc.org/students) for the 2027 application. The rulebook says it opens in November, so it may already be up, and you can apply as a team of one.</li>
+<li><strong>Email the Tandon MakerSpace</strong> through its own contact page to ask when the next Prototyping Fund round opens. It's money for tools and materials to build your first maker.</li>
+<li><strong>Ask the InnoVention organisers</strong> whether a countertop cold-brew maker counts as a technology venture, and when the 2027 round opens.</li>
+</ol>
+<p>Pick one, or say your own.</p>
+<h2>Turn 57 (2026-11-30 16:18:10 to 2026-11-30 16:18:30)</h2>
+<p><span class="who maya">MAYA (the student)</span></p>
+<pre><code>1
+</code></pre>
+<p><span class="who kit">CLAUDE WITH THE KIT</span></p>
+<p>Done: Pitch deck.
+Made: launch-deck.html has your 10 agreed slides in the Counter receipt look. It opens in any browser and prints to PDF, one slide per page. launch-deck.txt has the same slides with labels and speaker notes, ready for Khoa's Google Slides guide. launch.html now also lists the 3 grants and competitions you can apply to, the 5 ruled out with each reason, every search, and your first step: check the New York Business Plan Competition site for the 2027 application.
+Open launch.html, section "Pitch deck", to see it.</p>
+<p>All five Launch options are done, and you can rerun any of them:
+1. Branding guide (/launch-brand): done
+2. Ideal customer (/launch-customer): done
+3. Pricing and competitors (/launch-pricing): done
+4. Make it public (/launch-public): done
+5. Pitch deck (/launch-deck): done</p>
+<p>Still to do, all yours:
+- <strong>Put the launch-site folder online</strong> with Netlify Drop, then paste the address here or run /launch-public. I'll open it and fill in <code>{address}</code> in your posts. Your LinkedIn and Instagram pages can then go on slide 1 as contacts.
+- <strong>Run the smoke test</strong> to count signups against your mark of 10 of 70 by 2026-12-14. Do this before you post anywhere.
+- <strong>Ask waitlist signups to pre-order at $59.</strong> That gives you the missing share for slide 9.</p></section></body></html>

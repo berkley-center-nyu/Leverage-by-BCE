@@ -1,0 +1,24 @@
+{
+  "name": "leverage-by-bce",
+  "description": "Leverage by BCE: Discover, Build and Launch, three Claude plugins that take a founder from idea to launched product. AI Build Lab for Founders, Berkley Center for Entrepreneurship, NYU Stern.",
+  "owner": {
+    "name": "Berkley Center for Entrepreneurship, NYU Stern"
+  },
+  "plugins": [
+    {
+      "name": "discover",
+      "source": "./plugins/discover",
+      "description": "Session 1: check a startup idea against real evidence and plan customer interviews."
+    },
+    {
+      "name": "build",
+      "source": "./plugins/build",
+      "description": "Session 2: turn an idea into a first working version people can see and try."
+    },
+    {
+      "name": "launch",
+      "source": "./plugins/launch",
+      "description": "Session 3: branding, ideal customer, pricing, going public and a 10-slide pitch deck."
+    }
+  ]
+}

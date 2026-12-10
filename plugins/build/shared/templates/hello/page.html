@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Build hello screen. Build's page script wrote this file for the eyes check; /build-make builds the product from here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build-id" content="{{build_id}}">
+<title>Hello</title>
+<style>
+  body { margin: 0; padding: 48px 24px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #fafaf7; }
+  main { max-width: 40rem; margin: 0 auto; }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 12px; }
+  p { line-height: 1.5; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="hello">Loading the hello screen</h1>
+<p id="note">If this line stays, the page isn't running on {{seen_at}}: start it with the command Build gave you. Opened as a file, this page never loads.</p>
+</main>
+<script>
+(function () {
+  if (location.protocol === "file:") return;
+  var code = {{codes}};
+  var shift = (location.protocol.length * 31 + (Number(location.port) || 0)) % 89 + 7;
+  var heading = "";
+  for (var i = 0; i < code.length; i++) heading += String.fromCharCode(code[i] - shift - (i % 7));
+  document.getElementById("hello").textContent = heading;
+  document.getElementById("note").textContent = "{{done_note}}";
+})();
+</script>
+</body>
+</html>

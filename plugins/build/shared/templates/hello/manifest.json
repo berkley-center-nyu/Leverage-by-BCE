@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Hello from Build",
+  "version": "0.1.0",
+  "description": "Build hello screen, for the eyes check. /build-make builds the extension from here.",
+  "action": { "default_popup": "popup.html" }
+}

@@ -1,0 +1,5 @@
+# A success mark dated on or before Launch
+
+Read only when the student puts the mark's date on or before Launch (`/build-mvbp`, stop 2): the draft is dated after it.
+
+Such a mark counts now, through a form other people can reach (Tally or Google Forms), and needs the student's yes to that, asked as its own question; `count_before_launch` is set only on a yes. A form records only `gave an email to join the list`, `booked a time` or `placed a pre-order` (`--lock mark` refuses any other act dated so): for another act, say so and ask for a date after Launch or another act. Otherwise save, then ask it as its own question: "A mark dated on or before <Launch date> counts people before your app is online, through a free sign-up form others can reach (Tally or Google Forms), linked from your page. Reply "yes" to count that way, or give a date after <Launch date>." Set `count_before_launch` true only on a yes, and save it with the stop still open (`waiting_on_student` "Say yes to the ask and the success mark, or say what to change."). That yes is to counting, not to the lock: show the ask and the mark again and ask for the lock's "yes" once more.

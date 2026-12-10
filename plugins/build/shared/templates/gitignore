@@ -1,0 +1,22 @@
+# Secrets never go in a commit
+.env*
+
+# Installed packages are rebuilt, never committed
+node_modules/
+
+# Build and tool output, and Build's own page for checking the eyes again (never part of the product)
+build-eyes.html
+build-eyes.js
+**/build-eyes.tsx
+.expo/
+dist/
+web-build/
+.DS_Store
+
+# Discover files never belong in the product folder
+interviews/
+discovery*.json
+discovery*.html
+build.json
+build.html
+build-work/

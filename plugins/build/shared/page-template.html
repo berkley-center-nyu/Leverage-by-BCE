@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Build</title>
+<style>
+:root {
+  --paper: #faf9f7; --card: #ffffff; --ink: #1c1b1f; --soft: #5b5966; --line: #e4e1ea;
+  --violet: #57068c; --accent: #57068c; --accent-soft: #f1e8f7; --on-violet: #ffffff;
+  --for: #1d5fa8; --for-soft: #e6eff9; --against: #b3541e; --against-soft: #fbeee4;
+  --note: #f4f2ee; --ok: #1f7a4d; --ok-soft: #e2f3e9; --wait: #8a5a00; --wait-soft: #fbf0d9;
+  --zone: #f7eefc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151418; --card: #1e1d23; --ink: #eceaf1; --soft: #a7a4b3; --line: #33313b;
+    --violet: #57068c; --accent: #c9a2e8; --accent-soft: #2c2236; --on-violet: #ffffff;
+    --for: #8db8ea; --for-soft: #1c2a3b; --against: #eaa77c; --against-soft: #3a261a;
+    --note: #25232b; --ok: #7fd1a5; --ok-soft: #173326; --wait: #f0c56b; --wait-soft: #3a2f16;
+    --zone: #251c2e;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-wrap: anywhere; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header.top { background: var(--violet); color: var(--on-violet); padding: 26px 0 22px; }
+header.top .eyebrow { color: #e9d7f7; }
+header.top h1 { color: #fff; }
+header.top .meta { color: #e9d7f7; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+h1 { font-size: 26px; line-height: 1.25; margin: 6px 0 8px; }
+h2 { font-size: 21px; margin: 0 0 4px; }
+h3 { font-size: 16px; margin: 22px 0 8px; }
+h4 { font-size: 14px; margin: 14px 0 6px; }
+.meta { font-size: 14px; margin: 0; }
+.progress { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.progress li { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.progress .num { font-size: 11px; opacity: .8; letter-spacing: .06em; text-transform: uppercase; display: block; }
+.progress .name { font-weight: 700; font-size: 14px; display: block; }
+.progress .state { font-size: 12px; display: block; margin-top: 2px; }
+.progress .cap { font-size: 11px; display: block; opacity: .8; }
+.progress li.done { background: #fff; color: var(--violet); border-color: #fff; }
+.progress li.waiting { background: #ffe9a8; color: #3d2a00; border-color: #ffe9a8; }
+.progress li.running { background: #e9d7f7; color: #2d0549; border-color: #e9d7f7; }
+.progress li.skipped { opacity: .65; }
+@media (max-width: 760px) { .progress { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 420px) { .progress { grid-template-columns: repeat(2, 1fr); } }
+.topline { background: var(--wait-soft); color: var(--ink); border-bottom: 1px solid var(--line); }
+.topline p { margin: 0; padding: 12px 0; font-weight: 700; }
+nav.jump { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav.jump .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; scrollbar-width: thin; }
+nav.jump a { white-space: nowrap; font-size: 13px; text-decoration: none; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+nav.jump a:hover { border-color: var(--accent); }
+main { padding: 8px 0 56px; }
+section.part { padding: 30px 0 6px; border-bottom: 1px solid var(--line); scroll-margin-top: 52px; }
+section.part:last-of-type { border-bottom: 0; }
+.lead { color: var(--soft); font-size: 14px; margin: 0 0 14px; }
+.notice { background: var(--note); border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 6px; font-size: 15px; margin: 18px 0 0; }
+.referral { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 6px; font-size: 15px; margin: 12px 0; }
+.waiting { background: var(--wait-soft); color: var(--ink); border-left: 4px solid var(--wait); padding: 10px 14px; border-radius: 6px; font-size: 15px; margin: 0 0 14px; }
+.waiting strong { color: var(--wait); }
+.flag { background: var(--against-soft); color: var(--ink); border-left: 4px solid var(--against); padding: 8px 12px; border-radius: 6px; font-size: 14px; margin: 8px 0; }
+.notrun { background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 16px 18px; color: var(--soft); }
+.notrun p { margin: 0; }
+.notrun p + p { margin-top: 4px; }
+code { font: 600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); color: var(--accent);
+  padding: 1px 6px; border-radius: 6px; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 10px 0; }
+.panel > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+.big { font-size: 18px; font-weight: 650; margin: 0; }
+.small { font-size: 13px; color: var(--soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.chip { display: inline-block; font-size: 12px; font-weight: 650; padding: 3px 9px; border-radius: 999px; background: var(--note); color: var(--soft); border: 1px solid var(--line); }
+.chip.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.chip.risk { background: var(--violet); color: #fff; border-color: transparent; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.chip.wait { background: var(--wait-soft); color: var(--wait); border-color: transparent; }
+.chip.no { background: var(--against-soft); color: var(--against); border-color: transparent; }
+.chip.guess { background: var(--card); color: var(--wait); border: 1px dashed var(--wait); }
+.aid { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+ul.clean { margin: 0; padding-left: 20px; } ul.clean li { margin-bottom: 6px; }
+ol.clean { margin: 0; padding-left: 22px; } ol.clean li { margin-bottom: 8px; }
+.quote-box { font-size: 17px; margin: 0; padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 6px; }
+.cite { border-top: 1px dashed var(--line); padding: 6px 0 2px; margin-top: 6px; font-size: 14px; }
+.cite p { margin: 0 0 2px; }
+.cite .where { color: var(--soft); font-size: 13px; }
+.cite .chips { margin: 2px 0 0; }
+.row { border-top: 1px solid var(--line); padding: 10px 0; }
+.row:first-child { border-top: 0; }
+.row p { margin: 0 0 4px; }
+.cols { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 12px; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.ccard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.ccard.picked { border: 2px solid var(--accent); }
+.ccard h3 { margin: 0 0 6px; }
+.ccard h4 { color: var(--accent); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; margin: 14px 0 4px; }
+.ccard p { margin: 0 0 4px; }
+table.grid { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+table.grid th, table.grid td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.grid thead th { font-size: 13px; }
+table.grid tbody th { font-size: 13px; color: var(--soft); font-weight: 600; width: 18%; }
+table.grid td.picked, table.grid th.picked { background: var(--zone); }
+@media (max-width: 760px) {
+  table.grid, table.grid thead, table.grid tbody, table.grid tr, table.grid th, table.grid td { display: block; width: auto; }
+  table.grid thead { display: none; }
+  table.grid tr { border-bottom: 2px solid var(--line); padding: 6px 0; }
+  table.grid td, table.grid tbody th { border: 0; padding: 4px 0; }
+  table.grid tbody th { width: auto; font-size: 13px; color: var(--ink); padding-top: 12px; }
+  table.grid td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; color: var(--accent); }
+}
+table.marks { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.marks th, table.marks td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.marks th { font-size: 13px; color: var(--soft); font-weight: 600; }
+@media (max-width: 560px) {
+  table.marks thead { display: none; }
+  table.marks tr { display: block; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  table.marks td { display: block; border: 0; padding: 2px 0; }
+}
+.when { font-weight: 700; color: var(--accent); }
+.tick { font-weight: 800; }
+details.more { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+details.more > summary { cursor: pointer; font-size: 14px; font-weight: 650; color: var(--soft); }
+footer { color: var(--soft); font-size: 13px; margin-top: 40px; }
+@media print {
+  body { background: #fff; color: #000; }
+  nav.jump { display: none !important; }
+  header.top { background: #fff; color: #000; padding: 0; }
+  header.top h1, header.top .meta, header.top .eyebrow { color: #000; }
+  .progress li { border-color: #999; background: #fff; color: #000; }
+  .panel, .ccard { break-inside: avoid; border-color: #bbb; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="build-data" type="application/json">__BUILD_DATA__</script>
+<script>/*__FIRST_LOOK_JS__*/</script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var payload;
+  try { payload = JSON.parse(document.getElementById("build-data").textContent); }
+  catch (e) { app.textContent = "This page has no data in it. Run /build in your folder to rebuild it."; return; }
+  var D = payload.data || {};
+  var C = payload.computed || {};
+  var steps = D.steps || {};
+  var SAY = C.say || {};  // "type /x" in the student's builder's words, from the page script (one function)
+  function say(cmd) { return SAY[cmd] || ("type " + cmd); }
+  function cap(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+  // Read here, at the top, so every section can use them in every state, before MVBP too.
+  var lk = (D.mvbp && D.mvbp.locked) || {};
+  var ckd = D.check || {};
+
+  // ---------- helpers: every bit of text goes in with textContent ----------
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else if (k === "class") node.className = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (kid) {
+      if (kid === null || kid === undefined || kid === false) return;
+      node.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+    });
+    return node;
+  }
+  function isWebLink(url) { return typeof url === "string" && /^https?:\/\//i.test(url); }
+  function link(url, label) {
+    if (!isWebLink(url)) return el("span", { text: label });
+    return el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: label });
+  }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  // Zero counts read as words, never "0 assumptions" (the card rules).
+  function count(n, one, many, none) { n = n || 0; return n ? plural(n, one, many) : none; }
+  function code(cmd) { return el("code", { text: cmd }); }
+  function chip(t, cls) { return el("span", { class: "chip" + (cls ? " " + cls : ""), text: t }); }
+  function notRun(cmd) {
+    return el("div", { class: "notrun" }, [el("p", { text: "Not run yet." }), el("p", { text: cap(say(cmd)) + " to fill this." })]);
+  }
+  function waitingBox(t) {
+    return el("div", { class: "waiting" }, [el("strong", { text: "Waiting for you: " }), t || "a decision in the chat."]);
+  }
+  function para(t, cls) { return el("p", { class: cls || "", text: t }); }
+  function labelled(label, value) { return el("p", {}, [el("b", { text: label + ": " }), value]); }
+  function list(lines) { return el("ul", { class: "clean" }, lines.map(function (t) { return el("li", { text: t }); })); }
+
+  var QUOTED = { interview: true, raised: true, web: true, answer: true };
+  function citeOne(path, ref) {
+    var r = (C.refs || {})[path];
+    if (!r) return null;
+    var quoted = QUOTED[r.kind] || (r.kind === "problem" && ref && ref.quote);
+    var tags = (r.tags || []).map(function (t) {
+      var cls = /guess/i.test(t) ? "guess" : /not checked|Unknown/.test(t) ? "wait" : "accent";
+      return chip(t, cls);
+    });
+    return el("div", { class: "cite" }, [
+      r.kind === "unknown" ? null : el("p", { text: quoted ? "“" + r.text + "”" : r.text }),
+      r.where ? el("p", { class: "where", text: r.where }) : null,
+      el("div", { class: "chips" }, tags.concat([r.link ? link(r.link, "Open the page") : null]))
+    ]);
+  }
+  function cites(path, refs) {
+    return el("div", {}, (refs || []).map(function (ref, i) { return citeOne(path + "[" + i + "]", ref); }));
+  }
+  function partBlock(label, part, path) {
+    return el("div", { class: "row" }, [labelled(label, part.text || "not written yet"), cites(path + ".evidence", part.evidence)]);
+  }
+
+  var STEP_NAMES = [
+    ["solution", "Solution", "/build-solution", "10 min"], ["mvbp", "Key feature", "/build-mvbp", "8 min"], ["brief", "Brief", "/build-brief", "8 min"],
+    ["build_steps", "Build steps", "/build-steps", "4 min"], ["setup", "Setup", "/build-setup", "8 to 20 min"],
+    ["make", "Make", "/build-make", "40 to 45 min"], ["check", "Check", "/build-check", "8 min, 11 if you report the screen"]
+  ];
+  var STATE_WORDS = { done: "Done", running: "In progress", not_run: "Not run yet" };
+  var FORM_WORDS = { "web app": "Web app", "mobile app": "Mobile app (React Native with Expo)", "inside existing tools": "Inside tools they already use",
+    "browser extension": "Browser extension", "service or concierge": "Service or concierge", marketplace: "Marketplace",
+    "physical product": "Physical product", "content or community": "Content or community" };
+  var CRIT_WORDS = [["where_users_work", "Where users already work"], ["how_often", "How often it happens"],
+    ["tech_comfort", "Comfort with tech"], ["buyer_vs_user", "Buyer and user"], ["riskiest_assumption", "Riskiest assumption it rests on"]];
+  var VIEWER_WORDS = { "friends or classmates": "friends or classmates", "people with the problem": "people who have the problem",
+    both: "friends or classmates, and people who have the problem" };
+  var TYPE_WORDS = { "fake door": "A button for something not built yet", "pre-order": "A pre-order", concierge: "Done by hand for them",
+    "real feature": "The real feature", "Wizard of Oz": "Done by hand behind the screen" };
+  var RUNG_WORDS = { "fake door click": "a click on something not built yet", "waitlist or email signup": "a waitlist or email signup" };
+  var AI_MODE_WORDS = { "sample answers": "Sample answers: prepared answers that show what the AI would say",
+    "by hand": "By hand: you answer behind the screen", live: "Live: a real AI model, with a key kept only in a key file in your product folder, which saves leave out" };
+  var HOW_WORDS = { "browser (Claude looked)": "Claude looked at the app in a browser itself",
+    "browser (student report)": "You reported what the screen showed (the eyes check had failed)" };
+  var FIX_WORDS = { criterion: "A criterion that failed", secret: "A secret in tracked files", package: "A package that doesn't exist or isn't allowed in Session 2",
+    input: "Bad input the app accepted", label: "A sample fact shown without its sample label" };
+  var RISK_WORDS = C.risk_words || {};
+  function evidenceBlock(ev) {
+    if (!ev) return null;
+    var lines = { output: [["Claude checked in its terminal, and it printed", ev.printed]], screenshot: [["Claude took a screenshot", "kept with your page"]],
+      "student saw": [["You reported (student-reported)", ev.words ? "\u201c" + ev.words + "\u201d" : ""]],
+      browser: [["Claude looked in the browser", ev.did], ["Seen", ev.saw]] }[ev.kind] || [];
+    return el("div", {}, lines.map(function (l) { return labelled(l[0], l[1] || ""); }));
+  }
+  function critWords(id) {  // a fix saved as "Test 3" names AC3, as the page script reads it (criterion_of)
+    var t = /^\s*test\s+(\d+)\s*$/i.exec(String(id || ""));
+    if (t) id = "AC" + t[1];
+    var c = ((D.brief || {}).criteria || []).filter(function (x) { return x.id === id; })[0];
+    return c ? "When " + c.when + ", then " + c.then + (c.shows ? ". The screen shows \u201c" + c.shows + "\u201d" : "") : id;
+  }
+  function testName(id) {  // a criterion as the student sees it: Test 1 for AC1 (the id stays in the data)
+    var m = /^AC(\d+)$/.exec(String(id || ""));
+    return m ? "Test " + m[1] : String(id || "");
+  }
+  function critLabel(id) {
+    return critWords(id) + " (" + testName(id) + ")";
+  }
+  var RESTATE_WORDS = [["user", "Who has it"], ["workaround", "What they do today"], ["where", "Where it happens"], ["how_often", "How often"]];
+
+  function referralText(kind) {
+    // One sentence for each referral, the renderer's own (fix list r8 C5).
+    var said = (C.referral_sentences || {})[kind] || "";
+    if (kind === "hardware") return "This is a physical product. Build makes a landing page with your ask, a simple 3D model you can turn, and a labelled drawing of the parts. " + said;
+    return said;
+  }
+
+  // ---------- 1. Header ----------
+  var disc = D.discovery || {};
+  var answers = (D.questions && D.questions.answers) || [];
+  var FL = D.first_look || {};
+  var flName = (FL.name || {}).name || "";
+  var title = disc.idea || (D.start === "skip" ? (flName || (answers[1] && answers[1].answer) || (answers[0] && answers[0].answer))
+    : (answers[0] && answers[0].answer)) || "Your build page";
+  var START_WORDS = { discover: "Started from your Discover page", skip: "Started from your answers (Discover skipped)",
+    questions: "Started from the 5 questions" };
+  var running = STEP_NAMES.filter(function (s) { return steps[s[0]] === "running"; });
+  app.appendChild(el("header", { class: "top" }, [el("div", { class: "wrap" }, [
+    el("div", { class: "eyebrow", text: "Berkley Center for Entrepreneurship · Build" }),
+    el("h1", { text: title }),
+    el("p", { class: "meta", text: (START_WORDS[D.start] || "Started") + (C.kind_words ? " · Building " + C.kind_words : "") +
+      " · Started " + (D.created || "") + " · Updated " + (D.updated || "") +
+      " · " + (D.mode === "path" ? "Running the whole path" : D.mode === "step" ? "Step by step" : "Mode not chosen yet") }),
+    el("ol", { class: "progress", "aria-label": "Progress" }, STEP_NAMES.map(function (s, i) {
+      var state = steps[s[0]] || "not_run";
+      var shown = state;
+      var label = STATE_WORDS[state] || state;
+      if (state === "running" && D.waiting_on_student) { shown = "waiting"; label = "Your turn"; }
+      return el("li", { class: shown }, [
+        el("span", { class: "num", text: "Step " + (i + 1) }), el("span", { class: "name", text: s[1] }),
+        el("span", { class: "state", text: label }), el("span", { class: "cap", text: "About " + s[3] })
+      ]);
+    }))
+  ])]));
+  // The top line: on the skip path, the not-validated line every card carries too (contract 0.5.0, C2.4).
+  var TOPLINE = typeof C.topline === "string" ? C.topline
+    : (C.no_interviews ? "Built without interviews: nothing here is checked against real people yet." : "");
+  if (TOPLINE) {
+    app.appendChild(el("div", { class: "topline", id: "topline" }, [el("div", { class: "wrap" }, [el("p", { text: TOPLINE })])]));
+  }
+
+  var nav = [["start", "Where you started"], ["solution", "Pains and options"], ["mvbp", "Your MVBP"], ["brief", "Brief"],
+    ["steps", "Build steps"], ["setup", "Setup"], ["make", "Make"], ["check", "Check"], ["later", "Later list"], ["launch", "For Session 3"]];
+  app.appendChild(el("nav", { class: "jump", "aria-label": "Sections" }, [el("div", { class: "wrap" },
+    nav.map(function (n) { return el("a", { href: "#" + n[0], text: n[1] }); }))]));
+  var main = el("main", {}, []);
+  var wrap = el("div", { class: "wrap" }, []);
+  main.appendChild(wrap);
+  app.appendChild(main);
+  wrap.appendChild(el("p", { class: "notice", text: "This page shows what AI drafted and what you decided. It never says whether your idea is good. " +
+    "The people who use what you build will tell you that." }));
+  var WAIT = C.waiting_words || D.waiting_on_student;
+  if (D.waiting_on_student) wrap.appendChild(el("div", { style: "margin-top:12px" }, [waitingBox(WAIT)]));
+
+  function part(id, heading, lead) {
+    var s = el("section", { class: "part", id: id }, [el("h2", { text: heading }), lead ? el("p", { class: "lead", text: lead }) : null]);
+    wrap.appendChild(s);
+    return s;
+  }
+
+  // ---------- 2. Where you started ----------
+  var ss = part("start", "Where you started", D.start === "discover" ? "What Build read from your Discover page. Build never changes that page or your interview notes." :
+    D.start === "skip" ? "Your answers, word for word. Nobody has checked them with real people yet." :
+    "Your answers to the 5 questions, word for word. Nobody has checked them yet.");
+  if (C.kind_words) ss.appendChild(el("div", { class: "panel" }, [labelled("What you're building", cap(C.kind_words))]));
+  if (D.start === "discover") {
+    var S = C.discovery || {};
+    var f = S.facts || {};
+    var isArea = /^Area: /.test(disc.idea || "");
+    var riskiest = (S.riskiest || []).length;
+    var bits = [
+      isArea ? labelled("Your area", (disc.idea || "").replace(/^Area: /, "")) : labelled("Your idea", disc.idea || ""),
+      para("Read on " + (disc.read_on || "") + ". Your Discover page was last updated on " + (S.updated || "") + "."),
+      para((S.assumptions ? plural(S.assumptions, "assumption", "assumptions") + (riskiest ? ", " + riskiest + " marked riskiest" : ", none marked riskiest yet") + ". "
+          : "No assumptions written yet" + (S.problems ? ": you picked a problem in Find problems, and Build starts from it. " : ". ")) +
+        (S.interviews ? plural(S.interviews, "interview", "interviews") + " sorted: " + count(f.did, "thing people did", "things people did", "nothing people did") +
+        ", " + count(f["said would"], "thing people said they would do", "things people said they would do", "nothing people said they would do") + ", " +
+        count(f.opinion, "opinion", "opinions", "no opinions") + "." : "No interviews sorted yet.") +
+        (S.searched ? " The web search ran on " + plural(S.searched, "assumption", "assumptions") + "." : ""))
+    ];
+    if ((S.riskiest || []).length) bits.push(el("h4", { text: "Your riskiest assumptions" }), list(S.riskiest));
+    if ((S.groups || []).length) bits.push(el("h4", { text: "What people raised on their own" }),
+      list(S.groups.map(function (g) { return g.about + " (" + g.kind + ", raised in " + plural(g.count, "interview", "interviews") + ")"; })));
+    if (S.changed) bits.push(el("div", { class: "waiting" }, [el("strong", { text: "Your Discover page changed " }),
+      "after Build read it. Type ", code("/build"), " to see what changed."]));
+    ss.appendChild(el("div", { class: "panel" }, bits));
+  } else if (D.start === "skip") {
+    if (steps.start === "running") ss.appendChild(waitingBox(WAIT));
+    var said = answers.map(function (a) { return a.answer; }).slice(0, 3);
+    while (said.length < 3) said.push("");
+    said.push((FL.name || {}).answer || "", (FL.look || {}).answer || "");
+    ss.appendChild(el("div", { class: "panel" }, (C.skip_questions || []).map(function (q, i) {
+      var a = said[i];
+      var extra = i === 3 && flName && a && flName !== a ? "Name: " + flName : i === 4 && (FL.look || {}).feel ? "Three words for the feel: " + FL.look.feel : "";
+      return el("div", { class: "row" }, [el("p", {}, [el("b", { text: (i + 1) + ". " + q })]),
+        a ? el("p", { text: a }) : para("Not answered yet.", "small"), extra ? para(extra, "small") : null,
+        a ? el("div", { class: "chips" }, [chip("Your words, not checked", "wait")]) : null]);
+    })));
+  } else {
+    if (steps.start === "running") ss.appendChild(waitingBox(WAIT));
+    ss.appendChild(el("div", { class: "panel" }, (C.questions || []).map(function (q, i) {
+      var a = answers[i];
+      return el("div", { class: "row" }, [el("p", {}, [el("b", { text: (i + 1) + ". " + q })]),
+        a ? el("p", { text: a.answer }) : para("Not answered yet.", "small"),
+        a ? el("div", { class: "chips" }, [chip("Your words, not checked", "wait")]) : null]);
+    })));
+  }
+  if (D.start === "discover" && C.kind_words && ((FL.name || {}).answer || (FL.look || {}).answer)) {
+    ss.appendChild(el("div", { class: "panel" }, [
+      (FL.name || {}).answer ? labelled("Your name", (FL.name.answer) + (flName && flName !== FL.name.answer ? " (name: " + flName + ")" : "")) : null,
+      (FL.look || {}).answer ? labelled("How it should look", FL.look.answer + (FL.look.feel ? " (feel: " + FL.look.feel + ")" : "")) : null]));
+  }
+  // The first look (contract 0.5.0, C2.5): drawn by the same script as first-look.html, from the page script's model.
+  if (C.first_look) {
+    var flBox = el("div", { class: "panel", id: "first-look" }, []);
+    ss.appendChild(el("h3", { text: C.first_look.state === "pick" ? "Two looks to pick from" : "Your first look" }));
+    ss.appendChild(flBox);
+    ss.appendChild(el("p", { class: "small" }, ["Also on a page of its own in this folder: ",
+      el("a", { href: C.first_look.file, text: C.first_look.file }), "."]));
+    if (typeof BuildFirstLook !== "undefined") BuildFirstLook.draw(flBox, C.first_look);
+  } else if (C.kind_words && (C.first_look_missing || []).length) {
+    ss.appendChild(para("Your first look comes before Solution. Still to come: " + C.first_look_missing.join("; ") + ".", "small"));
+  }
+
+  // ---------- 3. Pains and options ----------
+  var sol = D.solution || {};
+  var sp = part("solution", "Pains and options", "Which problem to work on, then 3 ways to solve it, side by side. AI drafts; you decide.");
+  if (steps.solution === "not_run") sp.appendChild(notRun("/build-solution"));
+  else {
+    if (steps.solution === "running" && D.waiting_on_student) sp.appendChild(waitingBox(WAIT));
+    sp.appendChild(el("h3", { text: "The pains, with a score to check" }));
+    sp.appendChild(para("Each score is AI's guess, to check, from the counts shown. Change any score: yours is the one that counts.", "small"));
+    var pains = sol.pains || [];
+    sp.appendChild(el("div", { class: "panel" }, pains.map(function (p, i) {
+      var counts = (C.pains || {})[p.id] || {};
+      var mine = p.score !== p.ai_score;
+      return el("div", { class: "row" }, [
+        el("p", {}, [el("b", { text: p.statement })]),
+        el("div", { class: "chips" }, [
+          chip("Score " + p.score + " of 10", "accent"),
+          mine ? chip("Your score (AI's guess was " + p.ai_score + ")", "ok") : chip("AI's guess, to check", "guess"),
+          p.target ? chip("The problem you picked", "risk") : null
+        ]),
+        para("From the counts: " + (counts.line || ""), "small"),
+        el("div", {}, (p.bases || []).map(function (b, j) { return citeOne("solution.pains[" + i + "].bases[" + j + "]", b); }))
+      ]);
+    })));
+    var target = pains.filter(function (p) { return p.target; })[0];
+    var re = sol.restate || {};
+    if (target || (re.user && re.user.text)) {
+      sp.appendChild(el("h3", { text: "The problem you picked, restated" }));
+      sp.appendChild(el("div", { class: "panel" }, [target ? el("p", { class: "big", text: target.statement }) : null].concat(
+        RESTATE_WORDS.map(function (r) { return partBlock(r[1], re[r[0]] || {}, "solution.restate." + r[0]); }))));
+    }
+    if ((sol.needs || []).length) {
+      sp.appendChild(el("h3", { text: "The need under the product words" }));
+      sp.appendChild(el("div", { class: "panel" }, sol.needs.map(function (n, i) {
+        return el("div", { class: "row" }, [citeOne("solution.needs[" + i + "].source", n.source), labelled("The need underneath", n.need)]);
+      })));
+    }
+    var opts = sol.options || [];
+    if (opts.length) {
+      var rc = C.raw_counts || {};
+      sp.appendChild(el("h3", { text: "3 options, side by side" }));
+      sp.appendChild(para("Drawn from " + plural(rc.options || 0, "raw option", "raw options") + " across " + plural(rc.forms || 0, "form", "forms") +
+        ", made from the evidence before your own idea was added. You see only the shortlist. No option is ranked: each shows its evidence, and you pick.", "small"));
+      var pickedId = (sol.pick || {}).option;
+      var head = el("tr", {}, [el("th", { text: "" })].concat(opts.map(function (o) {
+        return el("th", { class: o.id === pickedId ? "picked" : "" }, [el("div", { text: o.name }),
+          el("div", { class: "chips" }, [chip(FORM_WORDS[o.form] || o.form, "accent"), o.own_idea ? chip("Your idea", "ok") : null,
+            o.id === pickedId ? chip("You picked this", "risk") : null])]);
+      })));
+      function rowOf(label, cell) {
+        return el("tr", {}, [el("th", { text: label })].concat(opts.map(function (o, i) {
+          return el("td", { class: o.id === pickedId ? "picked" : "", "data-label": o.name }, [cell(o, i)]);
+        })));
+      }
+      var rows = [rowOf("What it is", function (o) { return el("span", { text: o.what }); })];
+      CRIT_WORDS.forEach(function (cw) {
+        rows.push(rowOf(cw[1], function (o, i) {
+          var pc = o.criteria[cw[0]];
+          return el("div", {}, [el("p", { style: "margin:0", text: pc.text }), cites("solution.options[" + i + "].criteria." + cw[0] + ".evidence", pc.evidence)]);
+        }));
+      });
+      rows.push(rowOf("Cheapest test before building", function (o) { return el("span", { text: o.cheapest_test }); }));
+      rows.push(rowOf("By-hand version", function (o) { return el("span", { text: o.by_hand }); }));
+      if (opts.some(function (o) { return o.form === "marketplace"; })) {
+        rows.push(rowOf("First market and side", function (o) {
+          return el("span", { text: o.form === "marketplace" ? o.first_market + ". First side: " + o.first_side + "." : "" });
+        }));
+      }
+      if (opts.some(function (o) { return (C.option_referral || {})[o.id]; })) {
+        rows.push(rowOf("Limits", function (o) { return el("span", { text: referralText((C.option_referral || {})[o.id]) }); }));
+      }
+      sp.appendChild(el("div", { class: "panel" }, [el("table", { class: "grid" }, [el("thead", {}, [head]), el("tbody", {}, rows)])]));
+    }
+    var pick = sol.pick || {};
+    var chosen = opts.filter(function (o) { return o.id === pick.option; })[0];
+    if (chosen) {
+      sp.appendChild(el("h3", { text: "What AI drafted and what you decided" }));
+      var changed = pains.filter(function (p) { return p.score !== p.ai_score; });
+      sp.appendChild(el("div", { class: "panel" }, [
+        labelled("AI drafted", "scores for " + plural(pains.length, "pain", "pains") + ", and 3 options from " + plural((C.raw_counts || {}).options || 0, "raw option", "raw options") + "."),
+        labelled("You changed", changed.length ? changed.map(function (p) { return "“" + p.statement + "” from " + p.ai_score + " to " + p.score; }).join("; ") : "no score"),
+        labelled("You picked the problem", target ? target.statement : ""),
+        labelled("You picked the option", chosen.name),
+        labelled("Your why, in your words", "“" + (pick.why || "") + "”")
+      ]));
+      var kind = (C.option_referral || {})[chosen.id];
+      if (kind) sp.appendChild(el("div", { class: "referral", text: referralText(kind) }));
+    }
+    if ((sol.rehearsals || []).length) {
+      sp.appendChild(el("h3", { text: "Rehearsals (simulated)" }));
+      sp.appendChild(para("Simulated, for practice only. Never counted as evidence. Each claim becomes a question for a real person.", "small"));
+      sp.appendChild(el("div", { class: "panel" }, sol.rehearsals.map(function (r) {
+        return el("div", { class: "row" }, [el("div", { class: "chips" }, [chip("Simulated", "wait")]), para(r.what),
+          labelled("Ask a real person", r.ask_real_people.join(" "))]);
+      })));
+    }
+  }
+
+  // ---------- 4. MVBP ----------
+  var mv = D.mvbp || {};
+  var sm = part("mvbp", "Your MVBP", "The smallest version of your product, built around the one feature that proves people want it, with a real ask attached. It is not the whole solution.");
+  if (steps.mvbp === "not_run") sm.appendChild(notRun("/build-mvbp"));
+  else {
+    if (steps.mvbp === "running" && D.waiting_on_student) sm.appendChild(waitingBox(WAIT));
+    var cands = mv.candidates || [];
+    var mpick = mv.pick || {};
+    if (cands.length) {
+      sm.appendChild(el("h3", { text: plural(cands.length, "candidate", "candidates") + ", side by side" }));
+      var allWeak = cands.every(function (c) { return ((C.candidates || {})[c.id] || {}).weak; });
+      if (allWeak && C.no_interviews) sm.appendChild(para("With no interviews yet, no candidate can rest on something people did. The ask and the success mark become the first real evidence.", "small"));
+      var grid = el("div", { class: "cols", style: "--n:" + cands.length }, cands.map(function (c, i) {
+        var weak = ((C.candidates || {})[c.id] || {}).weak;
+        return el("div", { class: "ccard" + (c.id === mpick.candidate ? " picked" : "") }, [
+          el("h3", { text: c.feature }),
+          el("div", { class: "chips" }, [chip(TYPE_WORDS[c.type] || c.type, "accent"), chip("What could go wrong: " + (RISK_WORDS[c.risk] || c.risk)), c.id === mpick.candidate ? chip("You picked this", "risk") : null,
+            c.fits_make_window ? chip("Fits in the class build time", "ok") : chip("Too big for the class build time", "no")]),
+          weak ? el("div", { class: "flag", text: "Weak basis: it cites no “did” fact and nothing people raised on their own." }) : null,
+          el("h4", { text: "The flow a person goes through" }), el("ol", { class: "clean" }, c.flow.map(function (s) { return el("li", { text: s }); })),
+          el("h4", { text: "Evidence" }), cites("mvbp.candidates[" + i + "].evidence", c.evidence),
+          el("h4", { text: "The riskiest open assumption it tests" }), para(c.tests.text), cites("mvbp.candidates[" + i + "].tests.evidence", c.tests.evidence),
+          c.buildable ? null : el("div", { class: "flag", text: "No build can test this. A test without a build: " + c.no_build_test }),
+          el("h4", { text: "Build effort" }), para(c.effort),
+          el("h4", { text: "What it would prove" }), para(c.value_proof),
+          c.cuts.length ? el("h4", { text: "Cut to the later list" }) : null, c.cuts.length ? list(c.cuts) : null
+        ]);
+      }));
+      sm.appendChild(grid);
+    }
+    var mc = cands.filter(function (c) { return c.id === mpick.candidate; })[0];
+    if (mc) {
+      var ease = (C.ease || []).length || mpick.ease_flag;
+      sm.appendChild(el("div", { class: "panel" }, [labelled("You picked", mc.feature), labelled("Your why, in your words", "“" + mpick.why + "”"),
+        mpick.ai_mode ? labelled("How the AI part works for now", AI_MODE_WORDS[mpick.ai_mode] || mpick.ai_mode) : null,
+        C.live_ai ? labelled("The live model, for " + C.live_ai.use, C.live_ai.line) : null,
+        ease ? el("div", { class: "flag", text: "Flag: your why talks about ease or the demo" + ((C.ease || []).length ? " (“" + C.ease.join("”, “") + "”)" : "") +
+          ". Effort and what it would prove are separate lines above. Your pick stands." }) : null]));
+    }
+    var cond = mv.conditions || {};
+    if (cond.value && cond.value.state) {
+      sm.appendChild(el("h3", { text: "Aulet's three conditions" }));
+      var names = [["value", "The customer gets value"], ["pays", "The buyer pays more than zero"], ["feedback", "A feedback loop starts"]];
+      sm.appendChild(el("div", { class: "panel" }, [el("table", { class: "marks" }, [
+        el("thead", {}, [el("tr", {}, [el("th", { text: "Condition" }), el("th", { text: "Now" }), el("th", { text: "What would meet it" })])]),
+        el("tbody", {}, names.map(function (n) {
+          var cd = cond[n[0]] || {};
+          return el("tr", {}, [el("td", { text: n[1] }), el("td", {}, [chip(cd.state === "met" ? "Met" : "Not yet", cd.state === "met" ? "ok" : "wait")]),
+            el("td", {}, [el("span", { text: cd.would_meet }), cites("mvbp.conditions." + n[0] + ".evidence", cd.evidence)])]);
+        }))
+      ]), para("In class, paying is not yet: taking money is set up in Session 3. Until a buyer pays more than zero, this is a test of your MVBP.", "small")]));
+    }
+    var ask = mv.ask || {};
+    if (ask.text) {
+      sm.appendChild(el("h3", { text: "The real ask" }));
+      sm.appendChild(el("div", { class: "panel" }, [el("p", { class: "quote-box", text: ask.text }),
+        el("div", { class: "chips" }, [chip("On the ladder: " + (RUNG_WORDS[ask.rung] || ask.rung), "accent")]), para(ask.strength || C.ask_strength || "", "small"),
+        para("Compliments and reactions never count as success. Session 2 builds the ask in; taking money is set up in Session 3.", "small"),
+        mv.fake_door_message ? labelled("After the click, the page says", mv.fake_door_message) : null]));
+    }
+    var vw = mv.viewers || {};
+    if (vw.who) sm.appendChild(el("div", { class: "panel" }, [labelled("Who will see it", vw.who + " (" + (VIEWER_WORDS[vw.kind] || vw.kind) + ")"),
+      C.viewers_warning ? el("div", { class: "flag", text: "Friends, classmates and people close to you are kind. Their reactions aren't customer evidence." }) : null]));
+    var mk = lk.locked_on ? lk : (mv.success_mark || {});
+    if (mk.metric) {
+      sm.appendChild(el("h3", { text: "Your success mark" }));
+      sm.appendChild(el("div", { class: "panel" }, [
+        el("p", { class: "big", text: mk.threshold + " of the " + mk.out_of + " people who see it " + mk.metric + ", by " + mk.date + "." }),
+        mk.act ? labelled("What is counted", mk.act) : null,
+        lk.locked_on ? el("div", { class: "chips" }, [chip("Locked on " + lk.locked_on, "risk")]) : chip("Not locked yet", "wait"),
+        para(lk.locked_on ? "Locked before /build-make, with the kind of ask it is, in a locked copy kept next to your page. They can't change, and they go to Session 3 as they are." : "It locks when you confirm it, before /build-make.", "small"),
+        C.launch_date && mk.date && mk.date <= C.launch_date ? para("Launch, when your MVBP can go live, is " + C.launch_date + ". A mark dated on or before it can be met only if what you build in Session 2 counts the people who see it.", "small") : null]));
+    }
+  }
+
+  // ---------- 5. Brief ----------
+  var b = D.brief || {};
+  var sb = part("brief", "Brief", "One page, what and why only. Saved as your brief, in your product folder, for your builder.");
+  if (steps.brief === "not_run") sb.appendChild(notRun("/build-brief"));
+  else {
+    if (steps.brief === "running" && D.waiting_on_student) sb.appendChild(waitingBox(WAIT));
+    sb.appendChild(el("div", { class: "panel" }, [labelled("User", b.user), labelled("Job", b.job), labelled("Core flow", b.core_flow),
+      el("h4", { text: "Out of scope" }), list(b.out_of_scope || []),
+      b.look ? labelled("How it should look, in your words", "\u201c" + b.look + "\u201d") : null,
+      b.look ? para("Never locked, and never a criterion: say a change any time, and the next screen follows it.", "small") : null]));
+    sb.appendChild(el("h3", { text: "Acceptance criteria" }));
+    sb.appendChild(el("div", { class: "panel" }, (b.criteria || []).map(function (c) {
+      return el("div", { class: "row" }, [el("p", {}, [el("span", { class: "aid", text: testName(c.id) }), el("span", { class: "when", text: "When " }), c.when + ","]),
+        el("p", {}, [el("span", { class: "when", text: "then " }), c.then]),
+        c.shows ? labelled("The screen shows", "\u201c" + c.shows + "\u201d") : null,
+        ((C.limit_words || {})[c.id] || []).length ? labelled("Limits", C.limit_words[c.id].join("; ") + ".") : null]);
+    })));
+    var e2e = b.end_to_end || {};
+    sb.appendChild(el("div", { class: "panel" }, [labelled("One end-to-end check, " + (e2e.where === "phone" ? "on a phone" : "in a browser"), e2e.check),
+      b.success_mark && b.success_mark.metric ? labelled("Success mark, copied from your MVBP", b.success_mark.threshold + " of " + b.success_mark.out_of +
+        " people who see it " + b.success_mark.metric + ", by " + b.success_mark.date + ".") : null,
+      (b.open_questions || []).length ? el("h4", { text: "Open questions, waiting for your answer" }) : null,
+      (b.open_questions || []).length ? list(b.open_questions) : null,
+      (b.clarifications || []).length ? el("h4", { text: "What you were asked, and your answers" }) : null,
+      (b.clarifications || []).length ? el("div", {}, b.clarifications.map(function (q) {
+        return el("div", { class: "row" }, [para(q.question), para(q.answer ? "You said: “" + q.answer + "”" : "Not answered yet.", "small")]);
+      })) : null,
+      el("div", { class: "chips" }, [b.approved_by_student ? chip("You approved it", "ok") : chip("Not approved yet", "wait")])]));
+  }
+
+  // ---------- 6. Build steps ----------
+  var bs = D.build_steps || {};
+  var st = part("steps", "Build steps", "8 steps or fewer, one change each, each with a check you can run in under 2 minutes. Saved as your build steps, in your product folder.");
+  if (steps.build_steps === "not_run") st.appendChild(notRun("/build-steps"));
+  else {
+    if (steps.build_steps === "running" && D.waiting_on_student) st.appendChild(waitingBox(WAIT));
+    var kit = bs.kit || {};
+    var facts = (C.kit_facts || {})[kit.name] || {};
+    st.appendChild(el("div", { class: "panel" }, [el("h4", { text: "Your run kit, picked from what your MVBP is" }),
+      labelled("Kit", (kit.name || "not picked yet") + (facts["for"] ? ", for " + facts["for"] : "")),
+      labelled("Add-ons", (kit.addons || []).length ? kit.addons.join(", ") : "none"),
+      facts.needs ? labelled("It needs", facts.needs) : null,
+      (C.runs || []).length ? list((C.runs || []).map(function (r) { return cap(r.what) + ": runs on your laptop, seen at http://localhost:" + r.port + ". Setup gives you the words to start it."; }))
+        : (kit.name === "Extension" ? para("Loaded into Chrome from your product folder (Developer mode on), and seen inside Chrome.", "small") : null),
+      para("The same picks always give the same kit: the form of your MVBP, how the AI part works, and your mark's date. GitHub, hosting, a domain and payments come in Session 3.", "small")]));
+    st.appendChild(el("div", { class: "panel" }, [labelled("Stack", bs.stack), para(bs.sample_data_only ? "Sample data only. No login or payments." : "", "small"),
+      bs.counting ? labelled("How you count your success mark", bs.counting) : null]));
+    st.appendChild(el("div", { class: "panel" }, [el("table", { class: "marks" }, [
+      el("thead", {}, [el("tr", {}, ["Step", "Change", "Serves", "Check", "Done"].map(function (h) { return el("th", { text: h }); }))]),
+      el("tbody", {}, (bs.list || []).map(function (s) {
+        return el("tr", {}, [el("td", { text: s.n + " · " + s.phase }), el("td", { text: s.change + (s.on_screen ? " (on screen)" : "") }),
+          el("td", { text: s.criteria.length ? s.criteria.map(critLabel).join("; ") : "The hello screen (no criterion)" }), el("td", { text: s.check + " About " + s.check_minutes + " min." }),
+          el("td", { class: "tick", text: s.done ? "✓" : "" })]);
+      }))
+    ])]));
+    var cov = C.coverage || {};
+    st.appendChild(el("h4", { text: "Every criterion and the steps that serve it" }));
+    st.appendChild(list(Object.keys(cov).map(function (k) {
+      return critWords(k) + ": " + (cov[k].length ? "step" + (cov[k].length > 1 ? "s " : " ") + cov[k].join(", ") : "no step") + ".";
+    })));
+    st.appendChild(el("div", { class: "chips" }, [bs.approved_by_student ? chip("You approved them", "ok") : chip("Not approved yet", "wait")]));
+  }
+
+  // ---------- 7. Setup ----------
+  var su = D.setup || {};
+  var rp = D.repo || {};
+  var sset = part("setup", "Setup", "Run setup: only what your run kit needs to run on your laptop, each with one line on why, so you can do it again on your own. It ends with the eyes check.");
+  var LABELS = C.action_labels || {};
+  if (steps.setup === "not_run") sset.appendChild(notRun("/build-setup"));
+  else {
+    if (steps.setup === "running" && D.waiting_on_student) sset.appendChild(waitingBox(WAIT));
+    sset.appendChild(el("div", { class: "panel" }, [labelled("Builder tool", su.tool || "not saved yet"),
+      su.form_link && isWebLink(su.form_link) ? el("p", {}, [el("b", { text: "Sign-up form: " }), link(su.form_link, su.form_link)]) : null]));
+    sset.appendChild(el("div", { class: "panel" }, (su.actions || []).map(function (a) {
+      return el("div", { class: "row" }, [el("p", {}, [el("b", { text: LABELS[a.id] || a.id })]), para("Why: " + a.why, "small")]);
+    })));
+    var eyes = su.eyes || {};
+    var ce = C.eyes || {};
+    if (eyes.state || ce.standard) {
+      var EW = C.eyes_words || {};
+      var eyesLines = [labelled("Claude's eyes in your builder", (ce.standard_words || ce.standard || "") + (ce.fallback ? " (fallback: " + (ce.fallback_words || ce.fallback) + ")" : "")),
+        ce.seen_at ? labelled("Your app's address", ce.seen_at) : null];
+      var ad = ce.address || {};
+      if (!eyes.state && ad.seen === "another app") eyesLines.push(el("div", { class: "chips" }, [chip("Another app is using this address", "no")]),
+        para("It isn't your product, so nobody looks at it as yours. Stop the other app, or move yours to " +
+          (ad.next_free ? "the next free port, " + ad.next_free : "another port") + ": Claude saves it and starts again.", "small"));
+      else if (!eyes.state && ad.seen === "nothing") eyesLines.push(el("div", { class: "chips" }, [chip("Nothing answers at this address yet", "wait")]),
+        para("Start the app, then Build looks again.", "small"));
+      else if (!eyes.state && ad.seen === "building") eyesLines.push(el("div", { class: "chips" }, [chip("Still building the first load", "wait")]),
+        para("Expo is getting your app ready the first time, which takes a minute or two. Leave it running: Build looks again.", "small"));
+      else if (!eyes.state && ad.seen === "yours") eyesLines.push(el("div", { class: "chips" }, [chip("Your product answers at this address", "ok")]));
+      if (eyes.state === "passed") eyesLines.push(el("div", { class: "chips" }, [chip("Eyes check passed: Claude read the hello screen itself, with " + (EW[eyes.used] || eyes.used), "ok")]),
+        para("From here on, every step and every check result is Claude's own look at the app.", "small"));
+      eyesLines.push(para("The hello screen's heading ends with a random phrase, such as \u201cisland heron 37\u201d. " +
+        "It lets Claude be sure it is reading your app, not another one.", "small"));
+      if (eyes.state === "failed") eyesLines.push(el("div", { class: "chips" }, [chip("Eyes check failed both ways", "no")]),
+        para("So you report what the screen shows, typed exactly, and the page marks each one student-reported.", "small"),
+        eyes.standard_failed ? labelled(ce.standard_words || ce.standard || "Standard", eyes.standard_failed) : null,
+        eyes.fallback_failed ? labelled(ce.fallback_words || ce.fallback || "Fallback", eyes.fallback_failed) : null);
+      else if (su.rechecks && !eyes.state) eyesLines.push(el("div", { class: "chips" }, [chip("The eyes check is being done again", "wait")]));
+      // After a recheck, the steps checked by your report stay so, and the page says why (fix list r7 C10).
+      (C.recheck_lines || []).forEach(function (x) { eyesLines.push(para("From your log: " + x, "small")); });
+      if ((C.reported_steps || []).length && eyes.state !== "failed") eyesLines.push(el("div", { class: "chips" }, [chip("Eyes check failed both ways, earlier", "no")]),
+        para("When " + ((C.reported_steps || []).length > 1 ? "steps " + C.reported_steps.join(", ") + " were" : "step " + C.reported_steps[0] + " was") +
+          " checked, Claude's eyes had failed both ways, so those stay your reports, marked student-reported.", "small"));
+      if (eyes.heading) eyesLines.push(labelled("The hello screen's heading, as read", "“" + eyes.heading + "”"));
+      sset.appendChild(el("div", { class: "panel" }, eyesLines));
+    }
+    var ph = su.phone || {};
+    if (ph.state) sset.appendChild(el("div", { class: "panel" }, [el("h4", { text: "Phone check (optional, student-reported)" }),
+      labelled("You reported", "“" + ph.words + "”"), para("No tool can see a phone's screen, so this is your report.", "small")]));
+  }
+  if (rp.folder) {
+    var rf = C.repo || {};
+    wrap.querySelector("#setup").appendChild(el("div", { class: "panel" }, [el("h4", { text: "Your product folder, as git says" }), list([
+      "Your code lives in a folder named product, inside this folder, with its own save history (git). Saves stay on this laptop.",
+      rf.outside_git ? "Your idea folder has no save history of its own, so your interview notes and Discover files are never saved in one." : "",
+      rf.gitignore_from ? "Saves leave out secret files and installed packages from " + rf.gitignore_from + ", before any key existed." : "",
+      rp.first_commit ? "The first save is made." : ""
+    ].filter(Boolean))]));
+  }
+
+  // ---------- 8. Make ----------
+  var mkd = D.make || {};
+  var smk = part("make", "Make", "One step at a time. Each step's check passes and the step is saved before the next starts. Checks are never edited or skipped.");
+  if (steps.make === "not_run") smk.appendChild(notRun("/build-make"));
+  else {
+    if (steps.make === "running" && D.waiting_on_student) smk.appendChild(waitingBox(WAIT));
+    var STATE = { running: ["In progress", "wait"], done: ["Done", "ok"], stopped: ["Stopped", "no"], cut: ["Cut to later, your call", "wait"] };
+    smk.appendChild(el("div", { class: "panel" }, (mkd.steps || []).map(function (s) {
+      var stt = STATE[s.state] || [s.state, ""];
+      return el("div", { class: "row" }, [el("p", {}, [el("span", { class: "aid", text: "Step " + s.n }), el("b", { text: s.done_means })]),
+        el("div", { class: "chips" }, [chip(stt[0], stt[1]), s.check_result ? chip("Check " + s.check_result, s.check_result === "passed" ? "ok" : "no") : null,
+          s.commit ? chip("Saved", "ok") : null, s.failed_fixes ? chip(plural(s.failed_fixes, "failed fix", "failed fixes"), "wait") : null]),
+        labelled("Check", s.check), evidenceBlock(s.evidence),
+        s.state === "stopped" && s.back_to ? el("div", { class: "flag", text: "Two fixes failed. Back to the last save point. Start a fresh session and " + say("/build-make") + "." }) : null]);
+    })));
+    if ((mkd.fixes || []).length) {
+      smk.appendChild(el("h3", { text: "Fixes for gaps the check found" }));
+      smk.appendChild(el("div", { class: "panel" }, mkd.fixes.map(function (x) {
+        return el("div", { class: "row" }, [el("p", {}, [el("b", { text: x.change })]),
+          para((FIX_WORDS[x.kind] || x.kind) + ": " + (x.kind === "criterion" ? critWords(x.gap) : x.gap), "small"),
+          x.student_answer ? labelled("What you said the page should say", "\u201c" + x.student_answer + "\u201d") : null,
+          el("div", { class: "chips" }, [chip("From check round " + x.round), chip(x.state, x.state === "done" ? "ok" : "wait"), x.commit ? chip("Saved", "ok") : null]),
+          evidenceBlock(x.evidence)]);
+      })));
+    }
+    if (C.referral === "hardware" && steps.make === "done") smk.appendChild(el("div", { class: "referral", text: referralText("hardware") }));
+  }
+
+  // ---------- 9. Check ----------
+  var sck = part("check", "Check", "A fresh check that sees only your brief, your steps and the app. Pass or fail for each criterion, with what was seen. It never edits code. Saved as your check results, in your product folder.");
+  if (steps.check === "not_run") sck.appendChild(notRun("/build-check"));
+  else {
+    if (steps.check === "running" && D.waiting_on_student) sck.appendChild(waitingBox(WAIT));
+    var rounds = ckd.rounds || [];
+    var crits = {};
+    (b.criteria || []).forEach(function (c) { crits[c.id] = c; });
+    function roundPanel(r) {
+      return el("div", { class: "panel" }, [
+        el("div", { class: "chips" }, [chip("Round " + r.n + " · " + r.date, "accent"), chip(r.fresh_context === "subagent" ? "Fresh context: a separate checker" : "Fresh context: a new chat"),
+          chip(HOW_WORDS[r.how] || r.how), r.eyes && r.eyes !== "a student report" ? chip("Looked with " + ((C.eyes_words || {})[r.eyes] || r.eyes)) : null, r.code_unchanged ? chip("Code unchanged by the check", "ok") : chip("Code changed during the check", "no")]),
+        el("div", {}, r.results.map(function (x) {
+          var c = crits[x.criterion] || {};
+          return el("div", { class: "row" }, [el("p", {}, [el("span", { class: "aid", text: testName(x.criterion) }), c.when ? critWords(x.criterion) : ""]),
+            el("div", { class: "chips" }, [chip(x.result === "pass" ? "Pass" : "Fail", x.result === "pass" ? "ok" : "no")]), evidenceBlock(x.evidence),
+            (x.tries || []).length ? para("Tried at each limit:", "small") : null,
+            (x.tries || []).length ? list(x.tries.map(function (t) { return t.no_box ? t.limit + ": no box to type it into. Your brief says a number is typed here: only a redo of your brief changes that. The screen offers: \u201c" + t.saw + "\u201d" : t.limit + ", " + t.value + ": \u201c" + t.saw + "\u201d"; })) : null]);
+        })),
+        el("h4", { text: "Empty and bad input on the core flow" }),
+        list(r.bad_input.map(function (x) { return x.kind === "none" ? "No input on this flow: " + x.seen : x.tried + ": " + x.seen + (x.handled === false ? " The app accepted it." : ""); })),
+        para((r.secrets.checked ? (r.secrets.found.length ? "Secrets found in tracked files: " + r.secrets.found.join(", ") + "." : "No secrets in tracked files.") : "Secrets not checked.") + " " +
+          (r.packages.checked ? (r.packages.missing.length ? "Packages that don't exist: " + r.packages.missing.join(", ") + "." : "Every new package exists.") : "Packages not checked.") +
+          ((r.packages.not_allowed || []).length ? " Not allowed in Session 2: " + r.packages.not_allowed.join(", ") + "." : ""), "small"),
+        r.sample_facts ? para(r.sample_facts.unlabelled.length ? "Sample facts shown without a sample label next to them: " + r.sample_facts.unlabelled.join("; ") + "."
+          : "Every sample fact on screen had its sample label next to it.", "small") : null
+      ]);
+    }
+    if (rounds.length) {
+      sck.appendChild(roundPanel(rounds[rounds.length - 1]));
+      if (rounds.length > 1) sck.appendChild(el("details", { class: "more" }, [el("summary", { text: "Earlier rounds" })].concat(rounds.slice(0, -1).reverse().map(roundPanel))));
+      sck.appendChild(para("The builder saying done never counts as a pass. Gaps go back to /build-make, then /build-check runs again.", "small"));
+      var NEXT_WORDS = { fix: "Back to /build-make to fix it", none: "Nothing more to fix for now", recheck: "Check it again, with no fix: your report was unclear" };
+      if (ckd.decision) sck.appendChild(labelled("What you chose", "“" + ckd.decision + "”" + (ckd.next ? " (" + NEXT_WORDS[ckd.next] + ")" : "")));
+      (C.redos || []).forEach(function (x) {
+        sck.appendChild(para("Redo on " + x.on + ": the approved " + x.replaced + " were replaced. The old ones, and the check rounds at that time, are kept in a file next to your page.", "small"));
+      });
+    }
+    if (C.referral === "hardware" && steps.check === "done") sck.appendChild(el("div", { class: "referral", text: referralText("hardware") }));
+  }
+
+  // ---------- 10. Later list ----------
+  var sl = part("later", "Later list", "What was cut or parked to keep the build small. None of it is lost.");
+  var later = D.later || [];
+  if (!later.length) sl.appendChild(para("Nothing on the later list yet.", "small"));
+  else sl.appendChild(el("div", { class: "panel" }, later.map(function (x) {
+    var FROM = { mvbp: "MVBP", brief: "Brief", make: "Make", check: "Check" };
+    return el("div", { class: "row" }, [para(x.item), el("div", { class: "chips" }, [chip("From " + (FROM[x.from] || x.from)),
+      chip(x.kind === "cut" ? "Cut" : "New idea"), x.decided_by === "student" ? chip("Your call", "ok") : null])]);
+  })));
+
+  // ---------- 11. For Session 3 ----------
+  var sl3 = part("launch", "For Session 3: Launch", "What goes to Launch with you: hosting, a domain and taking money are set up there.");
+  if (C.referral === "large data" && (steps.brief === "done")) sl3.appendChild(el("div", { class: "referral", text: referralText("large data") }));
+  var lastRound = (ckd.rounds || [])[(ckd.rounds || []).length - 1];
+  var picked = (mv.candidates || []).filter(function (c) { return c.id === (mv.pick || {}).candidate; })[0];
+  sl3.appendChild(el("div", { class: "panel" }, [
+    labelled("Your MVBP", picked ? picked.feature : "not picked yet"),
+    labelled("The real ask", mv.ask && mv.ask.text ? mv.ask.text + " (" + (RUNG_WORDS[mv.ask.rung] || mv.ask.rung) + "). " + (mv.ask.strength || "") : "not set yet"),
+    labelled("Locked success mark", lk.locked_on ? lk.threshold + " of " + lk.out_of + " people who see it " + lk.metric + ", by " + lk.date + ". What is counted: " + lk.act + "." : "not locked yet"),
+    labelled("Last check", lastRound ? ((C.check.passed.length ? C.check.passed.length + " of " : "None of ") + plural(lastRound.results.length, "criterion", "criteria") + " passed" +
+      (C.check.failed.length ? ". Failed: " + C.check.failed.map(critWords).join("; ") : "") +
+      ((C.check.secrets || []).length ? ". A secret was found in tracked files" : "") +
+      ((C.check.packages || []).length ? ". A package doesn't exist" : "") +
+      ((C.check.not_allowed || []).length ? ". A library not allowed in Session 2" : "") +
+      ((C.check.accepted || []).length ? ". The app accepted bad input" : "") +
+      ((C.check.unlabelled || []).length ? ". A sample fact had no sample label next to it" : "") + ".") : "not run yet"),
+    labelled("Later list", count(later.length, "item", "items", "nothing on it yet")),
+    el("p", { class: "big", style: "margin-top:10px", text: "Bring your page (build.html) and your product folder to Session 3." })
+  ]));
+
+  wrap.appendChild(el("footer", {}, [
+    el("p", { text: "This page is rebuilt every time you run a step, so changes made to it by hand are lost." }),
+    el("p", { text: "Leverage by BCE \u00b7 Designed and built by Nayan Kanaparthi \u00b7 Berkley Center for Entrepreneurship, NYU Stern \u00b7 Build kit " + (C.kit_version || D.kit_version || "") })
+  ]));
+  document.title = "Build: " + title;
+})();
+</script>
+</body>
+</html>

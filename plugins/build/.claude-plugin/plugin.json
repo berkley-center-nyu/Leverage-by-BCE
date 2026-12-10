@@ -1,0 +1,8 @@
+{
+  "name": "build",
+  "version": "0.5.0",
+  "description": "Build, the beginner track: from a student's Discover findings, or 5 short questions if they skip Discover, to one working feature they can show people. It checks the folder first, asks what they're building (an app, a website, an agent or a physical product) and shows a first look early. Then one problem, options side by side, an MVBP with a real ask, a brief, steps, setup, the build and a fresh check. Session 2 of AI Build Lab for Founders, Berkley Center for Entrepreneurship (Leverage by BCE).",
+  "author": {
+    "name": "Nayan Kanaparthi, Berkley Center for Entrepreneurship, NYU Stern"
+  }
+}

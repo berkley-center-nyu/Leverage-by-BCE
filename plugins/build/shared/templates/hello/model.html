@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Build hello screen. Build's page script wrote this file for the eyes check; /build-make builds the product from here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build-id" content="{{build_id}}">
+<title>Hello</title>
+<style>
+  body { margin: 0; padding: 48px 24px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #fafaf7; }
+  main { max-width: 40rem; margin: 0 auto; }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 12px; }
+  p { line-height: 1.5; margin: 0 0 16px; }
+  canvas { display: block; width: 100%; max-width: 320px; height: 240px; background: #eef0ea; border-radius: 12px; }
+</style>
+<script type="importmap">{ "imports": { "three": "{{three_url}}" } }</script>
+</head>
+<body>
+<main>
+<h1 id="hello">Loading the hello screen</h1>
+<p id="note">If this line stays, the page isn't running on {{seen_at}}: start it with the command Build gave you. Opened as a file, this page never loads.</p>
+<p id="model-note">The 3D model loads here from the 3D library. If it stays empty, the library didn't load (check the internet): the heading above still counts.</p>
+<canvas id="model" aria-label="A simple 3D model: a box you can turn by dragging"></canvas>
+</main>
+<script>
+/* The heading, in a plain script of its own: it shows even when the 3D library can't load. */
+(function () {
+  if (location.protocol === "file:") return;
+  var code = {{codes}};
+  var shift = (location.protocol.length * 31 + (Number(location.port) || 0)) % 89 + 7;
+  var heading = "";
+  for (var i = 0; i < code.length; i++) heading += String.fromCharCode(code[i] - shift - (i % 7));
+  document.getElementById("hello").textContent = heading;
+  document.getElementById("note").textContent = "{{done_note}}";
+})();
+</script>
+<script type="module">
+import * as THREE from "three";
+if (location.protocol !== "file:") {
+  document.getElementById("model-note").textContent = "A box from the 3D library. Drag it to turn it.";
+  const canvas = document.getElementById("model");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xeef0ea);
+  const camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+  camera.position.set(0, 0, 4);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1, 0.6), new THREE.MeshStandardMaterial({ color: 0x5b7c99 }));
+  scene.add(box, new THREE.AmbientLight(0xffffff, 0.6));
+  const light = new THREE.DirectionalLight(0xffffff, 1.2);
+  light.position.set(2, 3, 4);
+  scene.add(light);
+  let dragging = false, lastX = 0;
+  canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+  window.addEventListener("pointerup", () => { dragging = false; });
+  window.addEventListener("pointermove", (e) => { if (dragging) { box.rotation.y += (e.clientX - lastX) * 0.01; lastX = e.clientX; } });
+  (function draw() { renderer.render(scene, camera); requestAnimationFrame(draw); })();
+}
+</script>
+</body>
+</html>

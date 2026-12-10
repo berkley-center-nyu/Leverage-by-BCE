@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Discovery</title>
+<style>
+:root {
+  --paper: #faf9f7; --card: #ffffff; --ink: #1c1b1f; --soft: #5b5966; --line: #e4e1ea;
+  --violet: #57068c; --accent: #57068c; --accent-soft: #f1e8f7; --on-violet: #ffffff;
+  --for: #1d5fa8; --for-soft: #e6eff9; --against: #b3541e; --against-soft: #fbeee4;
+  --note: #f4f2ee; --ok: #1f7a4d; --ok-soft: #e2f3e9; --wait: #8a5a00; --wait-soft: #fbf0d9;
+  --zone: #f7eefc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151418; --card: #1e1d23; --ink: #eceaf1; --soft: #a7a4b3; --line: #33313b;
+    --violet: #57068c; --accent: #c9a2e8; --accent-soft: #2c2236; --on-violet: #ffffff;
+    --for: #8db8ea; --for-soft: #1c2a3b; --against: #eaa77c; --against-soft: #3a261a;
+    --note: #25232b; --ok: #7fd1a5; --ok-soft: #173326; --wait: #f0c56b; --wait-soft: #3a2f16;
+    --zone: #251c2e;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-wrap: anywhere; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+header.top { background: var(--violet); color: var(--on-violet); padding: 26px 0 22px; }
+header.top .eyebrow { color: #e9d7f7; }
+header.top h1 { color: #fff; }
+header.top .meta { color: #e9d7f7; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+h1 { font-size: 26px; line-height: 1.25; margin: 6px 0 8px; }
+h2 { font-size: 21px; margin: 0 0 4px; }
+h3 { font-size: 16px; margin: 22px 0 8px; }
+h4 { font-size: 14px; margin: 14px 0 6px; }
+.meta { font-size: 14px; margin: 0; }
+.progress { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.progress li { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.progress .num { font-size: 11px; opacity: .8; letter-spacing: .06em; text-transform: uppercase; display: block; }
+.progress .name { font-weight: 700; font-size: 14px; display: block; }
+.progress .state { font-size: 12px; display: block; margin-top: 2px; }
+.progress li.done { background: #fff; color: var(--violet); border-color: #fff; }
+.progress li.waiting { background: #ffe9a8; color: #3d2a00; border-color: #ffe9a8; }
+.progress li.running { background: #e9d7f7; color: #2d0549; border-color: #e9d7f7; }
+.progress li.skipped { opacity: .65; }
+@media (max-width: 720px) { .progress { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 420px) { .progress { grid-template-columns: repeat(2, 1fr); } }
+nav.jump { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav.jump .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; scrollbar-width: thin; }
+nav.jump a { white-space: nowrap; font-size: 13px; text-decoration: none; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+nav.jump a:hover { border-color: var(--accent); }
+main { padding: 8px 0 56px; }
+section.part { padding: 30px 0 6px; border-bottom: 1px solid var(--line); scroll-margin-top: 52px; }
+section.part:last-of-type { border-bottom: 0; }
+.lead { color: var(--soft); font-size: 14px; margin: 0 0 14px; }
+.notice { background: var(--note); border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 6px; font-size: 15px; margin: 18px 0 0; }
+.waiting { background: var(--wait-soft); color: var(--ink); border-left: 4px solid var(--wait); padding: 10px 14px; border-radius: 6px; font-size: 15px; margin: 0 0 14px; }
+.waiting strong { color: var(--wait); }
+.notrun { background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 16px 18px; color: var(--soft); }
+.notrun p { margin: 0; }
+.notrun p + p { margin-top: 4px; }
+code { font: 600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--accent-soft); color: var(--accent);
+  padding: 1px 6px; border-radius: 6px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+button { font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--violet); color: #fff; border-color: var(--violet); }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 10px 0; }
+.panel > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+.big { font-size: 18px; font-weight: 650; margin: 0; }
+.small { font-size: 13px; color: var(--soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.chip { display: inline-block; font-size: 12px; font-weight: 650; padding: 3px 9px; border-radius: 999px; background: var(--note); color: var(--soft); border: 1px solid var(--line); }
+.chip.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.chip.risk { background: var(--violet); color: #fff; border-color: transparent; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.chip.wait { background: var(--wait-soft); color: var(--wait); border-color: transparent; }
+.chip.no { background: var(--against-soft); color: var(--against); border-color: transparent; }
+.chip.guess { background: var(--card); color: var(--wait); border: 1px dashed var(--wait); }
+.sources { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.sources li { margin: 3px 0; }
+.sources .from { color: var(--soft); font-size: 13px; }
+.aid { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+.about { font-size: 13px; color: var(--soft); margin: 4px 0 0; }
+.about b { color: var(--ink); font-weight: 650; }
+ul.clean { margin: 0; padding-left: 20px; } ul.clean li { margin-bottom: 6px; }
+ol.clean { margin: 0; padding-left: 22px; } ol.clean li { margin-bottom: 8px; }
+.quote-box { font-size: 17px; margin: 0; padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 6px; }
+
+/* Assumption map */
+.map { display: grid; grid-template-columns: 140px repeat(3, 1fr); gap: 6px; margin: 10px 0 4px; }
+.map .head { font-size: 12px; font-weight: 700; color: var(--soft); padding: 4px 6px; align-self: end; }
+.map .rowhead { font-size: 12px; font-weight: 700; color: var(--soft); padding: 8px 6px; }
+.map .cell { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px; min-height: 64px; font-size: 13px; min-width: 0; }
+.map .cell.zone { background: var(--zone); border: 2px solid var(--accent); }
+.map .cell ul { margin: 0; padding-left: 16px; }
+.map .cell li { margin-bottom: 4px; }
+.map .cell .cell-label { display: none; }
+.map-key { font-size: 13px; color: var(--soft); margin: 4px 0 0; }
+@media (max-width: 640px) {
+  .map { grid-template-columns: 1fr; }
+  .map .head, .map .rowhead { display: none; }
+  .map .cell { min-height: 0; }
+  .map .cell.empty { display: none; }
+  .map .cell .cell-label { display: block; font-weight: 700; font-size: 12px; color: var(--soft); margin-bottom: 4px; }
+}
+.acard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+.acard.risky { border-left: 5px solid var(--accent); }
+.acard .statement { font-size: 17px; font-weight: 650; margin: 2px 0 6px; }
+.tests { font-size: 14px; margin: 6px 0 0; }
+.tests div { margin: 2px 0; }
+
+/* Evidence cards (from the evidence check v6) */
+details.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 14px 0; overflow: hidden; }
+details.card > summary { list-style: none; cursor: pointer; padding: 16px 18px; }
+details.card > summary::-webkit-details-marker { display: none; }
+.card-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.statement { font-size: 18px; font-weight: 650; margin: 4px 0 10px; }
+.pill { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.basis { color: var(--soft); font-size: 14px; margin: 8px 0 0; }
+.bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.bar span { display: block; height: 100%; }
+.bar .f { background: var(--for); } .bar .a { background: var(--against); }
+.tally { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-top: 5px; }
+.tally .f { color: var(--for); font-weight: 650; } .tally .a { color: var(--against); font-weight: 650; text-align: right; }
+.hint { color: var(--soft); font-size: 13px; margin-top: 8px; }
+details.card[open] .hint { display: none; }
+.body { padding: 2px 18px 18px; border-top: 1px solid var(--line); }
+.explain { font-size: 15px; margin: 14px 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+.col h4 { font-size: 14px; margin: 0 0 8px; }
+.col.f h4 { color: var(--for); } .col.a h4 { color: var(--against); }
+.item { border-radius: 10px; padding: 12px 12px 10px; margin-bottom: 10px; font-size: 15px; }
+.col.f .item { background: var(--for-soft); } .col.a .item { background: var(--against-soft); }
+.item.plain { background: var(--note); }
+.quote { margin: 0 0 8px; }
+.who { color: var(--soft); font-size: 13px; margin: 0 0 4px; }
+.did { font-size: 13px; margin: 0 0 6px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; margin-right: 6px; color: var(--soft); background: var(--card); }
+.open { font-size: 13px; margin: 0; }
+.empty { color: var(--soft); font-size: 14px; font-style: italic; margin: 0 0 10px; }
+.sub { margin-top: 16px; }
+.sub h4 { font-size: 14px; margin: 0 0 8px; }
+details.more { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+details.more > summary { cursor: pointer; font-size: 14px; font-weight: 650; color: var(--soft); }
+.reason { font-size: 13px; font-weight: 650; margin: 0 0 6px; }
+
+/* Problems */
+.pcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+.pcard.picked { border: 2px solid var(--accent); }
+.pcard details { margin-top: 8px; }
+.pcard details > summary { cursor: pointer; font-size: 14px; font-weight: 650; color: var(--accent); }
+
+/* Stress test */
+.critic { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+.critic .role { font-weight: 750; margin: 0; }
+.point { border-top: 1px solid var(--line); padding: 10px 0 2px; margin-top: 10px; }
+.point p { margin: 0 0 4px; }
+.qa { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; margin: 10px 0; }
+.qa .q { font-weight: 650; margin: 0 0 4px; }
+.qa .a { margin: 0; }
+.change { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 10px 0; }
+.change:first-child { border-top: 0; }
+.change .what { flex: 1 1 320px; min-width: 0; }
+.change .what p { margin: 0 0 4px; }
+
+/* Interview plan */
+.guide-sec { margin: 14px 0 0; }
+.guide-sec h4 { color: var(--accent); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; margin: 0 0 6px; }
+.gq { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 8px; }
+.gq .qt { margin: 0; font-weight: 600; }
+.gq ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--soft); }
+table.marks { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.marks th, table.marks td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.marks th { font-size: 12px; color: var(--soft); text-transform: uppercase; letter-spacing: .05em; }
+@media (max-width: 560px) {
+  table.marks thead { display: none; }
+  table.marks tr { display: block; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  table.marks td { display: block; border: 0; padding: 2px 0; }
+}
+.rewrite { border-top: 1px solid var(--line); padding: 10px 0; }
+.rewrite:first-child { border-top: 0; }
+.rewrite p { margin: 0 0 4px; }
+.rewrite .old { text-decoration: line-through; color: var(--soft); }
+.outreach { white-space: pre-wrap; background: var(--note); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 15px; }
+.sheet { background: #fff; color: #111; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 10px 0; }
+.sheet h4 { margin: 14px 0 6px; color: #111; }
+.sheet .line { border-bottom: 1px solid #999; height: 26px; }
+.sheet .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.sheet .field { border: 1px solid #bbb; border-radius: 8px; padding: 8px 10px; min-height: 110px; break-inside: avoid; }
+.sheet .field.wide { grid-column: 1 / -1; }
+.sheet .field b { font-size: 13px; }
+.sheet .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 560px) { .sheet .slots, .sheet .fields { grid-template-columns: 1fr; } }
+.sheet ol { padding-left: 20px; margin: 0; font-size: 14px; }
+.sheet .small { color: #444; }
+
+/* What people said */
+.tally-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 10px 0; }
+.tally-row:first-child { border-top: 0; }
+.tally-row .what { flex: 1 1 300px; min-width: 0; }
+.tally-row .what p { margin: 0 0 2px; }
+.meter { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
+.meter .count { font-size: 20px; font-weight: 750; }
+.fact { border-top: 1px solid var(--line); padding: 8px 0; }
+.fact:first-child { border-top: 0; }
+.fact p { margin: 0 0 4px; }
+footer { color: var(--soft); font-size: 13px; margin-top: 40px; }
+
+@media print {
+  body { background: #fff; color: #000; }
+  nav.jump, .toolbar, .hint, .noprint, button { display: none !important; }
+  header.top { background: #fff; color: #000; padding: 0; }
+  header.top h1, header.top .meta, header.top .eyebrow { color: #000; }
+  .progress li { border-color: #999; background: #fff; color: #000; }
+  details.card, .panel, .acard, .pcard, .critic { break-inside: avoid; border-color: #bbb; }
+  a { color: #000; }
+  body.print-notes > *:not(#print-root) { display: none !important; }
+  #print-root .sheet { border: 0; padding: 0; margin: 0; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="discovery-data" type="application/json">{"data": {"kit_version": "2.3.0", "created": "2026-11-30", "updated": "2026-11-30", "entry": "idea", "mode": "path", "steps": {"find_problems": "skipped", "frame": "done", "evidence": "done", "stress_test": "done", "interview_plan": "done", "interview_sort": "done"}, "waiting_on_student": "", "area": {"text": "", "people": ""}, "problems": [], "idea": {"sentence": "A one-person countertop cold-brew maker that brews overnight in a sealed 1-litre jar with a built-in filter, maybe priced $59 to $79.", "who": "Students in dorms or small apartments who drink iced coffee, like the student and their roommates", "problem": "Spending about $30 a week on iced coffee, because making cold brew at home takes almost a day and straining it makes a mess", "today": "Buying iced coffee at $5 to $6 a cup; making cold brew in a mason jar was tried twice and given up", "who_pays": "The person who drinks it, at maybe $59 to $79", "why_believe": "At the coffee shop where I worked, more than half our morning line ordered iced coffee at $5 to $6 a cup. My roommates and I each spend about $30 a week on it. I tried making cold brew in a mason jar twice and gave up: it takes almost a day, you have to plan ahead, and straining it makes a mess.", "from_problem": "", "sources": {"who": "student", "problem": "student", "today": "student", "who_pays": "student"}}, "fill_in_sentence": "A student in a dorm or small apartment struggles with spending about $30 a week on iced coffee when [guess: they want one most mornings], handles it today by buying it at $5 to $6 a cup or trying cold brew in a mason jar that takes almost a day and is messy to strain, and would pay maybe $59 to $79 for a better option", "solution_words": ["countertop cold-brew maker for one person", "sealed 1-litre jar with a built-in filter", "fits on a dorm desk or a small counter"], "who_counts": "College students and other iced coffee drinkers with small kitchens.", "assumptions": [{"id": "A1", "statement": "College students buy iced coffee from coffee shops every week.", "kind": "today", "searchable": true, "importance": "high", "evidence_now": "weak", "riskiest": true, "if_true": "Students describe buying iced coffee at coffee shops each week, or a survey counts how many do.", "if_false": "Students say they don't buy iced coffee from coffee shops each week.", "needs_number": false, "nearest_searchable": "", "source": "student", "confirmed_by_student": true}, {"id": "A2", "statement": "Students use cold-brew makers at home today.", "kind": "today", "searchable": true, "importance": "high", "evidence_now": "none", "riskiest": false, "if_true": "Students describe using a cold-brew maker in their dorm room or apartment.", "if_false": "Students say they don't use cold-brew makers at home.", "needs_number": false, "nearest_searchable": "", "source": "student", "confirmed_by_student": true}, {"id": "A3", "statement": "People who make cold brew at home find straining it messy.", "kind": "problem", "searchable": true, "importance": "high", "evidence_now": "weak", "riskiest": false, "if_true": "Home cold-brew makers describe spills, loose grounds or mess when they strain a batch.", "if_false": "Home cold-brew makers say straining a batch is clean and easy.", "needs_number": false, "nearest_searchable": "", "source": "student", "confirmed_by_student": true}, {"id": "A4", "statement": "Students pay for cold-brew makers today.", "kind": "today", "searchable": true, "importance": "high", "evidence_now": "none", "riskiest": true, "if_true": "Students describe buying a cold-brew maker for themselves.", "if_false": "Students say they haven't paid for a cold-brew maker.", "needs_number": false, "nearest_searchable": "", "source": "student", "confirmed_by_student": true}, {"id": "A5", "statement": "People who make cold brew at home find they must plan a day ahead.", "kind": "problem", "searchable": true, "importance": "medium", "evidence_now": "weak", "riskiest": false, "if_true": "Home cold-brew makers describe starting a batch a day before they want to drink it.", "if_false": "Home cold-brew makers say they don't need to plan ahead for cold brew.", "needs_number": false, "nearest_searchable": "", "source": "student", "confirmed_by_student": true}, {"id": "A6", "statement": "Many morning coffee shop customers order iced coffee.", "kind": "people", "searchable": true, "importance": "medium", "evidence_now": "strong", "riskiest": false, "if_true": "A count showing iced drinks make up a large share of morning coffee shop orders.", "if_false": "A count showing iced drinks make up a small share of morning coffee shop orders.", "needs_number": true, "nearest_searchable": "", "source": "student", "confirmed_by_student": true}, {"id": "A7", "statement": "Students would use a countertop cold-brew maker instead of buying iced coffee at least 3 mornings a week.", "kind": "future", "searchable": false, "importance": "high", "evidence_now": "none", "riskiest": false, "if_true": "", "if_false": "", "needs_number": false, "nearest_searchable": "A2", "source": "student", "confirmed_by_student": true}, {"id": "A8", "statement": "Students would pay $59 to $79 for a one-person cold-brew maker.", "kind": "future", "searchable": false, "importance": "high", "evidence_now": "none", "riskiest": false, "if_true": "", "if_false": "", "needs_number": false, "nearest_searchable": "A4", "source": "student", "confirmed_by_student": true}, {"id": "A9", "statement": "Students spend about $30 a week each on iced coffee.", "kind": "today", "searchable": false, "importance": "medium", "evidence_now": "weak", "riskiest": false, "if_true": "", "if_false": "", "needs_number": false, "nearest_searchable": "A1", "source": "student", "confirmed_by_student": true}, {"id": "A10", "statement": "Students have made coffee at home in the last 3 months.", "kind": "problem", "searchable": false, "importance": "high", "evidence_now": "weak", "riskiest": false, "if_true": "", "if_false": "", "needs_number": false, "nearest_searchable": "", "source": "student", "confirmed_by_student": true}, {"id": "A11", "statement": "Students make iced coffee at home today.", "kind": "today", "searchable": true, "importance": "high", "evidence_now": "none", "riskiest": true, "if_true": "Students describe making iced coffee or cold brew in their dorm or apartment.", "if_false": "Students say they don't make iced coffee at home.", "needs_number": false, "nearest_searchable": "", "source": "ai guess", "confirmed_by_student": true}, {"id": "A12", "statement": "People who make cold brew at home stop doing it.", "kind": "today", "searchable": true, "importance": "medium", "evidence_now": "none", "riskiest": false, "if_true": "Home cold-brew makers describe giving up making cold brew at home.", "if_false": "Home cold-brew makers say they keep making cold brew at home.", "needs_number": false, "nearest_searchable": "", "source": "ai guess", "confirmed_by_student": true}, {"id": "A13", "statement": "Students who buy iced coffee have tried to spend less on it.", "kind": "today", "searchable": true, "importance": "medium", "evidence_now": "none", "riskiest": false, "if_true": "Students describe cutting back what they spend on iced coffee.", "if_false": "Students say they haven't tried to spend less on iced coffee.", "needs_number": false, "nearest_searchable": "", "source": "ai guess", "confirmed_by_student": true}, {"id": "A14", "statement": "Grad students in shared apartments with tiny kitchens buy iced coffee 4 or more mornings a week.", "kind": "today", "searchable": false, "importance": "medium", "evidence_now": "weak", "riskiest": false, "if_true": "", "if_false": "", "needs_number": false, "nearest_searchable": "A1", "source": "student", "confirmed_by_student": true}, {"id": "A15", "statement": "Students in shared apartments run out of fridge space for their food and drinks.", "kind": "problem", "searchable": true, "importance": "medium", "evidence_now": "weak", "riskiest": false, "if_true": "Students in shared apartments describe a full fridge with no room for their own things.", "if_false": "Students in shared apartments say they have enough fridge space.", "needs_number": false, "nearest_searchable": "", "source": "interviews", "confirmed_by_student": true}], "kill_criteria": "if fewer than 3 of the people I talk to have made coffee at home in the last 3 months, I'll drop it. Same if nobody I talk to will join a waitlist for it.", "evidence": {"run_on": ["A1", "A2", "A3", "A4", "A11"], "results": [{"assumption": "A1", "still_open": "Two students described buying iced coffee or cold brew out about weekly, both as past habits they cut back. No current count of students turned up.", "not_found": ["The only surveys found counted any coffee or a wider age group, not students buying iced coffee from coffee shops, in the pages read.", "No student said they don't buy iced coffee from coffee shops in the pages read; those who cut back still buy out sometimes."], "unread": {"for": 1, "against": 2}, "items": [{"side": "for", "result": "set aside", "reason": "indirect", "kind": "own words", "quote": "Every day, I would find myself walking into a Starbucks or a Dunkin Donuts to get my hands on a cup of coffee.", "who": "Soha Rahimi", "when": "no date shown", "where": "Spoon University (Her Campus Media)", "did": "bought coffee from Starbucks or Dunkin every day (past habit)", "note": "Doesn't say the coffee was iced. Byline shows a Montclair State student contributor. No date shown.", "link": "https://spoonuniversity.com/lifestyle/stopped-buying-coffee-everyday-and-already-saved", "voice": "rahimi", "found_in_check": false, "signal": "money spent"}, {"side": "against", "result": "set aside", "reason": "indirect", "kind": "own words", "quote": "When I figured this out, I stopped buying coffee every day and started making it at home.", "who": "Soha Rahimi", "when": "no date shown", "where": "Spoon University (Her Campus Media)", "did": "stopped buying coffee daily and started making it at home", "note": "Doesn't say the coffee was iced. She still buys a cup about every other week, so it isn't the plain opposite.", "link": "https://spoonuniversity.com/lifestyle/stopped-buying-coffee-everyday-and-already-saved", "voice": "rahimi", "found_in_check": false, "signal": "switched"}, {"side": "for", "result": "set aside", "reason": "indirect", "kind": "number", "quote": "35 percent said that they go every day.", "who": "Fitchburg State student newspaper writers (Mia Ferazzi, Kendra McDonald, Margaux Fortier, Leah Bianchi); informal survey of 75 Fitchburg State University students", "when": "February 29, 2012", "where": "The Point (Fitchburg State student paper)", "did": "", "note": "Counts trips for coffee, not iced coffee. Informal survey of 75 Fitchburg State students, from 2012.", "link": "https://fitchburgpoint.com/3312/entertainment/coffee-lovers-anonymous", "voice": "fitchburg", "found_in_check": false, "signal": "none"}, {"side": "for", "result": "set aside", "reason": "indirect", "kind": "number", "quote": "Interestingly enough, the next largest group, at 25 percent, only goes once a week.", "who": "Fitchburg State student newspaper writers; informal survey of 75 Fitchburg State University students", "when": "February 29, 2012", "where": "The Point (Fitchburg State student paper)", "did": "", "note": "Counts trips for coffee, not iced coffee. Informal survey of 75 Fitchburg State students, from 2012.", "link": "https://fitchburgpoint.com/3312/entertainment/coffee-lovers-anonymous", "voice": "fitchburg", "found_in_check": false, "signal": "none"}, {"side": "against", "result": "set aside", "reason": "indirect", "kind": "own words", "quote": "Now, I have only been getting coffee while I’m out occasionally, and drink cold brew the rest of the time.", "who": "Kristen Pizzo, Student Contributor, University of Central Florida", "when": "no date shown", "where": "Spoon University", "did": "stopped buying coffee out most days", "note": "She still gets coffee out occasionally, so it isn't the plain opposite. Doesn't say that coffee is iced. No date shown.", "link": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "voice": "pizzo", "found_in_check": false, "signal": "switched"}, {"side": "for", "result": "counts", "reason": "", "kind": "own words", "quote": "To avoid getting my iced coffee fix at Starbucks or Dunkin Donuts more than once a week, I began buying 12-packs of canned cold brew coffee for about $20.", "who": "Kristen Pizzo, UCF student contributor", "when": "no date shown", "where": "Spoon University", "did": "", "note": "A past habit she cut back. She later says she gets coffee out only occasionally. No date shown.", "link": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "voice": "pizzo", "found_in_check": true, "signal": "money spent"}, {"side": "against", "result": "set aside", "reason": "indirect", "kind": "number", "quote": "almost two-thirds of Gen Z-ers (63%) don’t drink coffee at all", "who": "YouGov (a polling company), YouGov Profiles data", "when": "October 8, 2021", "where": "YouGov", "did": "", "note": "A figure about all Gen Z adults, a wider group than college students. Doesn't mention iced coffee.", "link": "https://yougov.com/en-us/articles/38655-us-gen-z-hasnt-caught-caffeine-habit-and-where-do-", "voice": "yougov", "found_in_check": true, "signal": "none"}, {"side": "for", "result": "set aside", "reason": "indirect", "kind": "own words", "quote": "I’ve never found a travel mug that I like to drink out of, so when I’m on the go, I just end up buying it at a coffee shop.", "who": "Allie Fenwick, Queen's University '19", "when": "no date shown", "where": "Spoon University", "did": "buys coffee at a coffee shop when on the go", "note": "Doesn't say the coffee was iced. Byline shows a Queen's University student contributor. No date shown on the page.", "link": "https://spoonuniversity.com/lifestyle/x-reasons-why-buying-coffee-is-so-addictive", "voice": "fenwick", "found_in_check": false, "signal": "money spent"}, {"side": "for", "result": "set aside", "reason": "indirect", "kind": "number", "quote": "29.1% of participants said they usually get their coffee from Starbucks", "who": "Avé Josefowski (Spoon University National Writers Program). Her own convenience survey of 55 people aged 18 to 26, spread via friends and their college friends", "when": "no date shown", "where": "Spoon University", "did": "", "note": "Counts where people aged 18 to 26 usually get any coffee, not students buying iced coffee. A small survey shared among friends.", "link": "https://spoonuniversity.com/news/we-asked-55-gen-z-coffee-drinkers-about-their-coffee-preferences/", "voice": "josefowski", "found_in_check": false, "signal": "none"}, {"side": "for", "result": "counts", "reason": "", "kind": "own words", "quote": "The Takeya Deluxe Cold Brew Coffee Maker is only $34.29, essentially how much I would spend on coffee in a week when buying cold brews.", "who": "Zoe Cate, Student Contributor, Fordham University", "when": "no date shown", "where": "Spoon University (Fordham chapter)", "did": "bought cold brews out, about $34 a week (past habit)", "note": "A past habit: she bought cold brew at a coffee shop, about $5 each. She now buys out only occasionally. No date shown.", "link": "https://spoonuniversity.com/school/fordham/the-at-home-coffee-maker-that-saved-my-bank-account/", "voice": "cate", "found_in_check": false, "signal": "money spent"}]}, {"assumption": "A2", "still_open": "Only one student's own account of using a cold brewer turned up, and nobody said they don't use one.", "not_found": ["No student saying they don't use a cold-brew maker at home turned up in the pages read.", "No count of students using cold-brew makers turned up in the pages read."], "unread": {"for": 0, "against": 0, "unclear": 1}, "items": [{"side": "for", "result": "counts", "reason": "", "kind": "own words", "quote": "I finally broke down and bought a $20 cold brewer, a bottle of hazelnut syrup, and soy creamer.", "who": "Kristen Pizzo, Student Contributor, University of Central Florida", "when": "no date shown", "where": "Spoon University", "did": "bought a $20 cold brewer and uses it", "note": "No date shown; her byline says UCF '20, so the piece may be several years old. Spoon University's footer says it may earn from some links; none appear in this piece.", "link": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "voice": "Kristen Pizzo", "found_in_check": false, "signal": "money spent"}, {"side": "for", "result": "counts", "reason": "", "kind": "own words", "quote": "Now, I have only been getting coffee while I’m out occasionally, and drink cold brew the rest of the time.", "who": "Kristen Pizzo, Student Contributor, University of Central Florida", "when": "no date shown", "where": "Spoon University", "did": "makes cold brew at home instead of buying most of the time", "note": "No date shown; may be several years old. She makes it in the $20 cold brewer she describes buying.", "link": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "voice": "Kristen Pizzo", "found_in_check": false, "signal": "switched"}, {"side": "context", "result": "set aside", "reason": "indirect", "kind": "number", "quote": "29.2 percent of students surveyed said they make their own coffee", "who": "The State News (Mariam Hanna); article does not say who ran the survey", "when": "October 18, 2021", "where": "The State News, Michigan State University", "did": "", "note": "Counts students making any coffee, not cold-brew makers. The article doesn't say who ran the survey. Dated October 2021, just over five years ago.", "link": "https://statenews.com/article/2021/10/do-college-students-have-a-coffee-problem", "voice": "State News survey", "found_in_check": false, "signal": "none"}]}, {"assumption": "A3", "still_open": "No current first-hand account turned up of straining home cold brew, messy or clean, in the pages read.", "not_found": ["No current account of a home brewer finding straining messy turned up in the pages read; the ones found were over five years old.", "No current account of a home brewer finding straining clean and easy turned up in the pages read.", "No count of home cold-brew makers finding straining messy turned up in the pages read."], "unread": {"for": 5, "against": 0, "unclear": 1}, "items": [{"side": "for", "result": "set aside", "reason": "indirect", "kind": "own words", "quote": "the brewer does leak a little every time you brew", "who": "miketex90 (3 stars)", "when": "posted 3 years ago", "where": "Best Buy reviews, OXO Brew Compact Cold Brew Coffee Maker", "did": "uses an OXO cold brew maker", "note": "The leak is during brewing; the review doesn't say straining is messy. Paginated review listing, not the review's own page.", "link": "https://www.bestbuy.com/site/reviews/oxo-brew-compact-cold-brew-coffee-maker-black/6510348", "voice": "miketex90", "found_in_check": false, "signal": "complaint"}, {"side": "against", "result": "set aside", "reason": "indirect", "kind": "own words", "quote": "Easy to clean.", "who": "GeneS (5 stars)", "when": "posted 3 years ago", "where": "Best Buy reviews, OXO Brew Compact Cold Brew Coffee Maker", "did": "", "note": "Easy to clean the device; doesn't say straining a batch is clean. Paginated review listing, not the review's own page.", "link": "https://www.bestbuy.com/site/reviews/oxo-brew-compact-cold-brew-coffee-maker-black/6510348", "voice": "GeneS", "found_in_check": false, "signal": "none"}, {"side": "for", "result": "set aside", "reason": "old", "kind": "own words", "quote": "there will still be silt that makes it through the filter and will sit at the bottom of the container.", "who": "darkwonders (Best Buy reviewer)", "when": "Posted 10 years ago", "where": "Best Buy reviews, Takeya 4-cup cold brew maker", "did": "uses a Takeya cold brew maker", "note": "Posted 10 years ago. Silt passes the built-in filter. Review listing, not the review's own page.", "link": "https://www.bestbuy.com/site/reviews/takeya-4-cup-cold-brew-coffee-maker-black-clear/7783011", "voice": "darkwonders", "found_in_check": false, "signal": "complaint"}, {"side": "for", "result": "set aside", "reason": "old", "kind": "own words", "quote": "Just be sure to remove the filter for a second at least before you pour it so you don't get coffee grounds in your cup", "who": "uekosweets (Best Buy reviewer)", "when": "Posted 9 years ago", "where": "Best Buy reviews, Takeya 4-cup cold brew maker", "did": "uses a Takeya cold brew maker; removes filter before pouring", "note": "Posted 9 years ago. Review listing, not the review's own page.", "link": "https://www.bestbuy.com/site/reviews/takeya-4-cup-cold-brew-coffee-maker-black-clear/7783011", "voice": "uekosweets", "found_in_check": false, "signal": "workaround"}, {"side": "against", "result": "set aside", "reason": "old", "kind": "own words", "quote": "This coffee maker has three pieces, is simple to use and very easy to clean.", "who": "BudM (Best Buy reviewer)", "when": "Posted 8 years ago", "where": "Best Buy reviews, Takeya 4-cup cold brew maker", "did": "uses a Takeya cold brew maker", "note": "Posted 8 years ago. About cleaning the maker, not straining a batch. Review listing, not the review's own page.", "link": "https://www.bestbuy.com/site/reviews/takeya-4-cup-cold-brew-coffee-maker-black-clear/7783011", "voice": "BudM", "found_in_check": false, "signal": "none"}, {"side": "for", "result": "set aside", "reason": "old", "kind": "own words", "quote": "Works well however filter system still allows grounds to escape.", "who": "aces (Best Buy reviewer)", "when": "Posted 10 years ago", "where": "Best Buy reviews page 4, Takeya 4-cup cold brew maker", "did": "uses a Takeya cold brew maker", "note": "Posted 10 years ago. Paginated review listing, not the review's own page.", "link": "https://www.bestbuy.com/site/reviews/takeya-4-cup-cold-brew-coffee-maker-black-clear/7783011?page=4", "voice": "aces", "found_in_check": false, "signal": "complaint"}, {"side": "for", "result": "set aside", "reason": "old", "kind": "own words", "quote": "The real reason I stopped using it is the hassle of trying to clean it out after you were done.", "who": "frenchiecooks (Best Buy reviewer)", "when": "Posted 7 years ago", "where": "Best Buy reviews page 4, Takeya 4-cup cold brew maker", "did": "stopped using the cold brew maker", "note": "Posted 7 years ago. About cleaning out the maker, not straining. Paginated review listing.", "link": "https://www.bestbuy.com/site/reviews/takeya-4-cup-cold-brew-coffee-maker-black-clear/7783011?page=4", "voice": "frenchiecooks", "found_in_check": false, "signal": "switched"}]}, {"assumption": "A4", "still_open": "Only one student's own account of buying a cold-brew maker turned up, and nobody said they haven't paid for one.", "not_found": ["No student saying they haven't paid for a cold-brew maker turned up in the pages read.", "No count of students paying for cold-brew makers turned up in the pages read."], "unread": {"for": 1, "against": 0, "unclear": 1}, "items": [{"side": "for", "result": "counts", "reason": "", "kind": "own words", "quote": "I purchased the one with the best reviews, bought some coffee beans, and hoped that I could recreate my favorite coffee at home.", "who": "Zoe Cate, Student Contributor, Fordham University", "when": "no date shown", "where": "Spoon University (Fordham chapter)", "did": "bought a cold brew maker", "note": "No date shown; her bio says Fordham class of 2024. Spoon's footer says it may be paid for some links; none shown here.", "link": "https://spoonuniversity.com/school/fordham/the-at-home-coffee-maker-that-saved-my-bank-account/", "voice": "cate", "found_in_check": false, "signal": "money spent"}, {"side": "for", "result": "counts", "reason": "", "kind": "own words", "quote": "The Takeya Deluxe Cold Brew Coffee Maker is only $34.29, essentially how much I would spend on coffee in a week when buying cold brews.", "who": "Zoe Cate, Student Contributor, Fordham University", "when": "no date shown", "where": "Spoon University (Fordham chapter)", "did": "bought a Takeya cold brew maker; previously bought cold brews", "note": "Same student as the other Fordham quote; the page shows she bought this maker. A personal account naming her tool, not a product review.", "link": "https://spoonuniversity.com/school/fordham/the-at-home-coffee-maker-that-saved-my-bank-account/", "voice": "cate", "found_in_check": false, "signal": "money spent"}, {"side": "context", "result": "set aside", "reason": "indirect", "kind": "number", "quote": "Cold brew maker – 5%.", "who": "Drive Research (market research company), survey of 1,000 U.S. adults who consumed coffee in the past 12 months", "when": "Published July 23, 2026", "where": "Drive Research blog", "did": "", "note": "Counts the home method used most by all adult coffee drinkers, a wider group than students. Doesn't show paying for a maker.", "link": "https://www.driveresearch.com/market-research-company-blog/coffee-survey/", "voice": "driveresearch", "found_in_check": false, "signal": "none"}]}, {"assumption": "A11", "still_open": "No student's own account of making iced coffee at home, or of not making it, turned up in the pages read.", "not_found": ["No student describing making iced coffee or cold brew at home turned up in the pages read.", "No student saying they don't make iced coffee at home turned up in the pages read.", "No count of students making iced coffee at home turned up in the pages read; one Syracuse count covered any coffee."], "unread": {"for": 3, "against": 0}, "items": [{"side": "against", "result": "set aside", "reason": "indirect", "kind": "own words", "quote": "I can vouch that even though I have a coffee maker and a Nespresso machine, I still buy coffee more often than I make it.", "who": "Allie Fenwick, Queen's University '19", "when": "no date shown", "where": "Spoon University", "did": "buys coffee more often than she makes it at home", "note": "Doesn't say the coffee is iced. She still makes coffee at home sometimes, so it isn't the plain opposite. Byline shows a Queen's University student contributor.", "link": "https://spoonuniversity.com/lifestyle/x-reasons-why-buying-coffee-is-so-addictive", "voice": "fenwick", "found_in_check": false, "signal": "money spent"}, {"side": "against", "result": "set aside", "reason": "indirect", "kind": "number", "quote": "Smaller percentages went to Dunkin' (3.6%), those who make their own coffee (9.1%), and different chains (9.1%).", "who": "Avé Josefowski (Spoon University National Writers Program). Her own convenience survey of 55 people aged 18 to 26, spread via friends and their college friends", "when": "no date shown", "where": "Spoon University", "did": "", "note": "Counts where people aged 18 to 26 usually get any coffee, not iced coffee. Not all were students. Small informal survey of 55.", "link": "https://spoonuniversity.com/news/we-asked-55-gen-z-coffee-drinkers-about-their-coffee-preferences/", "voice": "josefowski", "found_in_check": false, "signal": "none"}, {"side": "context", "result": "set aside", "reason": "indirect", "kind": "number", "quote": "Cold brew maker – 5%.", "who": "Drive Research (market research company), survey of 1,000 U.S. adults who consumed coffee in the past 12 months", "when": "Published July 23, 2026", "where": "Drive Research blog", "did": "", "note": "A figure about all U.S. adult coffee drinkers, a wider group than students. Drive Research (a market research company) sells no coffee products.", "link": "https://www.driveresearch.com/market-research-company-blog/coffee-survey/", "voice": "driveresearch", "found_in_check": false, "signal": "none"}]}], "products": [{"name": "Buying coffee at Starbucks or Dunkin daily", "link": "https://spoonuniversity.com/lifestyle/stopped-buying-coffee-everyday-and-already-saved", "fact": "A student writer on this page describes walking into a Starbucks or Dunkin Donuts every day for coffee.", "kind": "workaround"}], "language": ["my iced coffee fix", "bought a $20 cold brewer", "drink cold brew the rest of the time", "my iced coffee fix at Starbucks or Dunkin Donuts", "spend on coffee in a week when buying cold brews"], "unread_pages": {"count": 18, "wouldnt_open": [{"site": "reddit.com", "link": "https://www.reddit.com/r/coldbrew/comments/1l7yklg/cheap_and_easy_setup/"}, {"site": "home-barista.com", "link": "https://www.home-barista.com/brewing/favorite-cold-brew-technique-t53329.html"}, {"site": "wellandgood.com", "link": "https://www.wellandgood.com/?p=1054815"}]}, "checked": {"searches": 25, "pages_read": 38}, "suggested_checks": ["https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "https://spoonuniversity.com/school/fordham/the-at-home-coffee-maker-that-saved-my-bank-account/"], "checked_in_fresh_context": true}, "stress_test": {"critics": [{"role": "skeptic", "points": [{"text": "Only one counted item backs students buying iced coffee each week, and it describes a habit the writer cut back. A set-aside item, from the polling company YouGov, says almost two-thirds of Gen Z adults don't drink coffee at all. That figure covers a wider group than college students and doesn't mention iced coffee.", "hits": "A1", "grounded_in": "https://yougov.com/en-us/articles/38655-us-gen-z-hasnt-caught-caffeine-habit-and-where-do-", "would_settle": "Ask each person how many times last week they bought iced coffee at a shop, and where."}, {"text": "Students using cold-brew makers at home rests on one person, a single student writer. Her piece shows no date and may be several years old. The only count found was set aside because it covers making any coffee, not cold brew.", "hits": "A2", "grounded_in": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "would_settle": "Ask each person what they used the last time they made coffee at home, and when that was."}, {"text": "Every item on straining being messy was set aside. Most were seven to ten years old, and the newer ones talk about leaking while brewing or cleaning the maker, not straining. So this riskiest belief is still untested.", "hits": "A3", "grounded_in": "no evidence either way", "would_settle": "Ask people who made cold brew at home to walk through their last batch, step by step, including straining."}]}, {"role": "outsider", "points": [{"text": "A newcomer can't tell what counts as a \"cold-brew maker\". Your own try was a mason jar, while the one counted student says she \"bought a $20 cold brewer\". People you interview may not call a jar a maker at all.", "hits": "A2", "grounded_in": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "would_settle": "Ask each person what they used the last time they made cold coffee at home, and what they call it."}, {"text": "\"Messy\" can mean many things: spills, grounds in the cup, or a hard cleanup afterwards. Every item found on this was set aside, and they mostly talked about leaks and cleaning, not straining.", "hits": "A3", "grounded_in": "no evidence either way", "would_settle": "Ask people to walk through their last home batch, from straining to cleanup, and name the step that went wrong."}, {"text": "The money problem is iced coffee bought at shops, but the product makes cold brew. To a newcomer these may be different drinks. One counted student swapped her \"iced coffee fix\" for canned cold brew, but that is one person.", "hits": "A7", "grounded_in": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "would_settle": "Ask each person what they ordered the last three times they bought coffee, and whether it was iced coffee or cold brew."}]}, {"role": "first-principles", "points": [{"text": "The idea that straining is messy asks about a step your jar removes, so it may test the fix rather than the problem. The only counted home brewer bought a $20 cold brewer and kept drinking cold brew most days. The question underneath is why people stop making cold brew at home, if they do.", "hits": "A3", "grounded_in": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "would_settle": "Ask each person who stopped making coffee at home what happened the last time they gave it up."}, {"text": "Your problem is stated as money spent, about $30 a week, not as brewing hassle. One counted student cut shop trips by buying 12-packs of canned cold brew for about $20, with no brewing at all. The question underneath buying iced coffee each week is what people are trying to fix: cost, time, or taste.", "hits": "A1", "grounded_in": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "would_settle": "Ask each person what they did the last time they tried to spend less on iced coffee."}, {"text": "Asking whether students use cold-brew makers at home only fits if a device is the answer. The wider question is whether they make iced coffee at home by any means, and how. That is closer to your own drop rule about making coffee at home.", "hits": "A2", "grounded_in": "no evidence either way", "would_settle": "Ask each person how they made the last iced coffee they drank at home, step by step."}]}, {"role": "practical", "points": [{"text": "Testing whether straining is messy needs people who already make cold brew at home. The report shows just one student who does, a University of Central Florida writer on Spoon University. Finding several such people in your own circle within two weeks may be the hard part.", "hits": "A3", "grounded_in": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "would_settle": "Ask each person you can reach whether they have made cold brew at home, and when they last did."}, {"text": "Students buying iced coffee every week is a claim about how common a habit is. A handful of interviews cannot show that. They can show each person's own recent buying, like the one counted student who cut back to about once a week.", "hits": "A1", "grounded_in": "https://spoonuniversity.com/lifestyle/this-20-cold-brewer-changed-my-life", "would_settle": "Ask each student how many iced coffees they bought last week, and where."}, {"text": "Many morning customers ordering iced coffee needs a count of orders, which interviews with students cannot give. It has not been searched yet. Your own memory of one shop is a start, but it is not a count.", "hits": "A6", "grounded_in": "no evidence either way", "would_settle": "Ask a coffee shop manager you know for one week of morning orders split by iced and hot."}]}], "forcing": [{"question": "The page shows one student who bought a $20 cold brewer and now drinks cold brew most of the time. What is the strongest sign that someone already wants this, from what they did, not what they said?", "answer": "That student actually paid $20 for a cold brewer and now drinks cold brew most days instead of buying it out. That's doing, not saying. Me trying the mason jar twice counts a little too.", "pushed_once": false}, {"question": "The page shows how people handle this today. They buy iced coffee at Starbucks or Dunkin, buy 12-packs of canned cold brew, or buy a $20 cold brewer. What does the way people handle this today cost them?", "answer": "Buying out costs $5 to $6 a cup, so around $30 a week for me and my roommates. The cans and the $20 brewer are cheaper, but with the brewer you still have to plan a day ahead and strain it.", "pushed_once": false}, {"question": "The web findings talk about college students and other iced coffee drinkers with small kitchens. Who is the one person who needs this most? Their role, their situation, and what's at stake for them. A group like \"students\" isn't a person.", "answer": "A grad student like me in a shared Brooklyn apartment with a tiny kitchen, who buys an iced coffee 4 or more mornings a week. She's spending $20 to $30 a week on it and wants to spend less, but doesn't have time to plan cold brew a day ahead.", "pushed_once": false}], "changes": [{"id": "C1", "assumption": "new", "change": "Add a wider version of students using cold-brew makers: Students make iced coffee at home today. A search can check it. It hurts a lot if wrong, with no evidence yet.", "why": "First-principles and outsider critics: a jar or any home method may count, not only a device called a maker.", "decision": "accepted"}, {"id": "C2", "assumption": "new", "change": "Add, building on straining being messy: People who make cold brew at home stop doing it. A search can check it. It hurts some if wrong, with no evidence yet.", "why": "First-principles critic: the question underneath messy straining is why people stop making cold brew at home.", "decision": "accepted"}, {"id": "C3", "assumption": "new", "change": "Add, building on students buying iced coffee: Students who buy iced coffee have tried to spend less on it. A search can check it. It hurts some if wrong, with no evidence yet.", "why": "First-principles critic: your problem is stated as money spent, so ask what people are trying to fix.", "decision": "accepted"}, {"id": "C4", "assumption": "new", "change": "Add a narrower version of students buying iced coffee, for interviews only. Grad students in shared apartments with tiny kitchens buy iced coffee 4 or more mornings a week. It hurts some if wrong, with some evidence now.", "why": "From your answer to the third question. A page rarely shows the apartment and how often together.", "decision": "accepted"}]}, "interview_plan": {"talk_to": "Grad students and other students in shared apartments with small kitchens who buy iced coffee most weeks.", "reach": "My MBA section, about 60 classmates, on our WhatsApp group, in class and at the student lounge. About 10 old coworkers from the coffee chain I still text, and my roommates and their friends. I could also try people in line at coffee shops near Washington Square for 2 minutes.", "where": [{"place": "Your MBA section's WhatsApp group", "why": "You said about 60 classmates are in it.", "link": ""}, {"place": "Your class and the student lounge", "why": "You said you see your classmates there.", "link": ""}, {"place": "Text messages to former coworkers from the coffee chain", "why": "You said you still text about 10 of them.", "link": ""}, {"place": "Introductions through your roommates", "why": "You said you can reach your roommates and their friends.", "link": ""}, {"place": "Coffee shop lines near Washington Square", "why": "You said you could ask people there for 2 minutes.", "link": ""}], "big_questions": [{"text": "How many iced coffees did you buy at a coffee shop last week?", "tests": "A1"}, {"text": "When did you last make iced coffee at home, if ever?", "tests": "A11"}, {"text": "What coffee gear for home have you bought and then stopped using, if any?", "tests": "A12"}], "guide": [{"section": "warm-up", "questions": [{"text": "What does a normal weekday morning look like for you?", "tests": "", "probes": ["What happens right after you wake up?", "Where does coffee fit in, if it does?"]}]}, {"section": "last time", "questions": [{"text": "Walk me through the last time you bought an iced coffee, if ever.", "tests": "A1", "probes": ["What happened just before that?", "What did you do next?"]}, {"text": "When did you last make any coffee at home, if ever?", "tests": "A10", "probes": ["If yes: walk me through how you made it.", "If yes: what did you use?"]}]}, {"section": "how important", "questions": [{"text": "Tell me about the last time you made coffee at home, if ever.", "tests": "A11", "probes": ["If so: what happened the last time?", "If so: what do you like least about how you make it?"]}, {"text": "Walk me through the last cold coffee you made at home, step by step, if ever.", "tests": "A3", "probes": ["If so: which step took the most effort?", "If so: what happened after you finished it?"]}, {"text": "What made you stop making coffee at home, if you did?", "tests": "A12", "probes": ["Why was that?", "If so: what did you do instead?"]}]}, {"section": "how costly", "questions": [{"text": "How much did you spend on iced coffee last week, if anything?", "tests": "A9", "probes": ["If so: where did you buy them?"]}, {"text": "What have you done to spend less on coffee, if anything?", "tests": "A13", "probes": ["If so: how did that go?", "If so: why did you try that?"]}]}, {"section": "how they chose", "questions": [{"text": "What have you paid for to make coffee at home, if anything?", "tests": "A4", "probes": ["If so: what did you buy?", "If so: where did you buy it?"]}, {"text": "What did you use the last time you made cold coffee at home, if ever?", "tests": "A2", "probes": ["If so: what do you call it?", "If so: where did you get it?"]}]}, {"section": "wrap-up", "questions": [{"text": "Who else should I talk to about morning coffee?", "tests": "", "probes": ["Why them?", "What should I have asked you and didn't?"]}]}, {"section": "commitment", "questions": [{"text": "Can I follow up with you in a few weeks?", "tests": "", "probes": ["Could you introduce me to one friend who buys iced coffee most weeks?"]}]}], "money": [{"text": "What did you spend on coffee in the past month?", "tests": "A9"}, {"text": "What coffee purchase have you stopped paying for, if any?", "tests": "A13"}], "commitment_ask": "Can I follow up with you in a few weeks?", "pass_marks": [{"assumption": "A1", "measure": "Described buying iced coffee from a coffee shop every week", "out_of": 10, "mark": 5}, {"assumption": "A11", "measure": "Made iced coffee at home in the past 3 months", "out_of": 10, "mark": 3}, {"assumption": "A4", "measure": "Paid for a cold-brew maker for themselves", "out_of": 10, "mark": 2, "stands_in_for": ["A8"]}], "question_check": [{"original": "What do you like least about how you handle it now?", "problem": "leading", "rewrite": "If so: what do you like least about how you make it?"}, {"original": "Tell me about the last batch of cold brew you made, if ever.", "problem": "pitch", "rewrite": "Walk me through the last cold coffee you made at home, step by step, if ever."}, {"original": "What made you stop making cold brew at home, if you did?", "problem": "pitch", "rewrite": "What made you stop making coffee at home, if you did?"}, {"original": "What did you do instead?", "problem": "leading", "rewrite": "If so: what did you do instead?"}, {"original": "How many mornings was that?", "problem": "leading", "rewrite": "dropped"}, {"original": "Where did you buy them?", "problem": "leading", "rewrite": "If so: where did you buy them?"}, {"original": "Why did you try that?", "problem": "leading", "rewrite": "If so: why did you try that?"}, {"original": "Who else had a say?", "problem": "leading", "rewrite": "If so: what did you buy?"}, {"original": "Where did you first hear about it?", "problem": "leading", "rewrite": "If so: where did you buy it?"}, {"original": "Can I add you to my waitlist and send you an update when there is something to try?", "problem": "pitch", "rewrite": "Can I follow up with you in a few weeks?"}, {"original": "Who pays for the coffee you drink and the gear you make it with?", "problem": "leading", "rewrite": "dropped"}, {"original": "How much did you spend on iced coffee last week?", "problem": "leading", "rewrite": "How much did you spend on iced coffee last week, if anything?"}, {"original": "Tell me about the last time you made coffee at home.", "problem": "leading", "rewrite": "Tell me about the last time you made coffee at home, if ever."}], "outreach": [{"channel": "WhatsApp group post", "text": "Hi all, I'm an NYU MBA student looking into how people get their morning iced coffee. I'd value your advice and experience in a 15-minute chat. I'm not selling anything. I'm happy to share what I learn with anyone who helps. Reply here or message me if you're up for it."}, {"channel": "Text message", "text": "Hey, it's been a while! I'm an NYU student now, looking into how people handle their iced coffee fix. You've seen the morning rush up close, so I'd value your advice for 15 to 20 minutes. I'm not selling anything. I'll share what I learn with you."}], "notes_fields": ["pain", "workaround", "money", "goal", "obstacle", "people mentioned", "follow-up"], "approved_by_student": true}, "interviews": [{"id": "I1", "date": "2026-11-23", "who": "MBA student sharing an apartment with one roommate, tiny galley kitchen", "facts": [{"assumption": "A1", "side": "for", "kind": "did", "quote": "morning: alarm 7:15, snoozes twice, no breakfast at home, \"I eat at school or I don't eat\" coffee = on the walk to the train or near campus, never at home last iced coffee: THIS MORNING. iced oat latte, the place on Waverly, $6.75 + tip last week: counted on her phone (Apple Pay) - 4 iced lattes Mon-Thu, skipped Fri bc no class so ~$28-30 last week just on those, she was kind of embarrassed when she added it up past month: she guessed \"$80?\", then looked, closer to $115 incl. a couple of pastries home coffee: has a kettle and a jar of instant her mom packed in August last time she made iced coffee at home = end of July, instant + ice + milk, \"it tasted like sad water\", poured half out nothing since. hot instant maybe twice this month when sick", "tag": "money", "meets_measure": true}, {"assumption": "A14", "side": "for", "kind": "did", "quote": "morning: alarm 7:15, snoozes twice, no breakfast at home, \"I eat at school or I don't eat\" coffee = on the walk to the train or near campus, never at home last iced coffee: THIS MORNING. iced oat latte, the place on Waverly, $6.75 + tip last week: counted on her phone (Apple Pay) - 4 iced lattes Mon-Thu, skipped Fri bc no class so ~$28-30 last week just on those, she was kind of embarrassed when she added it up past month: she guessed \"$80?\", then looked, closer to $115 incl. a couple of pastries home coffee: has a kettle and a jar of instant her mom packed in August last time she made iced coffee at home = end of July, instant + ice + milk, \"it tasted like sad water\", poured half out nothing since. hot instant maybe twice this month when sick", "tag": "money"}, {"assumption": "A9", "side": "for", "kind": "did", "quote": "morning: alarm 7:15, snoozes twice, no breakfast at home, \"I eat at school or I don't eat\" coffee = on the walk to the train or near campus, never at home last iced coffee: THIS MORNING. iced oat latte, the place on Waverly, $6.75 + tip last week: counted on her phone (Apple Pay) - 4 iced lattes Mon-Thu, skipped Fri bc no class so ~$28-30 last week just on those, she was kind of embarrassed when she added it up past month: she guessed \"$80?\", then looked, closer to $115 incl. a couple of pastries home coffee: has a kettle and a jar of instant her mom packed in August last time she made iced coffee at home = end of July, instant + ice + milk, \"it tasted like sad water\", poured half out nothing since. hot instant maybe twice this month when sick", "tag": "money"}, {"assumption": "A10", "side": "for", "kind": "did", "quote": "morning: alarm 7:15, snoozes twice, no breakfast at home, \"I eat at school or I don't eat\" coffee = on the walk to the train or near campus, never at home last iced coffee: THIS MORNING. iced oat latte, the place on Waverly, $6.75 + tip last week: counted on her phone (Apple Pay) - 4 iced lattes Mon-Thu, skipped Fri bc no class so ~$28-30 last week just on those, she was kind of embarrassed when she added it up past month: she guessed \"$80?\", then looked, closer to $115 incl. a couple of pastries home coffee: has a kettle and a jar of instant her mom packed in August last time she made iced coffee at home = end of July, instant + ice + milk, \"it tasted like sad water\", poured half out nothing since. hot instant maybe twice this month when sick", "tag": "workaround"}, {"assumption": "A11", "side": "against", "kind": "did", "quote": "morning: alarm 7:15, snoozes twice, no breakfast at home, \"I eat at school or I don't eat\" coffee = on the walk to the train or near campus, never at home last iced coffee: THIS MORNING. iced oat latte, the place on Waverly, $6.75 + tip last week: counted on her phone (Apple Pay) - 4 iced lattes Mon-Thu, skipped Fri bc no class so ~$28-30 last week just on those, she was kind of embarrassed when she added it up past month: she guessed \"$80?\", then looked, closer to $115 incl. a couple of pastries home coffee: has a kettle and a jar of instant her mom packed in August last time she made iced coffee at home = end of July, instant + ice + milk, \"it tasted like sad water\", poured half out nothing since. hot instant maybe twice this month when sick", "tag": "workaround"}, {"assumption": "A13", "side": "for", "kind": "did", "quote": "gear bought and stopped using: none really. roommate owns a drip machine, Person doesn't use it, \"it's hers and it's always dirty\" spending less: tried bringing a thermos in Sept for like a week. stopped bc it leaked in her bag onto her laptop sleeve", "tag": "workaround"}, {"assumption": "A4", "side": "against", "kind": "did", "quote": "\"the 9am line is the problem, if I'm late I buy it, if I'm early I buy it anyway\" paid for anything to make coffee at home: no", "tag": "money"}, {"assumption": "A7", "side": "for", "kind": "said would", "quote": "Oh that's so smart, I would 100% use that.", "tag": "goal"}, {"assumption": "A7", "side": "context", "kind": "opinion", "quote": "I know it's dumb money. I just don't have a single extra minute at 8am.", "tag": "obstacle"}], "new_findings": [{"kind": "new problem", "about": "Not enough fridge space in a shared apartment", "group": "N1", "quote": "my fridge is like 40% my roommate's oat milk"}]}, {"id": "I2", "date": "2026-11-23", "who": "part-time student with early work shifts, sharing an apartment with 3 roommates", "facts": [{"assumption": "A1", "side": "against", "kind": "did", "quote": "last week: $0 on iced coffee. maybe $4 on one hot drip at a bodega when he forgot his jar makes cold brew at home basically every week. last batch Sunday night how: coarse ground beans from the grocery store (~$11 bag lasts him 2-3 weeks), big mason jar, water, leaves it on the counter overnight, strains through a nut milk bag into another jar in the morning hardest step: straining. \"it's messy and the bag gets gross, I rinse it and it smells like coffee forever\"", "tag": "money"}, {"assumption": "A11", "side": "for", "kind": "did", "quote": "last week: $0 on iced coffee. maybe $4 on one hot drip at a bodega when he forgot his jar makes cold brew at home basically every week. last batch Sunday night how: coarse ground beans from the grocery store (~$11 bag lasts him 2-3 weeks), big mason jar, water, leaves it on the counter overnight, strains through a nut milk bag into another jar in the morning hardest step: straining. \"it's messy and the bag gets gross, I rinse it and it smells like coffee forever\"", "tag": "workaround", "meets_measure": true}, {"assumption": "A12", "side": "against", "kind": "did", "quote": "last week: $0 on iced coffee. maybe $4 on one hot drip at a bodega when he forgot his jar makes cold brew at home basically every week. last batch Sunday night how: coarse ground beans from the grocery store (~$11 bag lasts him 2-3 weeks), big mason jar, water, leaves it on the counter overnight, strains through a nut milk bag into another jar in the morning hardest step: straining. \"it's messy and the bag gets gross, I rinse it and it smells like coffee forever\"", "tag": "workaround"}, {"assumption": "A3", "side": "for", "kind": "did", "quote": "it's messy and the bag gets gross, I rinse it and it smells like coffee forever", "tag": "pain"}, {"assumption": "A2", "side": "against", "kind": "did", "quote": "NOT paid for mesh filter cracked after a few months, went back to mason jar. \"the jar is better anyway, the pitcher was a pain to clean\" spending less: this is how he spends less. \"I watched people pay $6 for something that cost us like 40 cents\" paid for cold-brew maker for himself: no (pitcher was free). paid for beans + nut milk bag ($8 on Amazon) calls it \"cold brew\" or \"my jar\"", "tag": "workaround"}, {"assumption": "A4", "side": "against", "kind": "did", "quote": "NOT paid for mesh filter cracked after a few months, went back to mason jar. \"the jar is better anyway, the pitcher was a pain to clean\" spending less: this is how he spends less. \"I watched people pay $6 for something that cost us like 40 cents\" paid for cold-brew maker for himself: no (pitcher was free). paid for beans + nut milk bag ($8 on Amazon) calls it \"cold brew\" or \"my jar\"", "tag": "money"}, {"assumption": "A13", "side": "for", "kind": "did", "quote": "NOT paid for mesh filter cracked after a few months, went back to mason jar. \"the jar is better anyway, the pitcher was a pain to clean\" spending less: this is how he spends less. \"I watched people pay $6 for something that cost us like 40 cents\" paid for cold-brew maker for himself: no (pitcher was free). paid for beans + nut milk bag ($8 on Amazon) calls it \"cold brew\" or \"my jar\"", "tag": "money"}, {"assumption": "A5", "side": "for", "kind": "did", "quote": "\"if it was faster than overnight maybe. the waiting isn't hard, remembering is hard\" raised on his own: forgetting to start it the night before = then he just doesn't have coffee that day. doesn't buy instead, goes without who else: said the 2 younger guys at the bakery buy iced coffee every day, offered to ask them commitment: yes follow up. said \"send me whatever you make and I'll tell you if it sucks\"", "tag": "pain"}], "new_findings": [{"kind": "new problem", "about": "Not enough fridge space in a shared apartment", "group": "N1", "quote": "the thing nobody tells you is you need a whole shelf in the fridge"}, {"kind": "new problem", "about": "Roommates use or take their coffee supplies", "group": "N2", "quote": "also: roommates \"borrow\" it. lost half a batch last week to one roommate gear: had a plastic cold brew pitcher w/ mesh filter, got it FREE from the chain when we did that staff merch thing."}]}, {"id": "I3", "date": "2026-11-24", "who": "chemistry PhD student sharing an apartment with 2 grad students", "facts": [{"assumption": "A1", "side": "against", "kind": "did", "quote": "last iced coffee bought: thought about it, said maybe September, a conference in Boston, iced americano, didn't remember the price last week: $0 on coffee. \"I'm a PhD student, Interviewer\"", "tag": "money"}, {"assumption": "A9", "side": "against", "kind": "did", "quote": "last iced coffee bought: thought about it, said maybe September, a conference in Boston, iced americano, didn't remember the price last week: $0 on coffee. \"I'm a PhD student, Interviewer\"", "tag": "money"}, {"assumption": "A10", "side": "for", "kind": "did", "quote": "made coffee at home: weekends sometimes, there's a drip machine in his apt (roommate's). hot only. last time = Saturday never made iced at home. \"why would I make it cold, it's November\" gear stopped using: an AeroPress he got as a gift in undergrad, used it a lot then, now it's somewhere in a box since he moved spending less: n/a, doesn't spend on it", "tag": "workaround"}, {"assumption": "A11", "side": "against", "kind": "did", "quote": "made coffee at home: weekends sometimes, there's a drip machine in his apt (roommate's). hot only. last time = Saturday never made iced at home. \"why would I make it cold, it's November\" gear stopped using: an AeroPress he got as a gift in undergrad, used it a lot then, now it's somewhere in a box since he moved spending less: n/a, doesn't spend on it", "tag": "workaround"}, {"assumption": "A4", "side": "context", "kind": "did", "quote": "paid for anything for coffee at home: chips in for beans for the apt drip machine sometimes", "tag": "money"}], "new_findings": [{"kind": "workaround", "about": "Drinks free coffee at work or school instead", "group": "N3", "quote": "raised on his own: free coffee at work/school beats anything he'd pay for. his whole lab drinks the machine coffee who else: post-docs in his lab, but he wasn't sure they'd talk to me commitment: said sure, I can follow up, \"but I'll probably say the same thing\""}]}, {"id": "I4", "date": "2026-11-24", "who": "undergraduate living in a dorm suite with a shared kitchenette", "facts": [{"assumption": "A1", "side": "for", "kind": "did", "quote": "ordering: iced brown sugar oat shaken espresso, venti, $7.15 (saw the screen) how often: \"every day. literally every day. sometimes twice\" last week: says 7-8. didn't check", "tag": "money", "meets_measure": true}, {"assumption": "A11", "side": "against", "kind": "did", "quote": "made at home: never. \"I don't even know where the kitchenette is honestly\" (joking? kind of not) gear: none", "tag": "workaround"}, {"assumption": "A13", "side": "against", "kind": "did", "quote": "spending less: no. her parents' card? she sort of implied it, didn't ask", "tag": "money"}, {"assumption": "A7", "side": "against", "kind": "said would", "quote": "I would never make this at home, that's like making your own fries", "tag": "obstacle"}, {"assumption": "A7", "side": "context", "kind": "opinion", "quote": "the walk here is the point, it's my break", "tag": "goal"}]}, {"id": "I5", "date": "2026-11-25", "who": "film graduate student sharing an apartment with 2 roommates", "facts": [{"assumption": "A1", "side": "against", "kind": "did", "quote": "last week: 5 coffees, ALL hot. \"it's freezing, I'm not insane\" last iced coffee: \"September? I switch when it gets cold.\" summer = iced almost every day he said", "tag": "money"}, {"assumption": "A10", "side": "for", "kind": "did", "quote": "made coffee at home: has a moka pot, uses it on weekends maybe. last time = Sunday, hot never made iced at home. thought about it in summer, \"the ice melts and it's watery\" gear stopped using: a cheap milk frother wand, \"battery died, never replaced it\" spending less: no real attempt. says he'd rather cut takeout", "tag": "workaround"}, {"assumption": "A11", "side": "against", "kind": "did", "quote": "made coffee at home: has a moka pot, uses it on weekends maybe. last time = Sunday, hot never made iced at home. thought about it in summer, \"the ice melts and it's watery\" gear stopped using: a cheap milk frother wand, \"battery died, never replaced it\" spending less: no real attempt. says he'd rather cut takeout", "tag": "obstacle"}, {"assumption": "A13", "side": "against", "kind": "did", "quote": "made coffee at home: has a moka pot, uses it on weekends maybe. last time = Sunday, hot never made iced at home. thought about it in summer, \"the ice melts and it's watery\" gear stopped using: a cheap milk frother wand, \"battery died, never replaced it\" spending less: no real attempt. says he'd rather cut takeout", "tag": "money"}, {"assumption": "A1", "side": "context", "kind": "opinion", "quote": "raised on his own: seasonality. said lots of his friends switch to hot in winter commitment: said maybe, \"if you catch me in the summer\". didn't want to give contact info in line, that's fine", "tag": "obstacle"}]}, {"id": "I6", "date": "2026-11-26", "who": "nursing student sharing an apartment with 2 roommates", "facts": [{"assumption": "A1", "side": "for", "kind": "did", "quote": "counter space: it lives on top of the microwave bc there's no counter also bought iced coffee at a shop last week: 2x, clinical days, Dunkin near the hospital, ~$4.50 each", "tag": "money", "meets_measure": true}, {"assumption": "A10", "side": "for", "kind": "did", "quote": "weekday morning: clinicals start at 7am 3 days/wk, up at 5:15. other days class at 9 coffee: pod machine at home every morning. on clinical days ALSO buys one on the way owns a fast machine: single-serve pod machine (espresso-style), bought it last Jan, ~$150 on sale uses it 5-6 mornings/week, still going. this is not a gathering-dust thing for her makes iced at home w/ it: pod shot over ice + milk in a tumbler. did it Tues + Wed this week", "tag": "workaround"}, {"assumption": "A11", "side": "for", "kind": "did", "quote": "weekday morning: clinicals start at 7am 3 days/wk, up at 5:15. other days class at 9 coffee: pod machine at home every morning. on clinical days ALSO buys one on the way owns a fast machine: single-serve pod machine (espresso-style), bought it last Jan, ~$150 on sale uses it 5-6 mornings/week, still going. this is not a gathering-dust thing for her makes iced at home w/ it: pod shot over ice + milk in a tumbler. did it Tues + Wed this week", "tag": "workaround", "meets_measure": true}, {"assumption": "A4", "side": "context", "kind": "did", "quote": "weekday morning: clinicals start at 7am 3 days/wk, up at 5:15. other days class at 9 coffee: pod machine at home every morning. on clinical days ALSO buys one on the way owns a fast machine: single-serve pod machine (espresso-style), bought it last Jan, ~$150 on sale uses it 5-6 mornings/week, still going. this is not a gathering-dust thing for her makes iced at home w/ it: pod shot over ice + milk in a tumbler. did it Tues + Wed this week", "tag": "money"}, {"assumption": "A13", "side": "for", "kind": "did", "quote": "past month on coffee: guessed $60 pods + ~$40 Dunkin, didn't check spending less: the machine WAS the spend-less move. \"I did the math in my head and it seemed worth it, I never actually checked\" gear stopped using: a French press from before, now holds pens on her desk cold brew: has made it once at work obvs, never at home. \"who has 12 hours\"", "tag": "money"}, {"assumption": "A2", "side": "against", "kind": "did", "quote": "past month on coffee: guessed $60 pods + ~$40 Dunkin, didn't check spending less: the machine WAS the spend-less move. \"I did the math in my head and it seemed worth it, I never actually checked\" gear stopped using: a French press from before, now holds pens on her desk cold brew: has made it once at work obvs, never at home. \"who has 12 hours\"", "tag": "obstacle"}, {"assumption": "A7", "side": "for", "kind": "said would", "quote": "honestly if something made it as fast as the pod but cheaper I'd switch tomorrow", "tag": "goal"}], "new_findings": [{"kind": "new problem", "about": "Roommates use or take their coffee supplies", "group": "N2", "quote": "\"my roommates use my machine and don't buy pods, that's my real problem\" raised on her own: roommates sharing/using her stuff. same as a colleague said who else: offered to connect me w/ a nursing classmate who \"buys iced coffee like it's water\" commitment: yes to follow up. also said yes to the intro, will text her friend after the holiday"}]}, {"id": "I7", "date": "2026-11-27", "who": "MBA student sharing an apartment with 2 roommates, galley kitchen, one shared fridge", "facts": [{"assumption": "A1", "side": "for", "kind": "did", "quote": "morning: gym 6:30 most days, then shower, then subway. coffee = after gym, near the station or near school last iced coffee: Wed before break, iced americano, $5.25 at the cart-ish place by the station last week (short week): 3 iced, all from shops. normal week he said 4-5 past month: pulled up card, ~$95 on coffee, mostly iced americanos and a few cold brews made cold coffee at home: yes, but not lately", "tag": "money", "meets_measure": true}, {"assumption": "A14", "side": "for", "kind": "did", "quote": "morning: gym 6:30 most days, then shower, then subway. coffee = after gym, near the station or near school last iced coffee: Wed before break, iced americano, $5.25 at the cart-ish place by the station last week (short week): 3 iced, all from shops. normal week he said 4-5 past month: pulled up card, ~$95 on coffee, mostly iced americanos and a few cold brews made cold coffee at home: yes, but not lately", "tag": "money"}, {"assumption": "A4", "side": "for", "kind": "did", "quote": "BOUGHT a cold brew maker in September, glass pitcher w/ a mesh insert, ~$30 off Amazon. paid himself", "tag": "money", "meets_measure": true}, {"assumption": "A11", "side": "for", "kind": "did", "quote": "used it \"maybe 4 times\". last time early October, he thinks", "tag": "workaround", "meets_measure": true}, {"assumption": "A2", "side": "against", "kind": "did", "quote": "now: in the cabinet above the fridge", "tag": "workaround"}, {"assumption": "A12", "side": "for", "kind": "did", "quote": "why stopped: time + fridge space + \"by the time it was ready I'd already bought one\" instead: went back to buying", "tag": "obstacle"}, {"assumption": "A5", "side": "for", "kind": "did", "quote": "hardest step: remembering to start it + the insert drips everywhere when you pull it out", "tag": "pain"}, {"assumption": "A3", "side": "for", "kind": "did", "quote": "hardest step: remembering to start it + the insert drips everywhere when you pull it out", "tag": "pain"}, {"assumption": "A13", "side": "for", "kind": "did", "quote": "spending less: the cold brew maker WAS the attempt. also tried the chain's app rewards, \"that just made me buy more\" calls it \"the cold brew thing\" / \"the pitcher\"", "tag": "money"}, {"assumption": "A7", "side": "context", "kind": "opinion", "quote": "if it took 10 min instead of overnight, different story. maybe.", "tag": "obstacle"}], "new_findings": [{"kind": "new problem", "about": "Not enough fridge space in a shared apartment", "group": "N1", "quote": "it took the whole top shelf and my roommates were not happy"}]}, {"id": "I8", "date": "2026-11-28", "who": "first-year MPH student who drinks tea most mornings", "facts": [{"assumption": "A1", "side": "against", "kind": "did", "quote": "last coffee: last Tues, hot latte at school, ~$6, bc she had a 9pm study group last iced coffee: can't remember, \"summer maybe once\"", "tag": "money"}, {"assumption": "A1", "side": "context", "kind": "did", "quote": "BUT: buys iced matcha latte ~2x/week, $7-7.50, from the place near Washington Sq last week: 2 iced matchas, 1 hot latte. so ~$20", "tag": "money"}, {"assumption": "A10", "side": "against", "kind": "did", "quote": "made coffee at home: no. never. she uses the kettle for tea only gear stopped using: a matcha whisk set she bought in the spring (~$25), used it a few times, \"it's so much work for one cup\", now it's on the shelf above the stove (I can see it from here lol) spending less: no, she said she doesn't think of tea/matcha as a lot of money", "tag": "workaround"}, {"assumption": "A11", "side": "against", "kind": "did", "quote": "made coffee at home: no. never. she uses the kettle for tea only gear stopped using: a matcha whisk set she bought in the spring (~$25), used it a few times, \"it's so much work for one cup\", now it's on the shelf above the stove (I can see it from here lol) spending less: no, she said she doesn't think of tea/matcha as a lot of money", "tag": "workaround"}, {"assumption": "A13", "side": "against", "kind": "did", "quote": "made coffee at home: no. never. she uses the kettle for tea only gear stopped using: a matcha whisk set she bought in the spring (~$25), used it a few times, \"it's so much work for one cup\", now it's on the shelf above the stove (I can see it from here lol) spending less: no, she said she doesn't think of tea/matcha as a lot of money", "tag": "money"}, {"assumption": "A7", "side": "context", "kind": "opinion", "quote": "I love that you're doing this, it's so you", "tag": "goal"}], "new_findings": [{"kind": "new problem", "about": "Not enough fridge space in a shared apartment", "group": "N1", "quote": "the fridge is full, Interviewer. you know the fridge is full."}, {"kind": "solution idea", "about": "An easy way to make iced matcha at home", "group": "N4", "quote": "if you made iced matcha easy I would care way more"}]}, {"id": "I9", "date": "2026-11-28", "who": "first-year MPA student sharing an apartment with 3 roommates, hallway kitchen", "facts": [{"assumption": "A1", "side": "for", "kind": "did", "quote": "morning: rolls out of bed, subway, Dunkin at the station near school last iced coffee: Friday, medium iced w/ oat milk + caramel, ~$4.20 last week: \"every weekday, so 5, plus maybe Saturday.\" didn't check his phone past month: guessed $100, probably more w/ the food he adds. no real number made at home: never. \"I don't own a single coffee thing\"", "tag": "money", "meets_measure": true}, {"assumption": "A14", "side": "for", "kind": "did", "quote": "morning: rolls out of bed, subway, Dunkin at the station near school last iced coffee: Friday, medium iced w/ oat milk + caramel, ~$4.20 last week: \"every weekday, so 5, plus maybe Saturday.\" didn't check his phone past month: guessed $100, probably more w/ the food he adds. no real number made at home: never. \"I don't own a single coffee thing\"", "tag": "money"}, {"assumption": "A11", "side": "against", "kind": "did", "quote": "morning: rolls out of bed, subway, Dunkin at the station near school last iced coffee: Friday, medium iced w/ oat milk + caramel, ~$4.20 last week: \"every weekday, so 5, plus maybe Saturday.\" didn't check his phone past month: guessed $100, probably more w/ the food he adds. no real number made at home: never. \"I don't own a single coffee thing\"", "tag": "workaround"}, {"assumption": "A9", "side": "context", "kind": "opinion", "quote": "morning: rolls out of bed, subway, Dunkin at the station near school last iced coffee: Friday, medium iced w/ oat milk + caramel, ~$4.20 last week: \"every weekday, so 5, plus maybe Saturday.\" didn't check his phone past month: guessed $100, probably more w/ the food he adds. no real number made at home: never. \"I don't own a single coffee thing\"", "tag": "money"}, {"assumption": "A13", "side": "against", "kind": "did", "quote": "correction later: bought a French press his first year of undergrad, used it \"twice\", left it in the dorm when he moved out spending less: no. said he should. hasn't tried anything", "tag": "money"}, {"assumption": "A8", "side": "for", "kind": "said would", "quote": "I'd totally buy that, that's genius", "tag": "money"}, {"assumption": "A8", "side": "context", "kind": "opinion", "quote": "Dunkin is cheap though, it's not like I'm doing $7 lattes", "tag": "money"}]}, {"id": "I10", "date": "2026-11-29", "who": "MBA student sharing an apartment with one roommate, small kitchen with a counter", "facts": [{"assumption": "A1", "side": "for", "kind": "did", "quote": "morning: up at 6:45, journaling + email, leaves by 8. coffee is \"the reward for leaving the apartment\" last iced coffee: Wed before Thanksgiving, iced oat latte, $7.25 at the place on Bleecker normal week: 5 (every class day). she tracks it in her budget app past month: $142 on coffee per the app, she read it to me. \"that number makes me want to throw up\" made cold coffee at home: yes, once, mid-October", "tag": "money", "meets_measure": true}, {"assumption": "A9", "side": "for", "kind": "did", "quote": "morning: up at 6:45, journaling + email, leaves by 8. coffee is \"the reward for leaving the apartment\" last iced coffee: Wed before Thanksgiving, iced oat latte, $7.25 at the place on Bleecker normal week: 5 (every class day). she tracks it in her budget app past month: $142 on coffee per the app, she read it to me. \"that number makes me want to throw up\" made cold coffee at home: yes, once, mid-October", "tag": "money"}, {"assumption": "A11", "side": "for", "kind": "did", "quote": "morning: up at 6:45, journaling + email, leaves by 8. coffee is \"the reward for leaving the apartment\" last iced coffee: Wed before Thanksgiving, iced oat latte, $7.25 at the place on Bleecker normal week: 5 (every class day). she tracks it in her budget app past month: $142 on coffee per the app, she read it to me. \"that number makes me want to throw up\" made cold coffee at home: yes, once, mid-October", "tag": "workaround", "meets_measure": true}, {"assumption": "A3", "side": "for", "kind": "did", "quote": "hardest step: the pressing/cleanup. grounds in the sink. also \"it was really strong, I didn't know how much to dilute\"", "tag": "pain"}, {"assumption": "A12", "side": "for", "kind": "did", "quote": "what happened after: drank it 2 days, it was good, then didn't do it again", "tag": "workaround"}, {"assumption": "A5", "side": "for", "kind": "did", "quote": "why stopped: \"I forgot to make the next batch and then I was back in the habit\" paid for cold-brew maker: no.", "tag": "obstacle"}, {"assumption": "A4", "side": "against", "kind": "did", "quote": "why stopped: \"I forgot to make the next batch and then I was back in the habit\" paid for cold-brew maker: no.", "tag": "money"}, {"assumption": "A13", "side": "for", "kind": "did", "quote": "deleted the chain's app for a week in Oct so she'd stop chasing rewards. didn't work, reinstalled", "tag": "money"}, {"assumption": "A7", "side": "against", "kind": "said would", "quote": "I'm the exact person who would buy the thing and not use it, I'm being honest", "tag": "obstacle"}, {"assumption": "A7", "side": "context", "kind": "opinion", "quote": "\"it actually tasted better than the shop one which made me mad\" raised on her own: she worries about buying another gadget that sits in a drawer. brought that up twice who else: suggested her roommate (Columbia grad student) and a classmate (already did) commitment: yes follow up. also gave her email for updates, added to my sheet. said yes to intro'ing her roommate", "tag": "obstacle"}]}], "log": [{"date": "2026-11-30", "step": "discover", "student_decision": "Came with an idea, in their words: \"I have a specific startup idea I want to test.\" The idea itself not yet described. Chose the whole path."}, {"date": "2026-11-30", "step": "frame", "student_decision": "Described the idea, in their words: \"ColdStart: a countertop cold-brew maker for one person. You add ground coffee and water at night and it's ready by morning, about 8 hours, in a sealed 1-litre jar with a built-in filter so there's nothing to strain. It fits on a dorm desk or a small counter, and I'm thinking $59 to $79.\""}, {"date": "2026-11-30", "step": "frame", "student_decision": "Said why they believe it (coffee shop line, $30 a week, mason jar tried twice). Draft of 9 assumptions written for them to check."}, {"date": "2026-11-30", "step": "frame", "student_decision": "Changed number 7 to: students would use a countertop cold-brew maker instead of buying iced coffee at least 3 mornings a week."}, {"date": "2026-11-30", "step": "frame", "student_decision": "Confirmed the list of 9 assumptions, with their change to number 7."}, {"date": "2026-11-30", "step": "frame", "student_decision": "Wrote what would make them drop it in their own words. Added for interviews: students have made coffee at home in the last 3 months. Frame done."}, {"date": "2026-11-30", "step": "evidence", "student_decision": "nothing to decide; search started on numbers 1, 2 and 3"}, {"date": "2026-11-30", "step": "evidence", "student_decision": "nothing to decide"}, {"date": "2026-11-30", "step": "stress-test", "student_decision": "Four critics ran; 3 changes suggested, waiting on the student."}, {"date": "2026-11-30", "step": "stress-test", "student_decision": "Answered the three questions; one change added from the third answer."}, {"date": "2026-11-30", "step": "stress-test", "student_decision": "Accepted all 4 changes."}, {"date": "2026-11-30", "step": "stress-test", "student_decision": "Accepted all 4 changes, none rejected. Picked numbers 1, 11 and 4 as riskiest: whether people make it at home at all and would pay for something."}, {"date": "2026-11-30", "step": "evidence", "student_decision": "nothing to decide; top-up search on A4, A11; refreshed A1"}, {"date": "2026-11-30", "step": "interview-plan", "student_decision": "Said who they can reach; plan drafted and checked in 3 rounds."}, {"date": "2026-11-30", "step": "interview-plan", "student_decision": "Set pass marks: 5 of 10, 3 of 10, 2 of 10 (unsure about the last)."}, {"date": "2026-11-30", "step": "interview-plan", "student_decision": "Edited one guide question; chose the checked rewrite: \"Tell me about the last time you made coffee at home, if ever.\""}, {"date": "2026-11-30", "step": "interview-plan", "student_decision": "Pass marks 5, 3 and 2 out of 10. Approved the interview guide."}, {"date": "2026-11-30", "step": "interview-sort", "student_decision": "asked about names in the notes (interviews 1 to 10, Nov 23 to Nov 29)"}, {"date": "2026-11-30", "step": "interview-sort", "student_decision": "OK'd replacing names with roles. Sorted interviews 1 to 10 (Nov 23 to Nov 29); names removed, no contact details found."}, {"date": "2026-11-30", "step": "interview-sort", "student_decision": "Kept all readings. Added the fridge space problem as a new assumption (A15, medium importance); said no to the other 3."}]}, "computed": {"kit_version": "2.3.0", "grades": {"A1": {"status": "supported", "why": "", "for": 2, "against": 0, "voices": 2, "pages": 2, "label": "The web backs this up"}, "A2": {"status": "thin", "why": "one_voice", "for": 1, "against": 0, "voices": 1, "pages": 1, "label": "Too little to tell"}, "A3": {"status": "nothing", "why": "", "for": 0, "against": 0, "voices": 0, "pages": 0, "label": "Nothing solid found"}, "A4": {"status": "thin", "why": "one_voice", "for": 1, "against": 0, "voices": 1, "pages": 1, "label": "Too little to tell"}, "A11": {"status": "nothing", "why": "", "for": 0, "against": 0, "voices": 0, "pages": 0, "label": "Nothing solid found"}}, "problem_counts": {}, "problem_one_page": {}, "tallies": [{"assumption": "A1", "measure": "Described buying iced coffee from a coffee shop every week", "stands_in_for": [], "count": 6, "mark": 5, "out_of": 10, "interviews": 10, "state": "met"}, {"assumption": "A11", "measure": "Made iced coffee at home in the past 3 months", "stands_in_for": [], "count": 4, "mark": 3, "out_of": 10, "interviews": 10, "state": "met"}, {"assumption": "A4", "measure": "Paid for a cold-brew maker for themselves", "stands_in_for": ["A8"], "count": 1, "mark": 2, "out_of": 10, "interviews": 10, "state": "not met yet"}], "covered": {}, "new_findings": [{"group": "N1", "kind": "new problem", "about": "Not enough fridge space in a shared apartment", "interviews": ["I1", "I2", "I7", "I8"], "quotes": [{"interview": "I1", "quote": "my fridge is like 40% my roommate's oat milk"}, {"interview": "I2", "quote": "the thing nobody tells you is you need a whole shelf in the fridge"}, {"interview": "I7", "quote": "it took the whole top shelf and my roommates were not happy"}, {"interview": "I8", "quote": "the fridge is full, Interviewer. you know the fridge is full."}], "count": 4, "pivot": true}, {"group": "N2", "kind": "new problem", "about": "Roommates use or take their coffee supplies", "interviews": ["I2", "I6"], "quotes": [{"interview": "I2", "quote": "also: roommates \"borrow\" it. lost half a batch last week to one roommate gear: had a plastic cold brew pitcher w/ mesh filter, got it FREE from the chain when we did that staff merch thing."}, {"interview": "I6", "quote": "\"my roommates use my machine and don't buy pods, that's my real problem\" raised on her own: roommates sharing/using her stuff. same as a colleague said who else: offered to connect me w/ a nursing classmate who \"buys iced coffee like it's water\" commitment: yes to follow up. also said yes to the intro, will text her friend after the holiday"}], "count": 2, "pivot": true}, {"group": "N3", "kind": "workaround", "about": "Drinks free coffee at work or school instead", "interviews": ["I3"], "quotes": [{"interview": "I3", "quote": "raised on his own: free coffee at work/school beats anything he'd pay for. his whole lab drinks the machine coffee who else: post-docs in his lab, but he wasn't sure they'd talk to me commitment: said sure, I can follow up, \"but I'll probably say the same thing\""}], "count": 1, "pivot": false}, {"group": "N4", "kind": "solution idea", "about": "An easy way to make iced matcha at home", "interviews": ["I8"], "quotes": [{"interview": "I8", "quote": "if you made iced matcha easy I would care way more"}], "count": 1, "pivot": false}]}}</script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var payload;
+  try { payload = JSON.parse(document.getElementById("discovery-data").textContent); }
+  catch (e) { app.textContent = "This page has no data in it. Run /discover in your folder to rebuild it."; return; }
+  var D = payload.data || {};
+  var C = payload.computed || {};
+  var steps = D.steps || {};
+
+  // ---------- helpers: every bit of text goes in with textContent ----------
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else if (k === "class") node.className = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (kid) {
+      if (kid === null || kid === undefined || kid === false) return;
+      node.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+    });
+    return node;
+  }
+  function isWebLink(url) { return typeof url === "string" && /^https?:\/\//i.test(url); }
+  function link(url, label) {
+    if (!isWebLink(url)) return el("span", { text: label });
+    return el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: label });
+  }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function fullStop(s) { s = String(s).replace(/\s+$/, ""); return /[.!?]$/.test(s) ? s : s + "."; }
+  function list(lines, cls) {
+    return el("ul", { class: cls || "clean" }, lines.map(function (t) { return el("li", { text: t }); }));
+  }
+  function code(cmd) { return el("code", { text: cmd }); }
+  function notRun(cmd, before) {
+    return el("div", { class: "notrun" }, [
+      el("p", { text: "Not run yet." }),
+      el("p", {}, [before || "Type ", code(cmd), " to fill this."])
+    ]);
+  }
+  function skippedBox(cmd) {
+    return el("div", { class: "notrun" }, [
+      el("p", { text: "Skipped. You went ahead to a later step." }),
+      el("p", {}, ["Type ", code(cmd), " any time to fill this in."])
+    ]);
+  }
+  function waitingBox(textValue) {
+    return el("div", { class: "waiting" }, [el("strong", { text: "Waiting for you: " }), textValue || "a decision in the chat."]);
+  }
+
+  var byId = {};
+  (D.assumptions || []).forEach(function (a) { byId[a.id] = a; });
+  var ranOn = (D.evidence && D.evidence.run_on) || [];
+  var covered = C.covered || {};
+  function isCovered(a) { return Object.prototype.hasOwnProperty.call(covered, a.id); }
+  function notSearched(a) {
+    return steps.evidence === "done" && a.riskiest && a.searchable && ranOn.indexOf(a.id) === -1 && !isCovered(a);
+  }
+  function coveredLine(a) {
+    // Contract v2.1 point 5: the picked problem's statement was checked in Find problems.
+    var n = (C.problem_counts || {})[covered[a.id]] || { voices: 0, pages: 0 };
+    return "Checked in Find problems: " + plural(n.voices, "person or source", "people or sources") + " on " +
+      plural(n.pages, "page", "pages") + ". The quotes are under the problem you picked.";
+  }
+  function aRef(id, prefix) {
+    var a = byId[id];
+    return el("p", { class: "about" }, [
+      prefix ? el("span", { text: prefix + " " }) : null,
+      el("span", { class: "aid", text: id }),
+      el("b", { text: a ? a.statement : "(this assumption is no longer on the list)" })
+    ]);
+  }
+
+  var KIND = {
+    problem: "The problem", people: "Who has it", today: "What people do today",
+    future: "What people would do (interviews only)"
+  };
+  var IMPORTANCE = { high: "Hurts a lot if wrong", medium: "Hurts some if wrong", low: "Hurts a little if wrong" };
+  var EVIDENCE = { none: "No evidence yet", weak: "Some evidence", strong: "Good evidence already" };
+  // Where a part of the idea or an assumption came from (contract v2.1 point 1).
+  var SOURCE = { student: "Your words", "checked sources": "From the checked sources", "ai guess": "AI's guess, to test", interviews: "From your interviews" };
+  var IDEA_PART = { who: "Who", problem: "The problem", today: "How they handle it today", who_pays: "Who pays" };
+  var STEP_NAMES = [
+    ["find_problems", "Find problems", "/discover-find-problems"], ["frame", "Frame", "/discover-frame"],
+    ["evidence", "Evidence", "/discover-evidence"], ["stress_test", "Stress test", "/discover-stress-test"],
+    ["interview_plan", "Interview plan", "/discover-interview-plan"], ["interview_sort", "Interview sort", "/discover-interview-sort"]
+  ];
+  var STATE_WORDS = { done: "Done", waiting: "Your turn", running: "Being checked", not_run: "Not run yet", skipped: "Skipped" };
+
+  // ---------- 1. Header ----------
+  var area = D.area || {};
+  var idea = D.idea || {};
+  var title = idea.sentence || (area.text ? "Area: " + area.text : "Your discovery page");
+  var header = el("header", { class: "top" }, [el("div", { class: "wrap" }, [
+    el("div", { class: "eyebrow", text: "Berkley Center for Entrepreneurship · Discover" }),
+    el("h1", { text: title }),
+    (idea.sentence && D.entry === "area" && area.text) ? el("p", { class: "meta", text: "Started from the area: " + area.text }) : null,
+    el("p", { class: "meta", text: "Started " + (D.created || "") + " · Updated " + (D.updated || "") +
+      " · " + (D.mode === "path" ? "Running the whole path" : "Step by step") }),
+    el("ol", { class: "progress", "aria-label": "Progress" }, STEP_NAMES.map(function (s, i) {
+      var state = steps[s[0]] || "not_run";
+      // A started interview sort waits on the student's answer about names in the notes.
+      if (s[0] === "interview_sort" && state === "running") state = "waiting";
+      var label = (state === "skipped" && s[0] === "find_problems") ? "Skipped: you came with an idea" : STATE_WORDS[state] || state;
+      return el("li", { class: state }, [
+        el("span", { class: "num", text: "Step " + (i + 1) }),
+        el("span", { class: "name", text: s[1] }),
+        el("span", { class: "state", text: label })
+      ]);
+    }))
+  ])]);
+  app.appendChild(header);
+
+  var navItems = [];
+  if (D.entry === "area") navItems.push(["problems", "Problems found"]);
+  navItems.push(["assumptions", "Your assumptions"], ["web", "What the web says"], ["stress", "Stress test"],
+    ["plan", "Interview plan"], ["said", "What people said"]);
+  app.appendChild(el("nav", { class: "jump", "aria-label": "Sections" }, [el("div", { class: "wrap" },
+    navItems.map(function (n) { return el("a", { href: "#" + n[0], text: n[1] }); }))]));
+
+  var main = el("main", {}, []);
+  var wrap = el("div", { class: "wrap" }, []);
+  main.appendChild(wrap);
+  app.appendChild(main);
+  wrap.appendChild(el("p", { class: "notice", text: "This page shows what was found, how it was checked and what you decided. It does not say whether your idea is good. The people you interview will tell you that." }));
+
+  function part(id, heading, lead) {
+    var s = el("section", { class: "part", id: id }, [el("h2", { text: heading }), lead ? el("p", { class: "lead", text: lead }) : null]);
+    wrap.appendChild(s);
+    return s;
+  }
+
+  // ---------- evidence item card (v6) ----------
+  var SIGNAL_LINE = "Signal: what the quote shows the person doing about the problem, such as complaining, paying or using a workaround.";
+  var REASON = {
+    second_hand: "Someone describing other people, not their own experience.",
+    stake: "The page shows the writer gains if you believe them.",
+    not_original: "A number repeated from somewhere else, or with no word on who counted it.",
+    vague_amount: "A rough amount with no count behind it.",
+    indirect: "It's about a different situation or a wider group, or it only connects through a guess.",
+    group_not_shown: "The page doesn't show the writer is one of the people you asked about.",
+    old: "More than five years old.",
+    could_not_open: "The page wouldn't open, so the quote couldn't be checked.",
+    pasted: "Pasted in by you, and not checked.",
+    not_on_page: "The quote wasn't on the page.",
+    off_target: "It is about something else.",
+    author_not_shown: "The page doesn't show who wrote it or when."
+  };
+  function itemCard(item, plain) {
+    var kids = [el("p", { class: "quote", text: "“" + item.quote + "”" })];
+    var who = [item.who, item.when, item.where].filter(Boolean).join(" · ");
+    kids.push(el("p", { class: "who", text: who }));
+    if (item.kind === "own words") {
+      kids.push(el("p", { class: "did", text: item.did ? "What they did: " + item.did : "Opinion only. They don't describe doing anything about it." }));
+    } else if (item.did) {
+      kids.push(el("p", { class: "did", text: (item.kind === "number" ? "What they counted: " : "What they state: ") + item.did }));
+    }
+    if (item.note) kids.push(el("p", { class: "did", text: "Note: " + item.note }));
+    kids.push(el("p", { class: "open" }, [
+      item.signal && item.signal !== "none" ? el("span", { class: "tag", text: "Signal: " + item.signal }) : null,
+      item.found_in_check ? el("span", { class: "tag", text: "Found during the check" }) : null,
+      link(item.link, "Open the page")
+    ]));
+    return el("div", { class: "item" + (plain ? " plain" : "") }, kids);
+  }
+
+  // ---------- 2. Problems found (area entry only) ----------
+  if (D.entry === "area") {
+    var sp = part("problems", "Problems found", "Problems people describe in the area you chose, found on the web and checked separately.");
+    var fp = steps.find_problems;
+    if (fp === "not_run") sp.appendChild(notRun("/discover-find-problems"));
+    else if (fp === "running") {
+      if (D.waiting_on_student) sp.appendChild(waitingBox(D.waiting_on_student));
+      sp.appendChild(el("div", { class: "notrun" }, [
+        el("p", { text: "Collected, but not checked yet. Nothing is shown here until a separate check has opened every page again." }),
+        el("p", {}, ["Type ", code("/discover-find-problems"), " to finish."])
+      ]));
+    }
+    else {
+      if (fp === "waiting") sp.appendChild(waitingBox(D.waiting_on_student));
+      var areaBits = [el("p", { class: "big", text: "Area: " + (area.text || "") })];
+      if (area.people) areaBits.push(el("p", { class: "small", style: "margin:4px 0 0", text: "Who you want to help: " + area.people }));
+      sp.appendChild(el("div", { class: "panel" }, areaBits));
+      sp.appendChild(el("p", { class: "small", text: "Order: by how many different people or sources describe each problem, then by how many different pages. More voices does not mean a better problem." }));
+      sp.appendChild(el("p", { class: "small", text: SIGNAL_LINE }));
+      if (D.problems_note) sp.appendChild(el("p", { class: "notice", text: D.problems_note }));
+      var counts = C.problem_counts || {};
+      var onePage = C.problem_one_page || {};
+      (D.problems || []).forEach(function (p) {
+        var n = counts[p.id] || { voices: 0, pages: 0 };
+        var same = onePage[p.id] || 0;
+        var items = p.items || [];
+        var shown = items.filter(function (i) { return i.side === "for"; });
+        var other = items.filter(function (i) { return i.side !== "for"; });
+        var body = [
+          el("div", { class: "card-top" }, [
+            el("span", { class: "eyebrow", text: "Problem " + p.id.replace(/^P/, "") }),
+            p.picked ? el("span", { class: "chip risk", text: "You picked this" }) : null
+          ]),
+          el("p", { class: "statement", text: p.statement }),
+          el("p", { class: "small", style: "margin:0", text: "Who has it: " + p.who }),
+          (p.signals || []).length ? el("div", { class: "chips" }, p.signals.map(function (s) { return el("span", { class: "chip accent", text: s }); }))
+            : el("p", { class: "small", style: "margin:0", text: "No signal beyond the statement itself." }),
+          el("p", { class: "small", style: "margin:0", text: plural(n.voices, "person or source", "people or sources") + " on " + plural(n.pages, "page", "pages") + "." }),
+          same >= 2 ? el("p", { class: "small", style: "margin:0", text: same + " of these are on one page." }) : null,
+          p.about_one ? el("p", { class: "small", style: "margin:0", text: (p.about_one.voices || []).length + " of these are about one " + fullStop(p.about_one.what) }) : null
+        ];
+        var det = el("details", {}, [el("summary", { text: "See the quotes (" + items.length + ")" })]);
+        shown.forEach(function (i) { det.appendChild(itemCard(i, true)); });
+        if (other.length) {
+          det.appendChild(el("h4", { text: "Also on these pages" }));
+          other.forEach(function (i) {
+            var card = itemCard(i, true);
+            card.insertBefore(el("p", { class: "reason", text: i.side === "against" ? "Points the other way." : "Background, counted for neither side." }), card.firstChild);
+            det.appendChild(card);
+          });
+        }
+        body.push(det);
+        sp.appendChild(el("div", { class: "pcard" + (p.picked ? " picked" : "") }, body));
+      });
+      if (!(D.problems || []).length && !D.problems_note) sp.appendChild(el("p", { class: "empty", text: "No problems passed the check." }));
+    }
+  }
+
+  // ---------- 3. Your assumptions ----------
+  var sa = part("assumptions", "Your assumptions", "Each one is a single claim that real people can prove wrong.");
+  if (steps.frame === "not_run") sa.appendChild(notRun("/discover-frame"));
+  else {
+    if (steps.frame === "waiting") sa.appendChild(waitingBox(D.waiting_on_student));
+    sa.appendChild(el("h3", { text: "Your idea, filled in" }));
+    sa.appendChild(el("p", { class: "quote-box", text: D.fill_in_sentence || "" }));
+    var ideaSources = idea.sources || {};
+    var parts = Object.keys(IDEA_PART).filter(function (k) { return ideaSources[k] && idea[k]; });
+    if (parts.length) {
+      sa.appendChild(el("ul", { class: "sources" }, parts.map(function (k) {
+        return el("li", {}, [el("b", { text: IDEA_PART[k] + ": " }), idea[k] + " ",
+          el("span", { class: "from", text: "(" + (SOURCE[ideaSources[k]] || ideaSources[k]) + ")" })]);
+      })));
+    }
+    if ((D.fill_in_sentence || "").indexOf("[guess:") !== -1)
+      sa.appendChild(el("p", { class: "small", text: "Parts in [guess: ...] are the AI's guesses, to test. Nobody has checked them yet." }));
+    if (D.who_counts) sa.appendChild(el("p", { class: "small", text: "Whose words count as evidence: " + D.who_counts }));
+
+    var all = D.assumptions || [];
+    sa.appendChild(el("h3", { text: "The map" }));
+    sa.appendChild(el("p", { class: "small", style: "margin:0", text: "How much it would hurt if the assumption is wrong, against the evidence you have now. Riskiest ones are marked. At most 3 can be, and ones a search can check come first." }));
+    var map = el("div", { class: "map" }, [el("div", { class: "head", text: "" })]);
+    ["none", "weak", "strong"].forEach(function (e) { map.appendChild(el("div", { class: "head", text: EVIDENCE[e] })); });
+    ["high", "medium", "low"].forEach(function (imp) {
+      map.appendChild(el("div", { class: "rowhead", text: IMPORTANCE[imp] }));
+      ["none", "weak", "strong"].forEach(function (ev) {
+        var here = all.filter(function (a) { return a.importance === imp && a.evidence_now === ev; });
+        var zone = imp === "high" && ev !== "strong";
+        var cell = el("div", { class: "cell" + (zone ? " zone" : "") + (here.length ? "" : " empty") }, [
+          el("span", { class: "cell-label", text: IMPORTANCE[imp] + " · " + EVIDENCE[ev] })
+        ]);
+        if (here.length) cell.appendChild(el("ul", {}, here.map(function (a) {
+          return el("li", {}, [el("span", { class: "aid", text: a.id }), a.statement, a.riskiest ? el("strong", { text: " (riskiest)" }) : null]);
+        })));
+        map.appendChild(cell);
+      });
+    });
+    sa.appendChild(map);
+
+    function assumptionBlock(a) {
+      var chips = [
+        el("span", { class: "chip", text: KIND[a.kind] || a.kind }),
+        el("span", { class: "chip", text: IMPORTANCE[a.importance] || a.importance }),
+        el("span", { class: "chip", text: EVIDENCE[a.evidence_now] || a.evidence_now })
+      ];
+      if (notSearched(a)) chips.unshift(el("span", { class: "chip wait", text: "Not searched yet" }));
+      if (a.riskiest) chips.unshift(el("span", { class: "chip risk", text: "Riskiest" }));
+      if (!a.searchable) chips.push(el("span", { class: "chip wait", text: "Interviews only" }));
+      if (!a.confirmed_by_student) chips.push(el("span", { class: "chip no", text: "Not confirmed by you yet" }));
+      if (a.source) chips.push(el("span", { class: "chip" + (a.source === "ai guess" ? " guess" : ""), text: SOURCE[a.source] || a.source }));
+      var kids = [
+        el("div", { class: "chips" }, chips),
+        el("p", { class: "statement" }, [el("span", { class: "aid", text: a.id }), a.statement])
+      ];
+      var tests = [];
+      if (a.if_true) tests.push(el("div", { text: "If true, you'd expect to find: " + a.if_true }));
+      if (a.if_false) tests.push(el("div", { text: "If not, you'd expect to find: " + a.if_false }));
+      if (a.needs_number) tests.push(el("div", { class: "small", text: "This is about how many or how often, so only a count can settle it." }));
+      if (tests.length) kids.push(el("div", { class: "tests" }, tests));
+      if (!a.searchable && a.nearest_searchable) kids.push(aRef(a.nearest_searchable, "Nearest version a search can check:"));
+      if (isCovered(a)) kids.push(el("p", { class: "about", text: coveredLine(a) }));
+      return el("div", { class: "acard" + (a.riskiest ? " risky" : "") }, kids);
+    }
+    var searchable = all.filter(function (a) { return a.searchable; });
+    var later = all.filter(function (a) { return !a.searchable; });
+    sa.appendChild(el("h3", { text: "A web search can check these" }));
+    if (searchable.length) searchable.forEach(function (a) { sa.appendChild(assumptionBlock(a)); });
+    else sa.appendChild(el("p", { class: "empty", text: "None yet." }));
+    sa.appendChild(el("h3", { text: "Only interviews can check these" }));
+    sa.appendChild(el("p", { class: "small", style: "margin:0", text: "A web search can't answer these. Most are about what people would do with something that doesn't exist yet." }));
+    if (later.length) later.forEach(function (a) { sa.appendChild(assumptionBlock(a)); });
+    else sa.appendChild(el("p", { class: "empty", text: "None." }));
+
+    sa.appendChild(el("h3", { text: "Where you described a solution, not a problem" }));
+    if ((D.solution_words || []).length) sa.appendChild(el("div", { class: "chips" }, D.solution_words.map(function (w) { return el("span", { class: "chip accent", text: "“" + w + "”" }); })));
+    else sa.appendChild(el("p", { class: "empty", text: "None found." }));
+
+    sa.appendChild(el("h3", { text: "What would make you drop this idea" }));
+    if (D.kill_criteria) sa.appendChild(el("p", { class: "quote-box", text: D.kill_criteria }));
+    else sa.appendChild(el("p", { class: "empty", text: "Not written yet." }));
+  }
+
+  // ---------- 4. What the web says (v6 report) ----------
+  var sw = part("web", "What the web says", "What people and organisations say for and against the assumptions the web search ran on. Every quote was opened again by a separate check.");
+  var EV = D.evidence || {};
+  var LABEL = {
+    supported: ["The web backs this up", "Two or more people or sources, on at least two different pages, back this up, and nobody counted says the opposite."],
+    contradicted: ["The web points the other way", "Two or more people or sources, on at least two different pages, say the opposite, and nobody counted backs it up."],
+    mixed: ["People are split", "People or sources were counted on both sides."],
+    thin: ["Too little to tell", ""],
+    nothing: ["Nothing solid found", "Nothing passed the check. That does not mean it is false. It may mean people don't write about this online, or that relevant pages weren't read."]
+  };
+  var THIN = {
+    one_voice: "Only one person or source was counted, with nobody on the other side.",
+    one_page: "Everyone counted is on the same page, so this may be one small corner of the web.",
+    opinions_only: "People gave opinions, but nobody described doing anything about it.",
+    needs_number: "This is a claim about how many or how often, and no count turned up. People's stories show that it happens, not how often."
+  };
+  function sideColumn(r, side, heading) {
+    var allItems = (r.items || []).filter(function (i) { return i.side === side; });
+    var counted = allItems.filter(function (i) { return i.result === "counts"; });
+    var aside = allItems.length - counted.length;
+    var unread = (r.unread && r.unread[side]) || 0;
+    var leaning = side === "for" ? "back it up" : "point the other way";
+    var kids = [el("h4", { text: heading + " (" + counted.length + ")" })];
+    // Per side: what was found in the pages read, and how many pages that seemed to hold more weren't read.
+    var found = allItems.length
+      ? "In the pages read: " + plural(allItems.length, "item", "items") + " found, " + (counted.length ? counted.length : "none") + " counted."
+      : "In the pages read: nothing found.";
+    var unclear = (r.unread && r.unread.unclear) || 0;
+    // Contract v1.7 point 8: while some unread page's side wasn't clear, never say none leaned this way.
+    // The result card says how many pages that is.
+    var notRead = unread
+      ? plural(unread, "more page", "more pages") + " seemed to " + leaning + ", but " + (unread === 1 ? "wasn't" : "weren't") + " read."
+      : unclear ? "" : "No unread page seemed to " + leaning + ".";
+    kids.push(el("p", { class: "small side-counts", style: "margin:0 0 8px" }, notRead ? [found, el("br"), notRead] : [found]));
+    if (!counted.length && aside) kids.push(el("p", { class: "empty", text: "None passed the check. See “Not counted, and why” below." }));
+    counted.forEach(function (i) { kids.push(itemCard(i)); });
+    return el("div", { class: "col " + (side === "for" ? "f" : "a") }, kids);
+  }
+  function resultCard(r, index) {
+    var a = byId[r.assumption] || { statement: "" };
+    var g = (C.grades || {})[r.assumption] || { status: "nothing", why: "", "for": 0, against: 0, voices: 0, pages: 0 };
+    var label = LABEL[g.status] || LABEL.nothing;
+    var explain = g.status === "thin" ? (THIN[g.why] || "Too little was counted to say either way.") : label[1];
+    var total = g["for"] + g.against;
+    var bar = el("div", { class: "bar", role: "img", "aria-label": g["for"] + " counted for, " + g.against + " counted against" }, total ? [
+      el("span", { class: "f", style: "width:" + (100 * g["for"] / total) + "%" }),
+      el("span", { class: "a", style: "width:" + (100 * g.against / total) + "%" })
+    ] : []);
+    var basis = g.voices
+      ? "Based on " + plural(g.voices, "person or source", "people or sources") + (g.voices > 1 && g.pages === 1 ? ", all on 1 page." : " on " + plural(g.pages, "page", "pages") + ".")
+      : "Nothing was counted on either side.";
+    var summary = el("summary", {}, [
+      el("div", { class: "card-top" }, [
+        el("span", { class: "eyebrow" }, [el("span", { class: "aid", text: r.assumption }), "Assumption"]),
+        el("span", { class: "pill", text: label[0] })
+      ]),
+      el("p", { class: "statement", text: a.statement }),
+      bar,
+      el("div", { class: "tally" }, [
+        el("span", { class: "f", text: g["for"] + " back it up" }),
+        el("span", { class: "a", text: g.against + " point the other way" })
+      ]),
+      el("p", { class: "basis", text: basis }),
+      el("p", { class: "hint noprint", text: "Click to see the quotes" })
+    ]);
+    var body = [el("p", { class: "explain", text: explain })];
+    body.push(el("div", { class: "cols" }, [sideColumn(r, "for", "Backs it up"), sideColumn(r, "against", "Points the other way")]));
+    var unclearPages = (r.unread && r.unread.unclear) || 0;
+    if (unclearPages) body.push(el("p", { class: "small", text: plural(unclearPages, "page", "pages") + " found and not read; which side " + (unclearPages === 1 ? "it leans" : "they lean") + " wasn't clear." }));
+    var context = (r.items || []).filter(function (i) { return i.side === "context" && i.result === "counts"; });
+    if (context.length) body.push(el("div", { class: "sub" }, [el("h4", { text: "Also worth knowing (counted for neither side)" })].concat(context.map(function (i) { return itemCard(i, true); }))));
+    if (r.still_open) body.push(el("div", { class: "sub" }, [el("h4", { text: "Still open" }), el("p", { text: r.still_open, style: "margin:0" })]));
+    if ((r.not_found || []).length) body.push(el("div", { class: "sub" }, [el("h4", { text: "What this search didn't find" }), list(r.not_found)]));
+    var aside = (r.items || []).filter(function (i) { return i.result !== "counts"; });
+    if (aside.length) {
+      var rows = aside.map(function (i) {
+        var card = itemCard(i, true);
+        var why = REASON[i.reason] || "It didn't pass the check.";
+        var line = i.side === "for" ? "Would have backed it up. Not counted: " + why
+          : i.side === "against" ? "Would have pointed the other way. Not counted: " + why
+          : "Not counted, not even as background: " + why;
+        card.insertBefore(el("p", { class: "reason", text: line }), card.firstChild);
+        return card;
+      });
+      body.push(el("details", { class: "more" }, [el("summary", { text: "Not counted, and why (" + aside.length + ")" })].concat(rows)));
+    }
+    var card = el("details", { class: "card" }, [summary, el("div", { class: "body" }, body)]);
+    if (index === 0) card.setAttribute("open", "");
+    return card;
+  }
+  if (steps.evidence === "not_run") sw.appendChild(notRun("/discover-evidence"));
+  else if (steps.evidence === "skipped") sw.appendChild(skippedBox("/discover-evidence"));
+  else if (steps.evidence === "running") {
+    if (D.waiting_on_student) sw.appendChild(waitingBox(D.waiting_on_student));
+    sw.appendChild(el("div", { class: "notrun" }, [
+      el("p", { text: "Collected, but not checked yet. Nothing is shown here until a separate check has opened every page again." }),
+      el("p", {}, ["Type ", code("/discover-evidence"), " to finish."])
+    ]));
+  } else {
+    sw.appendChild(el("p", { class: "small", text: SIGNAL_LINE }));
+    var tools = el("div", { class: "toolbar" }, []);
+    var openAll = el("button", { type: "button", text: "Open every assumption" });
+    var closeAll = el("button", { type: "button", text: "Close every assumption" });
+    tools.appendChild(openAll); tools.appendChild(closeAll);
+    sw.appendChild(tools);
+    var cards = [];
+    (EV.results || []).forEach(function (r, i) { var c = resultCard(r, i); cards.push(c); sw.appendChild(c); });
+    var carried = (D.assumptions || []).filter(function (a) { return isCovered(a) && ranOn.indexOf(a.id) === -1; });
+    if (carried.length) {
+      sw.appendChild(el("div", { class: "panel" }, [el("p", { class: "small", style: "margin:0",
+        text: "Already checked in Find problems, so this search spent its time on the others:" })]
+        .concat(carried.map(function (a) { return el("div", {}, [aRef(a.id), el("p", { class: "about", text: coveredLine(a) })]); }))));
+    }
+    var unsearched = (D.assumptions || []).filter(notSearched);
+    if (unsearched.length) {
+      sw.appendChild(el("div", { class: "waiting" }, [el("strong", { text: "Not searched yet: " }),
+        "these are riskiest now, but the web search hasn't looked at them. Type ", code("/discover-evidence"), " to search them."]));
+      unsearched.forEach(function (a) { sw.appendChild(aRef(a.id)); });
+    }
+    openAll.addEventListener("click", function () { cards.forEach(function (c) { c.open = true; }); });
+    closeAll.addEventListener("click", function () { cards.forEach(function (c) { c.open = false; }); });
+
+    sw.appendChild(el("h3", { text: "What people use today" }));
+    if ((EV.products || []).length) {
+      sw.appendChild(el("div", { class: "panel" }, [
+        el("ul", { class: "clean" }, EV.products.map(function (p) {
+          return el("li", {}, [el("span", { class: "tag", text: p.kind }), link(p.link, p.name), el("span", { text: ": " + p.fact })]);
+        })),
+        el("p", { class: "small", style: "margin:10px 0 0", text: "Only what came up during the search. Not a full list. Each fact is from that option's own page, or, for a workaround, the page that shows people doing it." })
+      ]));
+    } else sw.appendChild(el("p", { class: "empty", text: "Nothing came up during the search." }));
+
+    sw.appendChild(el("h3", { text: "Words people use" }));
+    if ((EV.language || []).length) {
+      sw.appendChild(el("div", { class: "chips" }, EV.language.map(function (w) { return el("span", { class: "chip accent", text: "“" + w + "”" }); })));
+      sw.appendChild(el("p", { class: "small", text: "Short phrases copied from people's own words in the counted quotes. Useful for your questions and messages." }));
+    } else sw.appendChild(el("p", { class: "empty", text: "None taken." }));
+
+    sw.appendChild(el("h3", { text: "Links to check yourself" }));
+    var counted = {};
+    var countedOnASide = false;  // background items are shown, but counted for neither side
+    (EV.results || []).forEach(function (r) { (r.items || []).forEach(function (i) {
+      if (i.result === "counts" && !counted[i.link]) counted[i.link] = i;
+      if (i.result === "counts" && i.side !== "context") countedOnASide = true;
+    }); });
+    if ((EV.suggested_checks || []).length) {
+      sw.appendChild(el("p", { class: "small", style: "margin:0 0 6px", text: "Optional. Open these while you read, or trust the check." }));
+      sw.appendChild(el("ol", { class: "clean" }, EV.suggested_checks.map(function (u) {
+        var i = counted[u];
+        var label = i ? [i.who, i.where].filter(Boolean).join(", ") : u;
+        return el("li", {}, [link(u, label), i ? el("span", { class: "small", text: " “" + (i.quote.length > 90 ? i.quote.slice(0, 90) + "…" : i.quote) + "”" }) : null]);
+      })));
+    } else sw.appendChild(el("p", { class: "empty", text: countedOnASide ? "None suggested." : "None suggested, because nothing was counted." }));
+
+    var nCount = 0, nContext = 0, nAside = 0, nRemoved = 0;
+    (EV.results || []).forEach(function (r) { (r.items || []).forEach(function (i) {
+      if (i.result === "removed") nRemoved++; else if (i.result === "set aside") nAside++;
+      else if (i.side === "context") nContext++; else nCount++;
+    }); });
+    var ck = EV.checked || {};
+    var nAll = nCount + nContext + nAside + nRemoved;
+    var tallyLine = nAll
+      ? "Of " + plural(nAll, "item", "items") + " found: " + [nCount ? nCount + " counted" : "none counted",
+          nContext ? nContext + " shown as background" : null, nAside ? nAside + " not counted" : null,
+          nRemoved ? nRemoved + " removed" : null].filter(Boolean).join(", ") + "."
+      : "No items were found.";
+    var how = el("details", { class: "card" }, [
+      el("summary", {}, [el("span", { class: "statement", style: "margin:0;font-size:16px", text: "How this was checked" })]),
+      el("div", { class: "body" }, [
+        el("p", { class: "explain", text: plural(ck.searches || 0, "search", "searches") + " and " + plural(ck.pages_read || 0, "page opened", "pages opened") + ". " +
+          (EV.checked_in_fresh_context ? "Every quote on this page was looked up again on its own page by a separate check that never saw the searching. " : "") +
+          tallyLine }),
+        el("h4", { text: "What the labels mean" }),
+        list([
+          "Counted: a person's own experience, or an organisation's own facts, on a page that was opened and checked. It speaks directly to the assumption.",
+          LABEL.supported[0] + ": at least 2 people or sources back it up, on at least 2 different pages. Nobody counted says the opposite. At least one of them did something, or is a number or an organisation's own fact. When the assumption is about how many or how often, a counted number is needed too.",
+          LABEL.contradicted[0] + ": the same rule, the other way round. Nobody counted backs it up, and the other side meets the rule above.",
+          LABEL.mixed[0] + ": " + LABEL.mixed[1],
+          LABEL.thin[0] + ": only one side turned up, and it falls short. Maybe only one person or source counted, or everyone is on one page. Maybe they give opinions only, or no count turned up when one is needed.",
+          LABEL.nothing[0] + ": " + LABEL.nothing[1],
+          "The page works out each label from what was counted. Nobody picks them."
+        ])
+      ])
+    ]);
+    var unreadPages = EV.unread_pages || {};
+    if (unreadPages.count) {
+      var p = el("p", { class: "explain", text: plural(unreadPages.count, "relevant page was", "relevant pages were") + " found and not read. " });
+      var stuck = unreadPages.wouldnt_open || [];
+      if (stuck.length) {
+        p.appendChild(document.createTextNode("These wouldn't open, and you can try them yourself: "));
+        stuck.forEach(function (s, i) { if (i) p.appendChild(document.createTextNode(", ")); p.appendChild(link(s.link, s.site || s.link)); });
+        p.appendChild(document.createTextNode("."));
+      }
+      how.lastChild.appendChild(p);
+    }
+    sw.appendChild(how);
+  }
+
+  // ---------- 5. Stress test ----------
+  var ss = part("stress", "Stress test", "Four critics read your assumptions and the web findings. Each names the assumption a point is about and what it rests on.");
+  var ST = D.stress_test || {};
+  var ROLE = {
+    skeptic: ["The skeptic", "Looks for what in the findings cuts against your assumptions."],
+    outsider: ["The outsider", "Reads it as a newcomer: what would they not understand or believe?"],
+    "first-principles": ["The first-principles critic", "Asks if this is the right problem, or a solution in disguise."],
+    practical: ["The practical critic", "Asks if you can reach these people and learn this in two weeks."]
+  };
+  var DECISION = { pending: ["Waiting for you", "wait"], accepted: ["You accepted this", "ok"], rejected: ["You rejected this", "no"] };
+  if (steps.stress_test === "not_run") ss.appendChild(notRun("/discover-stress-test"));
+  else if (steps.stress_test === "skipped") ss.appendChild(skippedBox("/discover-stress-test"));
+  else {
+    if (steps.stress_test === "waiting") ss.appendChild(waitingBox(D.waiting_on_student));
+    if (ST.written_before_search) ss.appendChild(el("p", { class: "small", text: "The critics wrote these points before any web search ran, so they rest on your assumptions only." }));
+    ss.appendChild(el("h3", { text: "What the critics raised" }));
+    var order = ["skeptic", "outsider", "first-principles", "practical"];
+    order.forEach(function (role) {
+      var critic = (ST.critics || []).filter(function (c) { return c.role === role; })[0];
+      if (!critic) return;
+      var box = el("div", { class: "critic" }, [el("p", { class: "role", text: ROLE[role][0] }), el("p", { class: "small", style: "margin:0", text: ROLE[role][1] })]);
+      if (!(critic.points || []).length) box.appendChild(el("p", { class: "empty", style: "margin:8px 0 0", text: "No points raised." }));
+      (critic.points || []).forEach(function (pt) {
+        box.appendChild(el("div", { class: "point" }, [
+          el("p", { text: pt.text }),
+          aRef(pt.hits, "About:"),
+          el("p", { class: "small" }, isWebLink(pt.grounded_in) ? ["Based on: ", link(pt.grounded_in, "the page in the web findings")] : ["Based on: no evidence either way."]),
+          el("p", { class: "small", text: "What would settle it: " + pt.would_settle })
+        ]));
+      });
+      ss.appendChild(box);
+    });
+    ss.appendChild(el("h3", { text: "Three questions you answered" }));
+    if ((ST.forcing || []).length) {
+      ST.forcing.forEach(function (f, i) {
+        ss.appendChild(el("div", { class: "qa" }, [
+          el("p", { class: "q", text: (i + 1) + ". " + f.question }),
+          el("p", { class: "a", text: f.answer ? "You said: " + f.answer : "Not answered yet." }),
+          f.pushed_once ? el("p", { class: "small", style: "margin:4px 0 0", text: "You were asked once for more detail." }) : null
+        ]));
+      });
+    } else ss.appendChild(el("p", { class: "empty", text: "Not asked yet." }));
+    ss.appendChild(el("h3", { text: "Suggested changes and your decisions" }));
+    if ((ST.changes || []).length) {
+      ss.appendChild(el("div", { class: "panel" }, ST.changes.map(function (c) {
+        var d = DECISION[c.decision] || DECISION.pending;
+        return el("div", { class: "change" }, [
+          el("div", { class: "what" }, [
+            el("p", {}, [el("span", { class: "aid", text: c.id }), el("b", { text: c.change })]),
+            el("p", { class: "small", text: "Why: " + c.why }),
+            c.assumption === "new" ? el("p", { class: "about", text: "Adds a new assumption." }) : aRef(c.assumption, "Changes:")
+          ]),
+          el("span", { class: "chip " + d[1], text: d[0] })
+        ]);
+      })));
+    } else ss.appendChild(el("p", { class: "empty", text: "No changes suggested." }));
+  }
+
+  // ---------- 6. Interview plan ----------
+  var si = part("plan", "Interview plan", "Based on the Berkley Center interview guide. Ask about what people did, not what they would do.");
+  var IP = D.interview_plan || {};
+  var SECTION = {
+    "warm-up": "Warm-up", "last time": "The last time it happened", "how important": "How important it is",
+    "how costly": "What it costs them", "how they chose": "How they chose what they use", "wrap-up": "Wrap-up",
+    "commitment": "Asking for a next step"
+  };
+  var SECTION_ORDER = ["warm-up", "last time", "how important", "how costly", "how they chose", "wrap-up", "commitment"];
+  var PROBLEM = {
+    "yes/no": "could be answered with yes or no", future: "asked about the future", hypothetical: "asked about something imagined",
+    leading: "pointed to the answer you hoped for", pitch: "named a solution before the person did", "two questions": "asked two things at once"
+  };
+  var DROPPED = { "dropped": "Dropped after two checks.", "dropped: main question changed": "Dropped because its main question changed." };
+  function testsLine(id) { return id ? aRef(id, "Checks:") : null; }
+  if (steps.interview_plan === "not_run") si.appendChild(notRun("/discover-interview-plan"));
+  else if (steps.interview_plan === "skipped") si.appendChild(skippedBox("/discover-interview-plan"));
+  else {
+    if (steps.interview_plan === "waiting") si.appendChild(waitingBox(D.waiting_on_student));
+    si.appendChild(el("h3", { text: "Who to talk to, and where" }));
+    var wherePanel = el("div", { class: "panel" }, [
+      el("p", { style: "margin:0 0 6px" }, [el("b", { text: "Talk to: " }), IP.talk_to || ""]),
+      el("p", { style: "margin:0 0 10px" }, [el("b", { text: "Who you can reach: " }), IP.reach || ""])
+    ]);
+    if ((IP.where || []).length) wherePanel.appendChild(el("ul", { class: "clean" }, IP.where.map(function (w) {
+      return el("li", {}, [isWebLink(w.link) ? link(w.link, w.place) : el("b", { text: w.place }), w.why ? el("span", { text: ": " + w.why }) : null]);
+    })));
+    si.appendChild(wherePanel);
+
+    si.appendChild(el("h3", { text: "Three big questions" }));
+    si.appendChild(el("p", { class: "small", style: "margin:0 0 6px", text: "What you most need to learn. At least one should feel uncomfortable to ask." }));
+    si.appendChild(el("ol", { class: "clean" }, (IP.big_questions || []).map(function (q) { return el("li", {}, [el("span", { text: q.text }), testsLine(q.tests)]); })));
+
+    si.appendChild(el("h3", { text: "The guide" }));
+    si.appendChild(el("p", { class: "small", style: "margin:0", text: "Use it to steer, not to read out word for word. Follow the person, then come back to it." }));
+    var guide = {};
+    (IP.guide || []).forEach(function (g) { guide[g.section] = g; });
+    SECTION_ORDER.forEach(function (name) {
+      var g = guide[name];
+      if (!g) return;
+      si.appendChild(el("div", { class: "guide-sec" }, [el("h4", { text: SECTION[name] })].concat((g.questions || []).map(function (q) {
+        return el("div", { class: "gq" }, [
+          el("p", { class: "qt", text: q.text }),
+          testsLine(q.tests),
+          (q.probes || []).length ? el("ul", {}, q.probes.map(function (p) { return el("li", { text: "Follow-up: " + p }); })) : null
+        ]);
+      }))));
+    });
+
+    si.appendChild(el("h3", { text: "Money questions" }));
+    si.appendChild(el("ol", { class: "clean" }, (IP.money || []).map(function (q) { return el("li", {}, [el("span", { text: q.text }), testsLine(q.tests)]); })));
+
+    si.appendChild(el("h3", { text: "One ask at the end" }));
+    si.appendChild(el("p", { class: "quote-box", text: IP.commitment_ask || "" }));
+
+    si.appendChild(el("h3", { text: "Pass marks" }));
+    si.appendChild(el("p", { class: "small", style: "margin:0 0 6px", text: "You set each number before the interviews. Only things people did count toward a mark." }));
+    var tbody = el("tbody", {}, (IP.pass_marks || []).map(function (pm) {
+      return el("tr", {}, [
+        el("td", {}, [aRef(pm.assumption)].concat((pm.stands_in_for || []).map(function (sid) {
+          return aRef(sid, "Stands in for:");
+        }))),
+        el("td", { text: pm.measure }),
+        el("td", { text: pm.mark === null || pm.mark === undefined ? "Set by you" : pm.mark + " of " + pm.out_of })
+      ]);
+    }));
+    si.appendChild(el("div", { class: "panel" }, [el("table", { class: "marks" }, [
+      el("thead", {}, [el("tr", {}, [el("th", { text: "Assumption" }), el("th", { text: "What you count" }), el("th", { text: "Your mark" })])]),
+      tbody
+    ])]));
+
+    si.appendChild(el("h3", { text: "Questions that were rewritten or dropped" }));
+    if ((IP.question_check || []).length) {
+      si.appendChild(el("div", { class: "panel" }, IP.question_check.map(function (qc) {
+        return el("div", { class: "rewrite" }, [
+          el("p", { class: "old", text: qc.original }),
+          qc.problem ? el("p", { class: "small", text: "The first version " + (PROBLEM[qc.problem] || qc.problem) + "." }) : null,
+          DROPPED[qc.rewrite] ? el("p", {}, [el("b", { text: DROPPED[qc.rewrite] })])
+            : el("p", {}, [el("b", { text: "Now: " }), qc.rewrite])
+        ]);
+      })));
+    } else si.appendChild(el("p", { class: "empty", text: "A separate check read every question and found nothing to rewrite." }));
+
+    si.appendChild(el("h3", { text: "Messages to send" }));
+    (IP.outreach || []).forEach(function (o) {
+      var copy = el("button", { type: "button", class: "noprint", text: "Copy this message" });
+      copy.addEventListener("click", function () {
+        function done(ok) { copy.textContent = ok ? "Copied" : "Select the message and copy it by hand"; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(o.text).then(function () { done(true); }, function () { done(false); });
+        else done(false);
+      });
+      si.appendChild(el("div", { class: "panel" }, [el("b", { text: o.channel }), el("div", { class: "outreach", text: o.text }), copy]));
+    });
+
+    si.appendChild(el("h3", { text: "Notes sheet" }));
+    var printBtn = el("button", { type: "button", class: "primary", text: "Print the notes sheet" });
+    si.appendChild(el("div", { class: "toolbar" }, [printBtn]));
+    var sheet = el("div", { class: "sheet", id: "notes-sheet" }, [
+      el("h4", { style: "margin-top:0;font-size:18px", text: "Interview notes" }),
+      el("p", { class: "small", style: "margin:0 0 8px", text: "One sheet per person. Write what they did, in their words. No names or contact details." }),
+      el("div", { class: "slots" }, ["Date", "Who (role only)", "Where you met"].map(function (s) {
+        return el("div", {}, [el("span", { class: "small", text: s }), el("div", { class: "line" })]);
+      })),
+      el("h4", { text: "Big questions" }),
+      el("ol", {}, (IP.big_questions || []).map(function (q) { return el("li", { text: q.text }); })),
+      el("h4", { text: "Guide" }),
+      el("ol", {}, SECTION_ORDER.reduce(function (acc, name) {
+        var g = guide[name];
+        if (g) (g.questions || []).forEach(function (q) { acc.push(el("li", { text: q.text })); });
+        return acc;
+      }, []))
+    ]);
+    var fieldNames = IP.notes_fields || [];
+    sheet.appendChild(el("div", { class: "fields" }, fieldNames.map(function (f, i) {
+      var wide = fieldNames.length % 2 === 1 && i === fieldNames.length - 1;
+      return el("div", { class: "field" + (wide ? " wide" : "") }, [el("b", { text: f.charAt(0).toUpperCase() + f.slice(1) })]);
+    })));
+    si.appendChild(sheet);
+    printBtn.addEventListener("click", function () {
+      var root = el("div", { id: "print-root" }, [sheet.cloneNode(true)]);
+      document.body.appendChild(root);
+      document.body.classList.add("print-notes");
+      function cleanup() {
+        document.body.classList.remove("print-notes");
+        if (root.parentNode) root.parentNode.removeChild(root);
+        window.removeEventListener("afterprint", cleanup);
+      }
+      window.addEventListener("afterprint", cleanup);
+      window.print();
+      setTimeout(cleanup, 1000);
+    });
+  }
+
+  // ---------- 7. What people said ----------
+  var sh = part("said", "What people said", "Facts from your interview notes, tagged to your assumptions.");
+  if (steps.interview_sort === "running") sh.appendChild(waitingBox(D.waiting_on_student));
+  if (steps.interview_sort === "not_run") sh.appendChild(notRun("/discover-interview-sort", "After your interviews, type "));
+  else if (steps.interview_sort === "running" && !(D.interviews || []).length) {
+    sh.appendChild(el("div", { class: "notrun" }, [
+      el("p", { text: "Nothing sorted yet. Names and contact details come out of your notes first." }),
+      el("p", {}, ["Type ", code("/discover-interview-sort"), " to carry on."])
+    ]));
+  }
+  else {
+    sh.appendChild(el("h3", { text: "Against your pass marks" }));
+    sh.appendChild(el("p", { class: "small", style: "margin:0 0 6px", text: "Counted by the page: interviews where the person did something that matches the measure. What people said they would do, and opinions, never count." }));
+    var STATE = { "met": ["Mark met", "ok"], "not met yet": ["Not met yet", "wait"], "no mark set": ["No mark set", "no"] };
+    if (!(C.tallies || []).length) sh.appendChild(el("div", { class: "notrun" }, [
+      el("p", { text: "No pass marks are set yet, so nothing is counted against them." }),
+      el("p", {}, ["Type ", code("/discover-interview-plan"), " to set them. This page will then count your interviews against them."])
+    ]));
+    sh.appendChild(el("div", { class: "panel" }, (C.tallies || []).map(function (t) {
+      var s = STATE[t.state] || [t.state, ""];
+      return el("div", { class: "tally-row" }, [
+        el("div", { class: "what" }, [
+          el("p", {}, [el("b", { text: t.measure || "" })]),
+          el("p", { class: "small", text: (t.interviews ? "So far: " + t.count + " of " + plural(t.interviews, "interview", "interviews") + "." : "So far: no interviews sorted yet.") + (t.mark === null ? " No mark set." : " Your mark: " + t.mark + " of " + plural(t.out_of, "person", "people") + ".") })
+        ].concat((t.stands_in_for || []).map(function (sid) {
+          return el("p", { class: "small", text: "Stands in for: " + fullStop((byId[sid] || {}).statement || sid) + " This counts past actions like it, not promises." });
+        })).concat([aRef(t.assumption, "Assumption:")])),
+        el("div", { class: "meter" }, [el("div", { class: "count", text: String(t.count) }), el("span", { class: "chip " + s[1], text: s[0] })])
+      ]);
+    })));
+    // ---- What you didn't ask about (contract v2.2 points 2 and 3): only when the notes hold it ----
+    var NF = C.new_findings || [];
+    if (NF.length) {
+      var FINDING = { "new problem": "A problem you didn't ask about", workaround: "A workaround you didn't ask about",
+        "solution idea": "A solution idea someone raised", "customer group": "Another group with the problem" };
+      var met = (C.tallies || []).filter(function (t) { return t.state === "met"; }).length;
+      var notMet = (C.tallies || []).filter(function (t) { return t.state === "not met yet"; }).length;
+      var unset = (C.tallies || []).filter(function (t) { return t.state === "no mark set"; }).length;
+      var parts = [];
+      if (met) parts.push(met + " met");
+      if (notMet) parts.push(notMet + " not met yet");
+      if (unset) parts.push(unset + " with no mark set yet");
+      var marksLine = (C.tallies || []).length && (met || notMet)
+        ? "Your pass marks: " + parts.join(", ") + "."
+        : (C.tallies || []).length ? "Your pass marks have no numbers set yet." : "No pass marks are set yet.";
+      sh.appendChild(el("h3", { text: "What you didn't ask about" }));
+      sh.appendChild(el("p", { class: "small", style: "margin:0 0 6px", text: "Things people raised on their own that your assumptions don't cover, as written in your notes. The page counts them. It doesn't judge them." }));
+      NF.filter(function (g) { return g.pivot; }).forEach(function (g) {
+        sh.appendChild(el("div", { class: "waiting" }, [el("strong", { text: "Came up in " + g.count + " interviews without being asked: " }),
+          fullStop(g.about) + " " + marksLine]));
+      });
+      sh.appendChild(el("div", { class: "panel" }, NF.map(function (g) {
+        return el("div", { class: "fact" }, [
+          el("div", { class: "chips" }, [el("span", { class: "chip accent", text: FINDING[g.kind] || g.kind }),
+            el("span", { class: "chip", text: "Raised in " + plural(g.count, "interview", "interviews") })]),
+          el("p", { style: "margin:4px 0" }, [el("b", { text: g.about })]),
+          el("ul", { class: "clean" }, g.quotes.map(function (q) {
+            return el("li", {}, [el("span", { text: "\u201c" + q.quote + "\u201d " }),
+              el("span", { class: "small", text: "Interview " + String(q.interview).replace(/^I/, "") })]);
+          }))
+        ]);
+      })));
+    }
+
+    var SIDE = { "for": "Backs the statement", against: "Points the other way", context: "Background" };
+    var MARKED = {};
+    (D.interview_plan && D.interview_plan.pass_marks || []).forEach(function (pm) { MARKED[pm.assumption] = true; });
+    var LEAN = { "for": "Leans toward it", against: "Leans against it", context: "Background" };
+    var FKIND = { did: "Something they did", "said would": "Said they would (not counted)", opinion: "Opinion (not counted)" };
+    sh.appendChild(el("h3", { text: "Each interview" }));
+    sh.appendChild(el("p", { class: "small", style: "margin:0 0 6px", text: "Quotes are copied as written in your notes. In a transcript they are the person's words; in typed notes they are your record of what the person said." }));
+    (D.interviews || []).forEach(function (iv) {
+      var flags = (iv.question_flags || []).length ? el("div", { class: "sub" }, [
+        el("h4", { text: "Questions to ask differently next time" }),
+        el("ul", { class: "clean" }, iv.question_flags.map(function (q) {
+          return el("li", {}, [el("span", { text: "\u201c" + q.question + "\u201d " }),
+            el("span", { class: "small", text: "It " + (PROBLEM[q.problem] || q.problem) + "." })]);
+        }))
+      ]) : null;
+      sh.appendChild(el("div", { class: "panel" }, [
+        el("p", { style: "margin:0 0 6px" }, [el("b", { text: "Interview " + iv.id.replace(/^I/, "") + ": " + iv.who }), iv.date ? el("span", { class: "small", text: " · " + iv.date }) : null])
+      ].concat((iv.facts || []).map(function (f) {
+        return el("div", { class: "fact" }, [
+          el("p", { text: "“" + f.quote + "”" }),
+          el("div", { class: "chips" }, [
+            f.reply_to_flag
+              ? el("span", { class: "chip wait", text: "Reply to a question that " + (PROBLEM[f.reply_to_flag] || f.reply_to_flag) + ": background, never counted" })
+              : f.kind !== "did"
+              ? el("span", { class: "chip", text: LEAN[f.side] || f.side })
+              : (f.side === "for" && MARKED[f.assumption] && f.meets_measure === false)
+                ? el("span", { class: "chip wait", text: "Backs the statement, but not counted toward your mark (doesn't match its measure)" })
+                : el("span", { class: "chip " + (f.side === "for" ? "ok" : f.side === "against" ? "no" : ""), text: SIDE[f.side] || f.side }),
+            el("span", { class: "chip", text: FKIND[f.kind] || f.kind }),
+            el("span", { class: "chip accent", text: f.tag })
+          ]),
+          aRef(f.assumption, "About:")
+        ]);
+      })).concat([flags])));
+    });
+  }
+
+  wrap.appendChild(el("footer", {}, [
+    el("p", { text: "This page is rebuilt every time you run a step, so changes made to it by hand are lost." }),
+    el("p", { text: "Leverage by BCE \u00b7 Designed and built by Nayan Kanaparthi \u00b7 Berkley Center for Entrepreneurship, NYU Stern \u00b7 Discover kit " + (C.kit_version || D.kit_version || "") })
+  ]));
+
+  window.addEventListener("beforeprint", function () {
+    if (document.body.classList.contains("print-notes")) return;
+    Array.prototype.forEach.call(document.querySelectorAll("details"), function (d) { d.open = true; });
+  });
+  document.title = "Discovery: " + title;
+})();
+</script>
+</body>
+</html>
